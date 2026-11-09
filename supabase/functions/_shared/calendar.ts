@@ -1,8 +1,11 @@
 // "Add to calendar" for an event: an .ics invite (Apple Calendar, Outlook, and most
 // others open it) and links that prefill a new event in Google Calendar and
-// Outlook.com. Times go out in UTC, so every calendar shows them in its own time zone.
-// Plain TypeScript with no Deno or app imports, so the app's Jest tests can use it
-// (src/lib/calendar.test.ts).
+// Outlook.com. When the event is cancelled, the same invite with `cancelled` set: same
+// UID, a higher SEQUENCE and STATUS:CANCELLED, which marks the entry an earlier invite
+// made as cancelled (or removes it). Still METHOD:PUBLISH -- METHOD:CANCEL is for
+// invites with an organizer and attendees, which these aren't. Times go out in UTC, so
+// every calendar shows them in its own time zone. Plain TypeScript with no Deno or app
+// imports, so the app's Jest tests can use it (src/lib/calendar.test.ts).
 
 export type CalendarEvent = {
   id: string; // the event's id: a calendar that imports it twice updates one entry
@@ -46,7 +49,7 @@ function fold(line: string): string {
   return parts.join("\r\n ");
 }
 
-export function icsFile(event: CalendarEvent, now: Date = new Date()): string {
+export function icsFile(event: CalendarEvent, { cancelled = false, now = new Date() }: { cancelled?: boolean; now?: Date } = {}): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -55,6 +58,8 @@ export function icsFile(event: CalendarEvent, now: Date = new Date()): string {
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `UID:${event.id}@joinhalka.com`,
+    `SEQUENCE:${cancelled ? 1 : 0}`,
+    ...(cancelled ? ["STATUS:CANCELLED"] : []),
     `DTSTAMP:${utcStamp(now)}`,
     `DTSTART:${utcStamp(event.startsAt)}`,
     `DTEND:${utcStamp(event.endsAt)}`,

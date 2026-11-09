@@ -167,9 +167,12 @@
       "user_id"
     ],
     "event_cancellation_notices": [
+      "calendar_recipients",
       "circle_id",
       "circle_name",
       "created_at",
+      "ends_at",
+      "event_id",
       "event_title",
       "id",
       "kind",

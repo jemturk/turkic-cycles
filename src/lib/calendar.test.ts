@@ -11,7 +11,7 @@ const event = {
 };
 
 describe("icsFile", () => {
-  const ics = icsFile(event, new Date("2026-11-08T12:00:00Z"));
+  const ics = icsFile(event, { now: new Date("2026-11-08T12:00:00Z") });
   const unfolded = ics.replace(/\r\n /g, "");
 
   it("is one event with CRLF line endings", () => {
@@ -42,6 +42,16 @@ describe("icsFile", () => {
       expect(line).not.toContain("�");
     }
     expect(long.replace(/\r\n /g, "")).toContain(`SUMMARY:${"Встреча ".repeat(20)}`);
+  });
+
+  it("marks a cancelled copy with the same UID and a higher SEQUENCE", () => {
+    expect(unfolded).toContain("SEQUENCE:0");
+    expect(unfolded).not.toContain("STATUS:CANCELLED");
+    const cancelled = icsFile(event, { cancelled: true }).replace(/\r\n /g, "");
+    expect(cancelled).toContain(`UID:${event.id}@joinhalka.com`);
+    expect(cancelled).toContain("SEQUENCE:1");
+    expect(cancelled).toContain("STATUS:CANCELLED");
+    expect(cancelled).toContain("METHOD:PUBLISH");
   });
 
   it("leaves out LOCATION when there's none", () => {

@@ -13,18 +13,26 @@
 // same news by email instead, as a service message like a booking change (email.ts,
 // sent through Resend; needs the RESEND_API_KEY secret, and without it only pushes go
 // out). Anyone with Email notifications on (profiles.email_notifications_enabled) gets
-// the email as well as the push. Writes in each recipient's app language (profiles.app_locale),
-// with dates as they read where the circle is (every circle so far is in US Eastern;
-// events don't store a time zone).
+// the email as well as the push. So does anyone who had the Going email
+// (calendar_recipients, migration 0072): they may have the event in their calendar, so
+// theirs carries a cancelled copy of that invite (_shared/calendar.ts) and says to
+// delete the entry. Writes in each recipient's app language (profiles.app_locale), with
+// dates as they read where the circle is (every circle so far is in US Eastern; events
+// don't store a time zone).
 //
 // Deploy with: supabase functions deploy send-event-cancelled-push --no-verify-jwt
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { cancellationEmail } from "./email.ts";
+import { DEFAULT_LENGTH_MS, icsFile } from "../_shared/calendar.ts";
+import { SITE_URL } from "../_shared/emailLayout.ts";
+import { cancellationEmail, cancelledPrefix } from "./email.ts";
 
 const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
 const FRESH_MS = 10 * 60 * 1000;
 const EXPO_BATCH = 100;
-const RESEND_URL = "https://api.resend.com/emails/batch";
+const RESEND_URL = "https://api.resend.com/emails";
+// Up to 100 emails per request, but without attachments: those with an invite go one
+// by one.
+const RESEND_BATCH_URL = "https://api.resend.com/emails/batch";
 const RESEND_BATCH = 100;
 const EMAIL_FROM = "Halka <hello@joinhalka.com>";
 const EVENT_TIME_ZONE = "America/New_York";
@@ -59,6 +67,12 @@ type ExpoPushTicket = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+function base64(text: string): string {
+  let binary = "";
+  for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
 function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
 }
@@ -76,20 +90,23 @@ Deno.serve(async (req) => {
       .from("event_cancellation_notices")
       .delete()
       .eq("id", noticeId)
-      .select("kind, event_title, starts_at, circle_id, circle_name, recipients, created_at")
+      .select("kind, event_id, event_title, starts_at, ends_at, circle_id, circle_name, recipients, calendar_recipients, created_at")
       .maybeSingle();
     if (!notice) return new Response("no such notice", { status: 200 });
     if (Date.now() - new Date(notice.created_at).getTime() > FRESH_MS) {
       return new Response("stale notice", { status: 200 });
     }
+    // Pushes go to who replied Going or Interested; the calendar list only adds emails.
     const recipients = (notice.recipients ?? []) as string[];
-    if (recipients.length === 0) return new Response("nobody to tell", { status: 200 });
+    const calendared = new Set((notice.calendar_recipients ?? []) as string[]);
+    const everyone = [...new Set([...recipients, ...calendared])];
+    if (everyone.length === 0) return new Response("nobody to tell", { status: 200 });
 
     const [{ data: profiles }, { data: tokenRows }] = await Promise.all([
       supabase
         .from("profiles")
         .select("id, app_locale, push_notifications_enabled, email_notifications_enabled")
-        .in("id", recipients),
+        .in("id", everyone),
       supabase.from("push_tokens").select("id, user_id, token").in("user_id", recipients),
     ]);
     const profileById = new Map((profiles ?? []).map((p) => [p.id, p]));
@@ -153,9 +170,11 @@ Deno.serve(async (req) => {
       await supabase.from("push_tokens").delete().in("id", staleTokenIds);
     }
 
-    // Everyone the push left out gets an email instead, and anyone who asked for emails
-    // gets one too.
-    const emailed = recipients.filter((id) => !pushed.has(id) || profileById.get(id)?.email_notifications_enabled);
+    // Everyone the push left out gets an email instead; anyone who had the Going email or
+    // asked for emails gets one too.
+    const emailed = everyone.filter(
+      (id) => !pushed.has(id) || calendared.has(id) || profileById.get(id)?.email_notifications_enabled,
+    );
     const resendKey = Deno.env.get("RESEND_API_KEY");
     if (emailed.length > 0 && !resendKey) {
       console.error("send-event-cancelled-push: RESEND_API_KEY isn't set; skipped emails", { count: emailed.length });
@@ -168,27 +187,54 @@ Deno.serve(async (req) => {
         .map(({ id, email }) => {
           const locale = localeOf(id);
           const subject = titleFor(locale);
+          const reason = calendared.has(id) ? "calendar" : pushed.has(id) ? "optedIn" : "unreached";
           const { html, text } = cancellationEmail({
             locale,
             kind,
-            reason: pushed.has(id) ? "optedIn" : "unreached",
+            reason,
             subject,
             eventTitle: notice.event_title,
             circleName: notice.circle_name,
             circleId: notice.circle_id,
             when: dateIn(locale, true),
           });
-          return { from: EMAIL_FROM, to: [email], subject, html, text };
+          const message = { from: EMAIL_FROM, to: [email], subject, html, text };
+          if (reason !== "calendar" || !notice.event_id) return message;
+          // The invite they got, marked cancelled: same UID, so it updates their entry.
+          const startsAt = new Date(notice.starts_at);
+          const invite = icsFile(
+            {
+              id: notice.event_id,
+              title: cancelledPrefix(locale) + notice.event_title,
+              startsAt,
+              endsAt: notice.ends_at ? new Date(notice.ends_at) : new Date(startsAt.getTime() + DEFAULT_LENGTH_MS),
+              location: null,
+              description: subject,
+              url: notice.circle_id ? `${SITE_URL}/circles/${notice.circle_id}` : `${SITE_URL}/circles`,
+            },
+            { cancelled: true },
+          );
+          return {
+            ...message,
+            attachments: [{ filename: "event.ics", content: base64(invite), content_type: "text/calendar" }],
+          };
         });
-      for (let start = 0; start < emails.length; start += RESEND_BATCH) {
-        const response = await fetch(RESEND_URL, {
+      const send = async (url: string, body: unknown) => {
+        const response = await fetch(url, {
           method: "POST",
           headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-          body: JSON.stringify(emails.slice(start, start + RESEND_BATCH)),
+          body: JSON.stringify(body),
         });
         if (!response.ok) {
-          console.error("send-event-cancelled-push: Resend rejected the batch", response.status, await response.text());
+          console.error("send-event-cancelled-push: Resend rejected an email", response.status, await response.text());
         }
+      };
+      const plain = emails.filter((email) => !("attachments" in email));
+      for (let start = 0; start < plain.length; start += RESEND_BATCH) {
+        await send(RESEND_BATCH_URL, plain.slice(start, start + RESEND_BATCH));
+      }
+      for (const email of emails.filter((email) => "attachments" in email)) {
+        await send(RESEND_URL, email);
       }
     }
 
