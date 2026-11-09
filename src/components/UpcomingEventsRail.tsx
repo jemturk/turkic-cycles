@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, View } from "react-native";
 import { router } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { format } from "date-fns";
 import { useTranslation } from "react-i18next";
 
@@ -22,12 +23,20 @@ export function UpcomingEventsRail({
   const { data: events } = useUpcomingEventsInCircles(joinedCircleIds);
 
   return (
-    <View className="w-[340px] gap-3.5 pr-7 pt-12">
+    // pt-11: the heading lines up with the Circles title beside it.
+    <View className="w-[340px] gap-3.5 pr-7 pt-11">
       <Text className="px-3 font-display text-[22px] text-ink-900 dark:text-ink-50">{t("circles.upcomingEvents")}</Text>
       {/* px/pt leave room for the cards' hover shadow, which the ScrollView would clip. */}
       <ScrollView contentContainerClassName="gap-3.5 px-3 pb-10 pt-1" showsVerticalScrollIndicator={false}>
         {events && events.length === 0 ? (
-          <Text className="text-sm text-ink-700 dark:text-ink-200">{t("circles.noUpcomingEvents")}</Text>
+          // Nothing coming up: a card saying where events will come from.
+          <View className="items-center gap-2 rounded-[22px] bg-white px-6 py-8 dark:bg-ink-800" style={CARD_SHADOW}>
+            <View className="h-12 w-12 items-center justify-center rounded-2xl bg-primary-100 dark:bg-ink-700">
+              <Ionicons name="calendar-outline" size={22} color="#127A87" />
+            </View>
+            <Text className="mt-1 font-semibold text-ink-900 dark:text-ink-50">{t("circles.noUpcomingEvents")}</Text>
+            <Text className="text-center text-[13px] text-ink-400 dark:text-ink-300">{t("circles.upcomingRailHint")}</Text>
+          </View>
         ) : null}
         {(events ?? []).map((event) => {
           const startsAt = new Date(event.starts_at);

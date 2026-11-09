@@ -39,6 +39,8 @@ const WIDE_MAX_COLUMNS = 3;
 // Desktop web: the Members panel beside the events, and how many faces it shows.
 const MEMBERS_PANEL_WIDTH = 300;
 const MEMBERS_SHOWN = 9;
+// The whole page's width cap (padding included): two event cards and the panel.
+const WIDE_MAX_PAGE_WIDTH = 1280;
 
 // Desktop web: the circle's people beside its events -- a few faces, See all (the
 // members page) and Meet members, so the page isn't only an events list.
@@ -178,6 +180,9 @@ export default function CircleEvents() {
       <ScrollView
         className="flex-1 bg-primary-50 dark:bg-ink-950"
         contentContainerClassName="gap-5 px-20 pb-10 pt-9"
+        // At most this wide on a big screen, so the events and the Members panel stay
+        // together instead of drifting to opposite edges.
+        contentContainerStyle={{ maxWidth: WIDE_MAX_PAGE_WIDTH }}
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row items-center gap-4">
@@ -223,12 +228,12 @@ export default function CircleEvents() {
           {menu}
         </View>
 
+        {circle.description ? (
+          <Text className="max-w-[760px] text-lg leading-7 text-ink-700 dark:text-ink-200">{circle.description}</Text>
+        ) : null}
+
         <View className="flex-row items-start gap-8">
           <View className="flex-1 gap-5">
-            {circle.description ? (
-              <Text className="max-w-[760px] text-lg leading-7 text-ink-700 dark:text-ink-200">{circle.description}</Text>
-            ) : null}
-
             <View className="flex-row gap-2">
               {(["upcoming", "past"] as const).map((value) => {
                 const selected = tab === value;

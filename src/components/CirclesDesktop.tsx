@@ -27,6 +27,9 @@ const GAP = 16;
 // Cards at least this wide, at most MAX_COLUMNS of them.
 const MIN_CARD_WIDTH = 320;
 const MAX_COLUMNS = 3;
+// The page's width cap on a big screen, so search, the cards and Upcoming events stay
+// together instead of spreading to the window's edges.
+const MAX_PAGE_WIDTH = 1440;
 
 // All / Joined: one choice of two, so one connected track with the chosen half filled.
 function Segmented({
@@ -154,72 +157,74 @@ export function CirclesDesktop() {
   }
 
   return (
-    <View className="flex-1 flex-row gap-14 bg-primary-50 dark:bg-ink-950">
-      <ScrollView
-        className="flex-1"
-        contentContainerClassName="gap-5 pb-10 pl-20 pr-3 pt-9"
-        showsVerticalScrollIndicator={false}
-      >
-        <View className="flex-row flex-wrap items-center gap-4">
-          <Text className="flex-1 font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.circles")}</Text>
-          <Pressable
-            accessibilityRole="search"
-            onPress={() => openSearch(true)}
-            className="h-11 w-[320px] flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-ink-800"
-          >
-            <Ionicons name="search-outline" size={18} color="#8A7C76" />
-            <Text className="text-[15px] text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
-          </Pressable>
-          {/* Plus with a verified ID, admins included (migration 0035); nobody else sees it. */}
-          {canHost ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push("/(app)/circles/new", { withAnchor: true })}
-              className="h-11 justify-center rounded-full bg-primary-500 px-5"
-            >
-              <Text className="text-[15px] font-semibold text-white">{t("circles.newCircle")}</Text>
-            </Pressable>
-          ) : null}
-        </View>
-
-        <View className="flex-row flex-wrap items-center gap-3">
-          <Segmented
-            options={[
-              { label: t("circles.filterAll"), selected: !joinedOnly, onPress: () => setJoinedOnly(false) },
-              { label: t("circles.filterJoined"), selected: joinedOnly, onPress: () => setJoinedOnly(true) },
-            ]}
-          />
-          <View className="h-5 w-px bg-primary-100 dark:bg-ink-700" />
-          <ToggleChip label={t("circles.nearMe")} on={nearMeOn} onPress={() => setLocalEnabled(!nearMeOn)} />
-        </View>
-        {localStatus === "denied" || localStatus === "unavailable" ? (
-          <Text className="-mt-2 text-xs text-accent-600">
-            {localStatus === "denied" ? t("circles.locationDenied") : t("circles.locationUnavailable")}
-          </Text>
-        ) : null}
-
-        {circles && shownCircles.length === 0 ? (
-          <Text className="text-base text-ink-700 dark:text-ink-200">
-            {joinedOnly ? t("circles.noJoinedCircles") : localEnabled ? t("circles.noLocalCircles") : t("circles.noCircles")}
-          </Text>
-        ) : null}
-
-        <View
-          onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
-          style={{ flexDirection: "row", flexWrap: "wrap", gap: GAP }}
+    <View className="flex-1 bg-primary-50 dark:bg-ink-950">
+      <View className="w-full flex-1 flex-row gap-14" style={{ maxWidth: MAX_PAGE_WIDTH }}>
+        <ScrollView
+          className="flex-1"
+          contentContainerClassName="gap-5 pb-10 pl-20 pr-3 pt-9"
+          showsVerticalScrollIndicator={false}
         >
-          {isLoading ? (
-            <GridSkeleton count={columns * 2} width={cardWidth} height={150} gap={GAP} />
-          ) : cardWidth > 0 ? (
-            shownCircles.map(renderCircle)
-          ) : null}
-        </View>
-      </ScrollView>
+          <View className="flex-row flex-wrap items-center gap-4">
+            <Text className="flex-1 font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.circles")}</Text>
+            <Pressable
+              accessibilityRole="search"
+              onPress={() => openSearch(true)}
+              className="h-11 w-[320px] flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-ink-800"
+            >
+              <Ionicons name="search-outline" size={18} color="#8A7C76" />
+              <Text className="text-[15px] text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
+            </Pressable>
+            {/* Plus with a verified ID, admins included (migration 0035); nobody else sees it. */}
+            {canHost ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/(app)/circles/new", { withAnchor: true })}
+                className="h-11 justify-center rounded-full bg-primary-500 px-5"
+              >
+                <Text className="text-[15px] font-semibold text-white">{t("circles.newCircle")}</Text>
+              </Pressable>
+            ) : null}
+          </View>
 
-      <UpcomingEventsRail
-        joinedCircleIds={memberships}
-        circleInfo={new Map((circles ?? []).map((c) => [c.id, { name: c.name, topic: c.topic }]))}
-      />
+          <View className="flex-row flex-wrap items-center gap-3">
+            <Segmented
+              options={[
+                { label: t("circles.filterAll"), selected: !joinedOnly, onPress: () => setJoinedOnly(false) },
+                { label: t("circles.filterJoined"), selected: joinedOnly, onPress: () => setJoinedOnly(true) },
+              ]}
+            />
+            <View className="h-5 w-px bg-primary-100 dark:bg-ink-700" />
+            <ToggleChip label={t("circles.nearMe")} on={nearMeOn} onPress={() => setLocalEnabled(!nearMeOn)} />
+          </View>
+          {localStatus === "denied" || localStatus === "unavailable" ? (
+            <Text className="-mt-2 text-xs text-accent-600">
+              {localStatus === "denied" ? t("circles.locationDenied") : t("circles.locationUnavailable")}
+            </Text>
+          ) : null}
+
+          {circles && shownCircles.length === 0 ? (
+            <Text className="text-base text-ink-700 dark:text-ink-200">
+              {joinedOnly ? t("circles.noJoinedCircles") : localEnabled ? t("circles.noLocalCircles") : t("circles.noCircles")}
+            </Text>
+          ) : null}
+
+          <View
+            onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
+            style={{ flexDirection: "row", flexWrap: "wrap", gap: GAP }}
+          >
+            {isLoading ? (
+              <GridSkeleton count={columns * 2} width={cardWidth} height={150} gap={GAP} />
+            ) : cardWidth > 0 ? (
+              shownCircles.map(renderCircle)
+            ) : null}
+          </View>
+        </ScrollView>
+
+        <UpcomingEventsRail
+          joinedCircleIds={memberships}
+          circleInfo={new Map((circles ?? []).map((c) => [c.id, { name: c.name, topic: c.topic }]))}
+        />
+      </View>
     </View>
   );
 }
