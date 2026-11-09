@@ -243,7 +243,19 @@ export function SettingsSkeleton({ columns = 1 }: { columns?: 1 | 2 }) {
 }
 
 // A form in white cards (Edit profile): each a label over a field, a few to a card.
-export function FormSkeleton({ cards = [3, 1, 2, 2] }: { cards?: number[] }) {
+export function FormSkeleton({ cards = [3, 1, 2, 2], columns }: { cards?: number[]; columns?: number[][] }) {
+  // Desktop Edit profile: its two columns of cards, side by side.
+  if (columns) {
+    return (
+      <View className="flex-row items-start gap-6">
+        {columns.map((column, index) => (
+          <View key={index} className="flex-1">
+            <FormSkeleton cards={column} />
+          </View>
+        ))}
+      </View>
+    );
+  }
   return (
     <SkeletonPulse style={{ gap: 16 }}>
       {cards.map((fields, card) => (
@@ -261,7 +273,43 @@ export function FormSkeleton({ cards = [3, 1, 2, 2] }: { cards?: number[] }) {
 }
 
 // A profile (yours or someone's): the picture, name and details, then cards of text.
-export function ProfileSkeleton() {
+// wide: desktop's layout (ProfileView) -- the 360-wide person card and a button under
+// it on the left, the cards in a column up to 560 wide on the right.
+export function ProfileSkeleton({ wide = false }: { wide?: boolean }) {
+  if (wide) {
+    return (
+      <SkeletonPulse style={{ flexDirection: "row", alignItems: "flex-start", gap: 24 }}>
+        <View className="w-[360px] gap-4">
+          <Bone className="h-[450px] w-full rounded-3xl" />
+          <Bone className="h-12 w-full rounded-full" />
+        </View>
+        <View className="max-w-[560px] flex-1 gap-4">
+          <View className="gap-3 rounded-[22px] bg-white p-4 dark:bg-ink-800" style={CARD_SHADOW}>
+            <Bone className="h-3.5 w-24 rounded-full" />
+            <Bone className="h-3.5 w-3/4 rounded-full" />
+          </View>
+          <View className="gap-3 rounded-[22px] bg-white p-4 dark:bg-ink-800" style={CARD_SHADOW}>
+            <Bone className="h-3.5 w-24 rounded-full" />
+            <View className="flex-row flex-wrap gap-2">
+              <Bone className="h-6 w-20 rounded-full" />
+              <Bone className="h-6 w-24 rounded-full" />
+              <Bone className="h-6 w-16 rounded-full" />
+            </View>
+            <Bone className="mt-2 h-3.5 w-24 rounded-full" />
+            <View className="flex-row flex-wrap gap-2">
+              <Bone className="h-6 w-24 rounded-full" />
+              <Bone className="h-6 w-28 rounded-full" />
+              <Bone className="h-6 w-20 rounded-full" />
+            </View>
+          </View>
+          <View className="gap-3 rounded-[22px] bg-white p-4 dark:bg-ink-800" style={CARD_SHADOW}>
+            <Bone className="h-3.5 w-16 rounded-full" />
+            <Bone className="h-[124px] w-[124px] rounded-xl" />
+          </View>
+        </View>
+      </SkeletonPulse>
+    );
+  }
   return (
     <SkeletonPulse style={{ gap: 16 }}>
       <View className="items-center gap-2">

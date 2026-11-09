@@ -257,7 +257,7 @@ export default function OtherProfile() {
             jumped down as the profile filled in above them. */}
         {loading || !profile ? (
           loading ? (
-            <ProfileSkeleton />
+            <ProfileSkeleton wide={wide} />
           ) : null
         ) : (
           <>

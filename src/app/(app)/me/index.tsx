@@ -61,7 +61,7 @@ export default function OwnProfile() {
         </Pressable>
 
         {!session || profileLoading ? (
-          <ProfileSkeleton />
+          <ProfileSkeleton wide={wide} />
         ) : (
           <FadeIn style={{ gap: 16 }}>
             <ProfileView

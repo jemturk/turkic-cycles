@@ -187,7 +187,7 @@ export default function ProfileEdit() {
               {t("fields.editProfileHeading")}
             </Text>
           </View>
-          <FormSkeleton />
+          <FormSkeleton columns={wide ? [[3, 3, 2], [1, 3]] : undefined} />
         </View>
       </SafeAreaView>
     );
