@@ -50,12 +50,12 @@ type PersonCardData = Pick<
 const GRID_GAP = 12;
 const GRID_COLUMNS = 2;
 // Desktop web: the Discover grid's sizes (DiscoverGrid) -- cards between these
-// widths, at most 4 to a row, so a wide window gets room beside the grid rather
+// widths, at most 3 to a row, so a wide window gets room beside the grid rather
 // than ever-bigger cards.
 const WIDE_GRID_GAP = 20;
 const WIDE_MIN_CARD_WIDTH = 260;
 const WIDE_MAX_CARD_WIDTH = 300;
-const WIDE_MAX_COLUMNS = 4;
+const WIDE_MAX_COLUMNS = 3;
 const WIDE_CARD_ASPECT = 5 / 4;
 // Placeholder cards behind the Likes teaser. Deliberately not their real photos,
 // blurred: the server never sends a free user who liked them, so there's nothing

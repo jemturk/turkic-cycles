@@ -23,7 +23,7 @@ const GAP = 20;
 // wide window gets breathing room beside the grid rather than ever-bigger cards.
 const MIN_CARD_WIDTH = 260;
 const MAX_CARD_WIDTH = 300;
-const MAX_COLUMNS = 4;
+const MAX_COLUMNS = 3;
 // Portrait, a little less tall than the phone's card.
 const CARD_ASPECT = 5 / 4;
 

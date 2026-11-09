@@ -77,7 +77,8 @@ export default function CircleMembers() {
           </Pressable>
         </View>
 
-        <View className="flex-row flex-wrap gap-4">
+        {/* At most five cards to a row: 5 x 184 + 4 gaps of 16. */}
+        <View className="flex-row flex-wrap gap-4" style={{ maxWidth: 5 * 184 + 4 * 16 }}>
           {members
             ? members.map((member) => (
                 <Pressable
