@@ -57,7 +57,9 @@ export default function CircleMembers() {
           <View className={`h-14 w-14 items-center justify-center rounded-2xl ${CIRCLE_TOPIC_COLORS[topic].bg}`}>
             <Ionicons name={CIRCLE_TOPIC_ICONS[topic]} size={26} color={CIRCLE_TOPIC_COLORS[topic].fg} />
           </View>
-          <View className="flex-1 gap-1">
+          {/* Meet members right after the title, not pushed to the far edge: a small
+              circle's few cards would leave it alone across the screen. */}
+          <View className="shrink gap-1">
             <Text className="font-display text-4xl text-ink-900 dark:text-ink-50" numberOfLines={1}>
               {t("circles.members")}
             </Text>
@@ -68,7 +70,7 @@ export default function CircleMembers() {
           <Pressable
             accessibilityRole="button"
             onPress={meetMembers}
-            className="h-11 flex-row items-center justify-center gap-1.5 rounded-full bg-primary-500 px-5 web:hover:bg-primary-600"
+            className="ml-4 h-11 flex-row items-center justify-center gap-1.5 rounded-full bg-primary-500 px-5 web:hover:bg-primary-600"
           >
             <Ionicons name="sparkles-outline" size={18} color="#FFFFFF" />
             <Text className="text-[15px] font-semibold text-white">{t("circles.meetMembers")}</Text>
