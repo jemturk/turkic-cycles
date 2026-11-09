@@ -715,6 +715,7 @@
     "notifications": "Benachrichtigungen",
     "pushNotifications": "Push-Benachrichtigungen",
     "emailNotifications": "E-Mail-Benachrichtigungen",
+    "emailNotificationsHint": "Bekomme zusätzlich eine E-Mail, wenn ein Event abgesagt wird, auf das du geantwortet hast.",
     "community": "Community",
     "communityGuidelines": "Community-Richtlinien",
     "helpAndSupport": "Hilfe & Support",

@@ -715,6 +715,7 @@
     "notifications": "Notifications",
     "pushNotifications": "Push notifications",
     "emailNotifications": "Email notifications",
+    "emailNotificationsHint": "Also get an email when an event you replied to is cancelled.",
     "community": "Community",
     "communityGuidelines": "Community guidelines",
     "helpAndSupport": "Help & support",

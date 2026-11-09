@@ -12,7 +12,8 @@
 // push turned off, no phone registered (the website alone, a reinstall) -- gets the
 // same news by email instead, as a service message like a booking change (email.ts,
 // sent through Resend; needs the RESEND_API_KEY secret, and without it only pushes go
-// out). Never both. Writes in each recipient's app language (profiles.app_locale),
+// out). Anyone with Email notifications on (profiles.email_notifications_enabled) gets
+// the email as well as the push. Writes in each recipient's app language (profiles.app_locale),
 // with dates as they read where the circle is (every circle so far is in US Eastern;
 // events don't store a time zone).
 //
@@ -85,7 +86,10 @@ Deno.serve(async (req) => {
     if (recipients.length === 0) return new Response("nobody to tell", { status: 200 });
 
     const [{ data: profiles }, { data: tokenRows }] = await Promise.all([
-      supabase.from("profiles").select("id, app_locale, push_notifications_enabled").in("id", recipients),
+      supabase
+        .from("profiles")
+        .select("id, app_locale, push_notifications_enabled, email_notifications_enabled")
+        .in("id", recipients),
       supabase.from("push_tokens").select("id, user_id, token").in("user_id", recipients),
     ]);
     const profileById = new Map((profiles ?? []).map((p) => [p.id, p]));
@@ -149,15 +153,16 @@ Deno.serve(async (req) => {
       await supabase.from("push_tokens").delete().in("id", staleTokenIds);
     }
 
-    // Everyone the push left out gets an email instead.
-    const unreached = recipients.filter((id) => !pushed.has(id));
+    // Everyone the push left out gets an email instead, and anyone who asked for emails
+    // gets one too.
+    const emailed = recipients.filter((id) => !pushed.has(id) || profileById.get(id)?.email_notifications_enabled);
     const resendKey = Deno.env.get("RESEND_API_KEY");
-    if (unreached.length > 0 && !resendKey) {
-      console.error("send-event-cancelled-push: RESEND_API_KEY isn't set; skipped emails", { count: unreached.length });
-    } else if (unreached.length > 0) {
-      const users = await Promise.all(unreached.map((id) => supabase.auth.admin.getUserById(id)));
+    if (emailed.length > 0 && !resendKey) {
+      console.error("send-event-cancelled-push: RESEND_API_KEY isn't set; skipped emails", { count: emailed.length });
+    } else if (emailed.length > 0) {
+      const users = await Promise.all(emailed.map((id) => supabase.auth.admin.getUserById(id)));
       const emails = users
-        .map(({ data }, i) => ({ id: unreached[i], email: data?.user?.email ?? null }))
+        .map(({ data }, i) => ({ id: emailed[i], email: data?.user?.email ?? null }))
         // Sample members' addresses (…@turek-mock.invalid) can't receive mail.
         .filter((u): u is { id: string; email: string } => !!u.email && !u.email.endsWith(".invalid"))
         .map(({ id, email }) => {
@@ -166,6 +171,7 @@ Deno.serve(async (req) => {
           const { html, text } = cancellationEmail({
             locale,
             kind,
+            reason: pushed.has(id) ? "optedIn" : "unreached",
             subject,
             eventTitle: notice.event_title,
             circleName: notice.circle_name,

@@ -176,6 +176,11 @@
       "recipients",
       "starts_at"
     ],
+    "event_rsvp_emails": [
+      "event_id",
+      "sent_at",
+      "user_id"
+    ],
     "event_rsvps": [
       "event_id",
       "status",

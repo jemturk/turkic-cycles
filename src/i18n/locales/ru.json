@@ -733,6 +733,7 @@
     "notifications": "Уведомления",
     "pushNotifications": "Push-уведомления",
     "emailNotifications": "Уведомления по email",
+    "emailNotificationsHint": "Также получать письмо, если событие, на которое вы ответили, отменят.",
     "community": "Сообщество",
     "communityGuidelines": "Правила сообщества",
     "helpAndSupport": "Помощь и поддержка",

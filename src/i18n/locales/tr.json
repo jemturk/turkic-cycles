@@ -715,6 +715,7 @@
     "notifications": "Bildirimler",
     "pushNotifications": "Anlık bildirimler",
     "emailNotifications": "E-posta bildirimleri",
+    "emailNotificationsHint": "Yanıt verdiğin bir etkinlik iptal edilince e-posta da al.",
     "community": "Topluluk",
     "communityGuidelines": "Topluluk kuralları",
     "helpAndSupport": "Yardım ve destek",

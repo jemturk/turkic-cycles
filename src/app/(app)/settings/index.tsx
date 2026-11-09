@@ -464,6 +464,7 @@ export default function Settings() {
       <Row
         icon="mail-outline"
         label={t("settings.emailNotifications")}
+        hint={t("settings.emailNotificationsHint")}
         right={
           <Switch
             value={profile?.email_notifications_enabled ?? false}
