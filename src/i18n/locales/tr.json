@@ -107,6 +107,7 @@
     "upcoming": "Yaklaşan",
     "past": "Geçmiş",
     "noUpcomingEvents": "Henüz yaklaşan etkinlik yok.",
+    "noUpcomingHint": "Biri buluşma planladığında burada görünecek. Bu arada üyelere merhaba de.",
     "noPastEvents": "Geçmiş etkinlik yok.",
     "goingCount_one": "{{count}} katılıyor",
     "goingCount_other": "{{count}} katılıyor",

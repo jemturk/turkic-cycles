@@ -107,6 +107,7 @@
     "upcoming": "Upcoming",
     "past": "Past",
     "noUpcomingEvents": "No upcoming events yet.",
+    "noUpcomingHint": "When someone plans a meetup, it shows up here. Meanwhile, say hello to the members.",
     "noPastEvents": "No past events.",
     "goingCount_one": "{{count}} going",
     "goingCount_other": "{{count}} going",

@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import {
   useCircle,
   useCircleEvents,
+  useCircleMembers,
   useJoinCircle,
   useLeaveCircle,
   useMyCircleMemberships,
@@ -26,7 +27,8 @@ import { useWideLayout } from "@/hooks/useWideLayout";
 import { goUp } from "@/lib/goUp";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
-import { GridSkeleton, RowsSkeleton } from "@/components/Skeleton";
+import { Bone, GridSkeleton, RowsSkeleton, SkeletonPulse } from "@/components/Skeleton";
+import { Avatar } from "@/components/Avatar";
 
 type Tab = "upcoming" | "past";
 
@@ -34,6 +36,62 @@ type Tab = "upcoming" | "past";
 const WIDE_GAP = 16;
 const WIDE_MIN_CARD_WIDTH = 300;
 const WIDE_MAX_COLUMNS = 3;
+// Desktop web: the Members panel beside the events, and how many faces it shows.
+const MEMBERS_PANEL_WIDTH = 300;
+const MEMBERS_SHOWN = 9;
+
+// Desktop web: the circle's people beside its events -- a few faces, See all (the
+// members page) and Meet members, so the page isn't only an events list.
+function MembersPanel({ circleId, count }: { circleId: string; count: number }) {
+  const { t } = useTranslation();
+  const { data: members } = useCircleMembers(circleId);
+  const openMembers = () => router.push(`/(app)/circles/${circleId}/members`, { withAnchor: true });
+  return (
+    <View
+      className="gap-4 rounded-[22px] bg-white p-5 dark:bg-ink-800"
+      style={[{ width: MEMBERS_PANEL_WIDTH }, CARD_SHADOW]}
+    >
+      <View className="flex-row items-center justify-between">
+        <Text className="font-display text-lg text-ink-900 dark:text-ink-50">{t("circles.members")}</Text>
+        <Pressable onPress={openMembers} hitSlop={8} accessibilityRole="link">
+          <Text className="text-sm font-medium text-primary-600 web:hover:underline dark:text-primary-400">
+            {t("circles.seeAll", { count })}
+          </Text>
+        </Pressable>
+      </View>
+      <View className="flex-row flex-wrap" style={{ rowGap: 12 }}>
+        {members
+          ? members.slice(0, MEMBERS_SHOWN).map((member) => (
+              <Pressable
+                key={member.userId}
+                onPress={() => router.push(`/(app)/user/${member.userId}`, { withAnchor: true })}
+                className="items-center gap-1 rounded-xl py-1 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
+                style={{ width: "33.333%" }}
+              >
+                <Avatar uri={member.avatarUrl} name={member.displayName} size={56} />
+                <Text className="text-xs text-ink-900 dark:text-ink-50" numberOfLines={1}>
+                  {member.displayName || t("common.member")}
+                </Text>
+              </Pressable>
+            ))
+          : Array.from({ length: Math.min(count, MEMBERS_SHOWN) || 3 }, (_, index) => (
+              <SkeletonPulse key={index} style={{ width: "33.333%", alignItems: "center", gap: 6 }}>
+                <Bone className="h-14 w-14 rounded-full" />
+                <Bone className="h-2.5 w-12 rounded-full" />
+              </SkeletonPulse>
+            ))}
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push(`/(app)/circles/${circleId}/discover`, { withAnchor: true })}
+        className="h-11 flex-row items-center justify-center gap-2 rounded-full bg-primary-500 web:hover:bg-primary-600"
+      >
+        <Ionicons name="sparkles-outline" size={18} color="#FFFFFF" />
+        <Text className="text-[15px] font-semibold text-white">{t("circles.meetMembers")}</Text>
+      </Pressable>
+    </View>
+  );
+}
 
 export default function CircleEvents() {
   const { t } = useTranslation();
@@ -106,8 +164,9 @@ export default function CircleEvents() {
   }
 
   // Desktop web: a large title row (back, the topic icon, name, details, Add event),
-  // Upcoming / Past as chips, and the events as a grid of cards whose date tiles
-  // wear the circle's topic colors, as in the Circles screen's events column.
+  // then two columns: the description, Upcoming / Past as chips and the events as a
+  // grid of cards whose date tiles wear the circle's topic colors (as in the Circles
+  // screen's events column), and beside them the Members panel.
   if (wide) {
     const columns = Math.min(
       WIDE_MAX_COLUMNS,
@@ -164,87 +223,116 @@ export default function CircleEvents() {
           {menu}
         </View>
 
-        {circle.description ? (
-          <Text className="max-w-[760px] text-base text-ink-700 dark:text-ink-200">{circle.description}</Text>
-        ) : null}
+        <View className="flex-row items-start gap-8">
+          <View className="flex-1 gap-5">
+            {circle.description ? (
+              <Text className="max-w-[760px] text-lg leading-7 text-ink-700 dark:text-ink-200">{circle.description}</Text>
+            ) : null}
 
-        <View className="flex-row gap-2">
-          {(["upcoming", "past"] as const).map((value) => {
-            const selected = tab === value;
-            const count = events?.[value].length ?? 0;
-            return (
-              <Pressable
-                key={value}
-                accessibilityRole="button"
-                aria-pressed={selected}
-                onPress={() => setTab(value)}
-                className={`h-9 flex-row items-center gap-2 rounded-full px-4 ${
-                  selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
-                }`}
-              >
-                <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
-                  {t(`circles.${value}`)}
-                </Text>
-                {count > 0 ? (
-                  <Text className={`text-xs ${selected ? "text-white/85" : "text-ink-400 dark:text-ink-300"}`}>{count}</Text>
-                ) : null}
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {events ? null : <GridSkeleton count={columns * 2} width={cardWidth} height={110} gap={WIDE_GAP} />}
-
-        {events && shown.length === 0 ? (
-          <Text className="text-base text-ink-700 dark:text-ink-200">
-            {tab === "upcoming" ? t("circles.noUpcomingEvents") : t("circles.noPastEvents")}
-          </Text>
-        ) : null}
-
-        <View
-          onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
-          style={{ flexDirection: "row", flexWrap: "wrap", gap: WIDE_GAP }}
-        >
-          {cardWidth > 0
-            ? shown.map((event) => {
-                const startsAt = new Date(event.starts_at);
-                const going = goingLine(event);
+            <View className="flex-row gap-2">
+              {(["upcoming", "past"] as const).map((value) => {
+                const selected = tab === value;
+                const count = events?.[value].length ?? 0;
                 return (
                   <Pressable
-                    key={event.id}
-                    onPress={() => router.push(`/(app)/circles/${circleId}/events/${event.id}`, { withAnchor: true })}
-                    style={[{ width: cardWidth }, CARD_SHADOW]}
-                    className="flex-row gap-4 rounded-[22px] bg-white p-5 dark:bg-ink-800"
+                    key={value}
+                    accessibilityRole="button"
+                    aria-pressed={selected}
+                    onPress={() => setTab(value)}
+                    className={`h-9 flex-row items-center gap-2 rounded-full px-4 ${
+                      selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
+                    }`}
                   >
-                    <View
-                      className={`h-16 w-[60px] items-center justify-center rounded-xl ${CIRCLE_TOPIC_COLORS[topic].bg}`}
-                    >
-                      <Text
-                        className="text-[11px] font-bold uppercase tracking-wider"
-                        style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}
-                      >
-                        {format(startsAt, "MMM")}
-                      </Text>
-                      <Text className="text-2xl font-bold" style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}>
-                        {format(startsAt, "d")}
-                      </Text>
-                    </View>
-                    <View className="flex-1 gap-1">
-                      <Text className="font-display text-lg text-ink-900 dark:text-ink-50" numberOfLines={1}>
-                        {event.title}
-                      </Text>
-                      <Text className="text-sm text-ink-700 dark:text-ink-200">{format(startsAt, "EEE · h:mm a")}</Text>
-                      {event.location ? (
-                        <Text className="text-sm text-ink-400 dark:text-ink-300" numberOfLines={1}>
-                          {event.location}
-                        </Text>
-                      ) : null}
-                      {going ? <Text className="text-xs font-medium text-primary-600">{going}</Text> : null}
-                    </View>
+                    <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
+                      {t(`circles.${value}`)}
+                    </Text>
+                    {count > 0 ? (
+                      <Text className={`text-xs ${selected ? "text-white/85" : "text-ink-400 dark:text-ink-300"}`}>{count}</Text>
+                    ) : null}
                   </Pressable>
                 );
-              })
-            : null}
+              })}
+            </View>
+
+            {events ? null : <GridSkeleton count={columns * 2} width={cardWidth} height={110} gap={WIDE_GAP} />}
+
+            {events && shown.length === 0 ? (
+              // An empty list as a card, with the next step when there is one.
+              <View
+                className="items-center gap-3 rounded-[22px] bg-white px-8 py-12 dark:bg-ink-800"
+                style={CARD_SHADOW}
+              >
+                <View className={`h-14 w-14 items-center justify-center rounded-2xl ${CIRCLE_TOPIC_COLORS[topic].bg}`}>
+                  <Ionicons name="calendar-outline" size={26} color={CIRCLE_TOPIC_COLORS[topic].fg} />
+                </View>
+                <Text className="font-display text-xl text-ink-900 dark:text-ink-50">
+                  {tab === "upcoming" ? t("circles.noUpcomingEvents") : t("circles.noPastEvents")}
+                </Text>
+                {tab === "upcoming" ? (
+                  <Text className="max-w-[420px] text-center text-sm text-ink-400 dark:text-ink-300">
+                    {t("circles.noUpcomingHint")}
+                  </Text>
+                ) : null}
+                {tab === "upcoming" && canAddEvent ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => router.push(`/(app)/circles/${circleId}/events/new`, { withAnchor: true })}
+                    className="mt-2 h-11 flex-row items-center justify-center gap-1.5 rounded-full bg-primary-500 px-5 web:hover:bg-primary-600"
+                  >
+                    <Ionicons name="add" size={18} color="#FFFFFF" />
+                    <Text className="text-[15px] font-semibold text-white">{t("circles.addEvent")}</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            ) : null}
+
+            <View
+              onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
+              style={{ flexDirection: "row", flexWrap: "wrap", gap: WIDE_GAP }}
+            >
+              {cardWidth > 0
+                ? shown.map((event) => {
+                    const startsAt = new Date(event.starts_at);
+                    const going = goingLine(event);
+                    return (
+                      <Pressable
+                        key={event.id}
+                        onPress={() => router.push(`/(app)/circles/${circleId}/events/${event.id}`, { withAnchor: true })}
+                        style={[{ width: cardWidth }, CARD_SHADOW]}
+                        className="flex-row gap-4 rounded-[22px] bg-white p-5 dark:bg-ink-800"
+                      >
+                        <View
+                          className={`h-16 w-[60px] items-center justify-center rounded-xl ${CIRCLE_TOPIC_COLORS[topic].bg}`}
+                        >
+                          <Text
+                            className="text-[11px] font-bold uppercase tracking-wider"
+                            style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}
+                          >
+                            {format(startsAt, "MMM")}
+                          </Text>
+                          <Text className="text-2xl font-bold" style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}>
+                            {format(startsAt, "d")}
+                          </Text>
+                        </View>
+                        <View className="flex-1 gap-1">
+                          <Text className="font-display text-lg text-ink-900 dark:text-ink-50" numberOfLines={1}>
+                            {event.title}
+                          </Text>
+                          <Text className="text-sm text-ink-700 dark:text-ink-200">{format(startsAt, "EEE · h:mm a")}</Text>
+                          {event.location ? (
+                            <Text className="text-sm text-ink-400 dark:text-ink-300" numberOfLines={1}>
+                              {event.location}
+                            </Text>
+                          ) : null}
+                          {going ? <Text className="text-xs font-medium text-primary-600">{going}</Text> : null}
+                        </View>
+                      </Pressable>
+                    );
+                  })
+                : null}
+            </View>
+          </View>
+          <MembersPanel circleId={circleId} count={circle.member_count} />
         </View>
       </ScrollView>
     );

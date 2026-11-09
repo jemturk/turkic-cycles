@@ -107,6 +107,7 @@
     "upcoming": "Anstehend",
     "past": "Vergangen",
     "noUpcomingEvents": "Noch keine anstehenden Veranstaltungen.",
+    "noUpcomingHint": "Sobald jemand ein Treffen plant, erscheint es hier. Sag in der Zwischenzeit den Mitgliedern Hallo.",
     "noPastEvents": "Keine vergangenen Veranstaltungen.",
     "goingCount_one": "{{count}} nimmt teil",
     "goingCount_other": "{{count}} nehmen teil",
