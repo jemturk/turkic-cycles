@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers. Apple fetches the app links file (no extension)
+# and expects JSON.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+/.well-known/assetlinks.json
+  Content-Type: application/json

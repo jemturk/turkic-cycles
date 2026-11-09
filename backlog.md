@@ -182,10 +182,12 @@ Built and committed but only checked in a browser preview or not at all.
   (needs Android SHA-1 + iOS client IDs and `@react-native-google-signin`).
 - [ ] **Supabase custom domain** — e.g. `auth.joinhalka.com` (paid add-on, needs a paid
   plan), so Google's sign-in screen can say Halka instead of `…supabase.co` (see §2).
-- [ ] **App links for joinhalka.com** [code] — iOS universal links + Android app links
-  (`app.json` associated domains / intent filters, plus `apple-app-site-association`
-  and `assetlinks.json` on the website), so email links open the app directly instead
-  of the "Open the Halka app" step (`src/components/AppHandoff.tsx`).
+- [ ] **App links for joinhalka.com** [code] — `/circles…` links (circle and event pages,
+  as in the emails) open the app when it's installed: `app.json` associated domains and
+  intent filter, `public/.well-known/apple-app-site-association`. Left: Android's
+  `public/.well-known/assetlinks.json` (needs Play's app signing SHA-256), and the
+  account emails (/confirm, /reset-password) still go through the "Open the Halka app"
+  step (`src/components/AppHandoff.tsx`).
 - [ ] **Reply as support@joinhalka.com from Gmail** [you] — Gmail → Settings → Accounts
   → "Send mail as": SMTP `smtp.resend.com`, port 587, user `resend`, a separate Resend
   API key.

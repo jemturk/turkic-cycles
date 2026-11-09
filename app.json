@@ -12,6 +12,7 @@
       "icon": "./assets/icon-ios.png",
       "bundleIdentifier": "com.turek.app",
       "usesAppleSignIn": true,
+      "associatedDomains": ["applinks:joinhalka.com"],
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -60,6 +61,14 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "joinhalka.com", "pathPrefix": "/circles" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
