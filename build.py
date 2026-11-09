@@ -11,6 +11,9 @@ r"""Build, publish, and install Halka.
   -s  share the app bundle through Google Play's internal app sharing and print
       the install link (Play-signed, so it installs over a Play build and back)
   -i  install the newest APK in C:\DEV\Cloud\Apk on the connected device
+  -p  start an iPhone build on EAS (in the cloud, with a new build number) and submit
+      it to TestFlight when it's done; prints the build's link and returns once it's
+      queued, without waiting for the build
 
 Every APK and bundle built is copied to C:\DEV\Cloud\Apk straight away (the newest
 3 of each are kept), and -i and -s use the newest copy there. Building one wipes the
@@ -19,9 +22,11 @@ other from android/ (prebuild regenerates it), so the copies are the ones to tru
   -d  debug: stream every command and its full output (otherwise each step
       shows one progress line, and the output goes to .expo/build.log)
 
-Flags combine (-wa, -ai, -ab, -bs, -wabi, -waid, ...). Each step runs at most once, in
-the order web -> APK -> install -> bundle -> share: with -a the install comes straight
-after the APK, so the phone has it while the bundle builds (without -a, it comes last).
+Flags combine (-wa, -ai, -ab, -bs, -wabi, -waid, -wap, ...). Each step runs at most
+once, in the order iPhone -> web -> APK -> install -> bundle -> share (the iPhone
+build goes first: it only takes the upload here, then builds while the rest runs).
+With -a the install comes straight after the APK, so the phone has it while the
+bundle builds (without -a, it comes last).
 If the install fails and other steps are still to run, it's a warning and they run
 anyway (the exit code is still 1). -s or -i on their own use the last build's copy.
 
@@ -37,11 +42,16 @@ fails, the end of its output is printed along with the log's path.
 Release builds are signed with the upload key in ~/.turek/upload-keystore.properties
 (see plugins/withReleaseSigning.js); without it they use the debug key, and -b stops.
 
-Before -w, -a or -b, scripts/check_anon_access.py checks the live database for data or
+-p on its own can run while another build.py run is going (e.g. -p in a second
+terminal during -wab): it builds nothing locally and logs to .expo/build-ios.log, not
+.expo/build.log. Other flags shouldn't run twice at once -- two local builds share
+android/ and the log.
+
+Before -w, -a, -b or -p, scripts/check_anon_access.py checks the live database for data or
 functions reachable with the public anon key, and stops the build if it finds any
 (--skip-anon-check to bypass, e.g. offline).
 
-Before -w, -a or -b, and again after -b with the bundle's merged manifest,
+Before -w, -a, -b or -p, and again after -b with the bundle's merged manifest,
 scripts/check_declarations.py checks the app against store-declarations.json -- the
 permissions, dependencies and data behind the store forms (Data safety etc.) -- and
 stops on anything new (see store-declarations.md; --skip-declarations-check to bypass).
@@ -85,10 +95,15 @@ DEFAULT_JAVA_HOME = next(iter(sorted((Path.home() / ".jdks").glob("jdk-17*"))), 
 # gitignored.
 STATE_DIR = ROOT / ".expo"
 LOG_PATH = STATE_DIR / "build.log"
+# -p alone logs here instead, so it can run beside another build without clearing
+# that run's log.
+IOS_LOG_PATH = STATE_DIR / "build-ios.log"
 DURATIONS_PATH = STATE_DIR / "build-durations.json"
 DURATIONS_KEPT = 3
 # First-run guesses, in seconds.
-DEFAULT_DURATIONS = {"anon-check": 15, "declarations": 2, "web": 120, "apk": 360, "share": 60, "install": 20}
+DEFAULT_DURATIONS = {
+    "anon-check": 15, "declarations": 2, "ios": 60, "web": 120, "apk": 360, "share": 60, "install": 20,
+}
 BAR_WIDTH = 24
 FAILURE_TAIL_LINES = 30
 
@@ -486,6 +501,35 @@ def copy_build(source: Path, extension: str) -> None:
         note(f"Removed old copy {old.name}")
 
 
+def build_ios() -> None:
+    step("Starting iPhone build on EAS")
+    require_env_file()
+    # --no-wait: EAS builds in the cloud, so this returns once the project is uploaded
+    # and the build queued; --auto-submit sends it to TestFlight when it finishes. The
+    # build number goes up on EAS's side (appVersionSource: remote in eas.json).
+    env = os.environ.copy()
+    env["EAS_BUILD_NO_EXPO_GO_WARNING"] = "true"
+    cmd = npx("eas-cli@latest", "build", "-p", "ios", "--profile", "production", "--auto-submit",
+              "--non-interactive", "--no-wait")
+    log("$ " + " ".join(cmd))
+    # Run directly rather than through run(), to read the build's link and number.
+    result = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8",
+                            errors="replace")
+    output = result.stdout + result.stderr
+    if DEBUG:
+        print(output, end="", flush=True)
+    else:
+        log(output)
+    if result.returncode != 0:
+        raise BuildError(f"eas build failed with exit code {result.returncode}")
+    for line in output.splitlines():
+        if "Incremented buildNumber" in line:
+            note(line.strip("✔ ").strip())
+        elif line.startswith("See logs:"):
+            note("Build: " + line.removeprefix("See logs:").strip())
+    note("Goes to TestFlight when it's done (usually 30-45 minutes)")
+
+
 def check_anon_access() -> None:
     step("Checking anonymous database access")
     # Same interpreter as this script, so it works however `python` resolves.
@@ -540,6 +584,9 @@ def main() -> int:
         "-s", "--share", action="store_true", help="share the bundle through Play's internal app sharing"
     )
     parser.add_argument("-i", "--install", action="store_true", help=f"install the newest APK in {APK_COPY_DIR}")
+    parser.add_argument(
+        "-p", "--iphone", action="store_true", help="start an iPhone build on EAS and submit it to TestFlight"
+    )
     parser.add_argument("-d", "--debug", action="store_true", help="stream every command's full output")
     parser.add_argument(
         "--skip-anon-check", action="store_true", help="don't check the database for anonymous access first"
@@ -551,8 +598,10 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    global DEBUG
+    global DEBUG, LOG_PATH
     DEBUG = args.debug
+    if args.iphone and not (args.web or args.apk or args.bundle or args.share or args.install):
+        LOG_PATH = IOS_LOG_PATH
     if not DEBUG:
         STATE_DIR.mkdir(exist_ok=True)
         LOG_PATH.write_text("", encoding="utf-8")
@@ -564,7 +613,7 @@ def main() -> int:
     if IS_WINDOWS and use_color():
         os.system("")
 
-    if not (args.web or args.apk or args.bundle or args.share or args.install):
+    if not (args.web or args.apk or args.bundle or args.share or args.install or args.iphone):
         parser.print_help()
         return 2
 
@@ -585,12 +634,16 @@ def main() -> int:
 
     total_start = time.monotonic()
     try:
-        if (args.web or args.apk or args.bundle) and not args.skip_anon_check:
+        builds = args.web or args.apk or args.bundle or args.iphone
+        if builds and not args.skip_anon_check:
             with Stage("anon-check", "Checking database access"):
                 check_anon_access()
-        if (args.web or args.apk or args.bundle) and not args.skip_declarations_check:
+        if builds and not args.skip_declarations_check:
             with Stage("declarations", "Checking store declarations"):
                 check_declarations()
+        if args.iphone:
+            with Stage("ios", "Starting iPhone build"):
+                build_ios()
         if args.web:
             with Stage("web", "Deploying web build"):
                 publish_web()
