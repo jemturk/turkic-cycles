@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { Linking, Platform, Pressable, ScrollView, View } from "react-native";
+import { Linking, Platform, Pressable, View } from "react-native";
 import { Text } from "@/components/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
@@ -23,6 +21,7 @@ import { showAlert } from "@/lib/alert";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { CardSkeleton, SkeletonPulse } from "@/components/Skeleton";
 import { FadeIn } from "@/components/FadeIn";
+import { SubPage } from "@/components/SettingsUI";
 
 const MANAGE_SUBSCRIPTIONS_URL = Platform.select({
   ios: "https://apps.apple.com/account/subscriptions",
@@ -99,19 +98,9 @@ export default function Plus() {
     : null;
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950">
-      <ScrollView className="flex-1 px-6 pt-6" contentContainerClassName="gap-4 pb-10">
-        <Pressable onPress={() => router.back()} accessibilityLabel={t("common.back")}>
-          <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
-        </Pressable>
-
-        <View className="items-center gap-3">
-          <View className="h-16 w-16 items-center justify-center rounded-full bg-white dark:bg-ink-800">
-            <Ionicons name="sparkles" size={32} color="#127A87" />
-          </View>
-          <Text className="font-display text-2xl text-ink-900 dark:text-ink-50">{t("plus.title")}</Text>
-          <Text className="text-center text-sm text-ink-700 dark:text-ink-200">{t("plus.subheading")}</Text>
-        </View>
+    // The settings sub-page frame (back, large title, 720 wide on desktop); Back goes
+    // wherever Plus was opened from (Settings, Likes, a profile).
+    <SubPage title={t("plus.title")} subtitle={t("plus.subheading")} parent={null}>
 
         <View className="gap-4 rounded-[22px] border border-transparent bg-white p-4 dark:border-ink-700 dark:bg-ink-800" style={CARD_SHADOW}>
           <Benefit
@@ -202,7 +191,6 @@ export default function Plus() {
             )}
           </FadeIn>
         )}
-      </ScrollView>
-    </SafeAreaView>
+    </SubPage>
   );
 }

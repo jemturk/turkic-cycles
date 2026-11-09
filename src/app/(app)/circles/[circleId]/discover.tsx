@@ -60,7 +60,7 @@ export default function Discover() {
             </Text>
             <Text className="text-sm text-ink-400 dark:text-ink-300">{circle.name}</Text>
           </View>
-          <DiscoverFiltersButton filtersHref={filtersHref} />
+          {/* Filters is in the grid's chip row (DiscoverGrid). */}
         </View>
         {deck}
       </View>

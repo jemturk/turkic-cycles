@@ -5,7 +5,6 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { DiscoverDeck } from "@/components/DiscoverDeck";
-import { DiscoverFiltersButton } from "@/components/DiscoverFilters";
 import { useWideLayout } from "@/hooks/useWideLayout";
 
 const FILTERS = "/(app)/discover/filters";
@@ -22,10 +21,8 @@ export default function GlobalDiscover() {
   if (wide) {
     return (
       <View className="flex-1 gap-5 bg-primary-50 px-20 pt-9 dark:bg-ink-950">
-        <View className="flex-row items-center justify-between">
-          <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.discover")}</Text>
-          <DiscoverFiltersButton filtersHref={FILTERS} />
-        </View>
+        {/* Filters is in the grid's chip row (DiscoverGrid). */}
+        <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.discover")}</Text>
         <DiscoverDeck
           circleId={null}
           emptyLabel={t("discover.globalEmpty")}

@@ -38,6 +38,26 @@ export function DiscoverFiltersButton({ filtersHref, iconColor }: { filtersHref:
   );
 }
 
+// Desktop web: the same as a chip at the end of the grid's chip row (DiscoverGrid),
+// labelled, with the dot while any filter is set.
+export function DiscoverFiltersChip({ filtersHref }: { filtersHref: Href }) {
+  const { t } = useTranslation();
+  const { session } = useSession();
+  const filtered = useHasDiscoverFilters(session?.user.id);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={filtered ? t("discover.filtersOn") : t("discover.filters")}
+      onPress={() => router.push(filtersHref)}
+      className="h-10 flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
+    >
+      <Ionicons name="options-outline" size={16} color="#127A87" />
+      <Text className="text-sm text-ink-900 dark:text-ink-50">{t("discover.filters")}</Text>
+      {filtered ? <View className="h-2 w-2 rounded-full bg-accent-500" /> : null}
+    </Pressable>
+  );
+}
+
 // An empty deck: with filters set, says so and offers to change them, since they're the
 // likeliest reason; otherwise the deck's own "check back soon".
 export function DiscoverEmpty({

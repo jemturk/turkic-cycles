@@ -246,8 +246,11 @@ export default function AppTabsLayout() {
           options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         {/* Plus (paywall / waitlist), opened from Settings and from Connections'
-            Likes you -- hidden for the same reason. */}
-        <Tabs.Screen name="plus" options={NO_TAB_BUTTON} />
+            Likes you -- hidden for the same reason. Laid out like a settings page. */}
+        <Tabs.Screen
+          name="plus"
+          options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_SETTINGS_SCENE_MAX_WIDTH, "start") : null) }}
+        />
         {/* Report (and block), opened from a profile on any tab and from the Safety
             Center -- hidden for the same reason. */}
         <Tabs.Screen name="report" options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }} />

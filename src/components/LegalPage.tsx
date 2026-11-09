@@ -33,8 +33,15 @@ export function LegalPage({ document }: { document: LegalDocument }) {
 
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950">
-      <ScrollView contentContainerClassName={wide ? "items-center px-8 pb-16 pt-8" : "px-4 pb-12 pt-4"}>
-        <View className={`gap-4 ${wide ? "w-full max-w-[760px]" : ""}`}>
+      {/* In Settings on desktop: laid out like every other settings page (SubPage) --
+          on the left, 720 wide, a large title. The public pages stay centred. */}
+      <ScrollView
+        contentContainerClassName={
+          wide ? (publicPage ? "items-center px-8 pb-16 pt-8" : "px-20 pb-12 pt-9") : "px-4 pb-12 pt-4"
+        }
+        showsVerticalScrollIndicator={!wide}
+      >
+        <View className={wide ? (publicPage ? "w-full max-w-[760px] gap-4" : "max-w-[720px] gap-5") : "gap-4"}>
           {wide && publicPage && (
             <Pressable onPress={() => router.replace("/")} className="mb-4 flex-row items-center gap-3 self-start">
               <AppMark size={36} />
@@ -50,7 +57,9 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             >
               <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
             </Pressable>
-            <Text className="font-display text-3xl text-ink-900 dark:text-ink-50">{document.title}</Text>
+            <Text className={`font-display text-ink-900 dark:text-ink-50 ${wide && !publicPage ? "text-4xl" : "text-3xl"}`}>
+              {document.title}
+            </Text>
             <Text className="text-sm text-ink-400 dark:text-ink-300">Last updated {LEGAL_UPDATED}</Text>
           </View>
 

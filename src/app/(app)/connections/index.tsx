@@ -311,8 +311,6 @@ export default function Connections() {
     : GRID_COLUMNS;
   const fitWidth = gridWidth > 0 ? Math.floor((gridWidth - gap * (columns - 1)) / columns) : 0;
   const cardWidth = wide ? Math.min(WIDE_MAX_CARD_WIDTH, fitWidth) : fitWidth;
-  // The cards' actual extent, so the title row (and its search box) ends where they do.
-  const gridContentWidth = cardWidth > 0 ? columns * cardWidth + (columns - 1) * gap : undefined;
 
   function refetch() {
     refetchMatched();
@@ -390,21 +388,23 @@ export default function Connections() {
         contentContainerClassName={wide ? "grow gap-5 pb-10" : "grow gap-6 pb-6"}
         showsVerticalScrollIndicator={!wide}
       >
-        {/* Desktop web: a large title with search, and the tabs up here. */}
+        {/* Desktop web: a large title, and the tabs up here with search beside them --
+            next to the controls, not off at the window's far edge. */}
         {wide ? (
           <>
-            <View className="flex-row flex-wrap items-center gap-4" style={{ maxWidth: gridContentWidth }}>
-              <Text className="flex-1 font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.connections")}</Text>
+            <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.connections")}</Text>
+            <View className="flex-row flex-wrap items-center gap-2">
+              <DesktopTabs tabs={tabItems} value={tab} onChange={selectTab} />
+              <View className="mx-1 h-5 w-px bg-primary-100 dark:bg-ink-700" />
               <Pressable
                 accessibilityRole="search"
                 onPress={() => openSearch(true)}
-                className="h-11 w-[320px] flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-ink-800"
+                className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
               >
-                <Ionicons name="search-outline" size={18} color="#8A7C76" />
-                <Text className="text-[15px] text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
+                <Ionicons name="search-outline" size={16} color="#8A7C76" />
+                <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
               </Pressable>
             </View>
-            <DesktopTabs tabs={tabItems} value={tab} onChange={selectTab} />
           </>
         ) : null}
 

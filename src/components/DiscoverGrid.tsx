@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { Href } from "expo-router";
 
 import { Text } from "@/components/Text";
-import { DiscoverEmpty } from "@/components/DiscoverFilters";
+import { DiscoverEmpty, DiscoverFiltersChip } from "@/components/DiscoverFilters";
 import { useSession } from "@/hooks/useSession";
 import { useDiscoverCandidates, useRecordSwipe } from "@/hooks/useDiscover";
 import { useOtherUserVerificationStatus } from "@/hooks/useVerification";
@@ -183,23 +183,29 @@ export function DiscoverGrid({
         contentContainerClassName="gap-5 px-3 pb-10 pt-2"
         showsVerticalScrollIndicator={false}
       >
-        {offeredTypes.length > 1 ? (
-          <View className="flex-row flex-wrap gap-2">
-            <FilterChip
-              label={t("circles.filterAll")}
-              selected={lookingFor === null}
-              onPress={() => setLookingFor(null)}
-            />
-            {offeredTypes.map((type) => (
+        {/* What they're looking for, then Filters -- beside the chips, not off at the
+            window's far edge. */}
+        <View className="flex-row flex-wrap items-center gap-2">
+          {offeredTypes.length > 1 ? (
+            <>
               <FilterChip
-                key={type}
-                label={t(`constants.connectionTypes.${type}`)}
-                selected={lookingFor === type}
-                onPress={() => setLookingFor(type)}
+                label={t("circles.filterAll")}
+                selected={lookingFor === null}
+                onPress={() => setLookingFor(null)}
               />
-            ))}
-          </View>
-        ) : null}
+              {offeredTypes.map((type) => (
+                <FilterChip
+                  key={type}
+                  label={t(`constants.connectionTypes.${type}`)}
+                  selected={lookingFor === type}
+                  onPress={() => setLookingFor(type)}
+                />
+              ))}
+              <View className="mx-1 h-5 w-px bg-primary-100 dark:bg-ink-700" />
+            </>
+          ) : null}
+          <DiscoverFiltersChip filtersHref={filtersHref} />
+        </View>
 
         {isLoading ? (
           <View onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
