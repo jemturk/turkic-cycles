@@ -135,8 +135,12 @@ function PersonCard({
     // stretch alignment overrode aspectRatio, so cards were only as tall as their text
     // band and came out wide rather than square.
     <View className="rounded-[22px]" style={[{ width, height: width }, CARD_SHADOW]}>
+      {/* No border on a photo card: the photo fills the area inside it, so the border
+          showed as a thin white (dark mode: grey) rim around the photo. */}
       <Pressable
-        className="h-full w-full items-center justify-center gap-2 overflow-hidden rounded-[22px] border border-transparent bg-white p-2 dark:border-ink-700 dark:bg-ink-800"
+        className={`h-full w-full items-center justify-center gap-2 overflow-hidden rounded-[22px] bg-white p-2 dark:bg-ink-800 ${
+          cover ? "" : "border border-transparent dark:border-ink-700"
+        }`}
         onPress={onPress}
       >
         {cover ? (
