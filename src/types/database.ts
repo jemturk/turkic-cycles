@@ -312,9 +312,12 @@ export type Database = {
       }
       event_cancellation_notices: {
         Row: {
+          calendar_recipients: string[]
           circle_id: string | null
           circle_name: string
           created_at: string
+          ends_at: string | null
+          event_id: string | null
           event_title: string
           id: string
           kind: string
@@ -322,9 +325,12 @@ export type Database = {
           starts_at: string
         }
         Insert: {
+          calendar_recipients?: string[]
           circle_id?: string | null
           circle_name: string
           created_at?: string
+          ends_at?: string | null
+          event_id?: string | null
           event_title: string
           id?: string
           kind: string
@@ -332,9 +338,12 @@ export type Database = {
           starts_at: string
         }
         Update: {
+          calendar_recipients?: string[]
           circle_id?: string | null
           circle_name?: string
           created_at?: string
+          ends_at?: string | null
+          event_id?: string | null
           event_title?: string
           id?: string
           kind?: string
