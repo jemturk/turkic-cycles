@@ -611,8 +611,10 @@ function SwipeDeck({ circleId, emptyLabel, filtersHref, onOpenProfile }: Discove
               below stay put. */}
           <View style={{ flex: 1 }}>
           <GestureDetector gesture={swipe}>
+            {/* Rounded like the cards (rounded-3xl): mid-drag, a card sliding out is cut
+                off by this frame, which with square corners left it square-cornered. */}
             <Animated.View
-              style={[{ flex: 1, overflow: "hidden" }, frameStyle]}
+              style={[{ flex: 1, overflow: "hidden", borderRadius: 24 }, frameStyle]}
               onLayout={(e) => {
                 const height = e.nativeEvent.layout.height + ROLL_GAP;
                 step.set(height);
