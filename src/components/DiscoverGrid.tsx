@@ -24,6 +24,9 @@ const GAP = 20;
 const MIN_CARD_WIDTH = 260;
 const MAX_CARD_WIDTH = 300;
 const MAX_COLUMNS = 3;
+// The grid is never wider than MAX_COLUMNS of the widest cards: cards stop growing at
+// MAX_CARD_WIDTH, and without this a fourth would fit in the space left beside them.
+const MAX_GRID_WIDTH = MAX_COLUMNS * MAX_CARD_WIDTH + (MAX_COLUMNS - 1) * GAP;
 // Portrait, a little less tall than the phone's card.
 const CARD_ASPECT = 5 / 4;
 
@@ -208,13 +211,13 @@ export function DiscoverGrid({
         </View>
 
         {isLoading ? (
-          <View onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
+          <View style={{ maxWidth: MAX_GRID_WIDTH }} onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
             <GridSkeleton count={columns * 2} width={cardWidth} height={Math.round(cardWidth * CARD_ASPECT)} gap={GAP} />
           </View>
         ) : visible.length === 0 ? (
           <DiscoverEmpty label={emptyLabel} filtersHref={filtersHref} className="py-24" />
         ) : (
-          <View onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
+          <View style={{ maxWidth: MAX_GRID_WIDTH }} onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
             <FadeIn style={{ flexDirection: "row", flexWrap: "wrap", gap: GAP }}>
               {cardWidth > 0
                 ? visible.map((person) => (

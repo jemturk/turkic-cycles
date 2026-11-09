@@ -87,20 +87,24 @@ export function CirclePageSkeleton({ onBack, wide }: { onBack: () => void; wide:
       <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
     </Pressable>
   );
+  // Desktop: the title row alone, at its real size and place (back, the 56 icon tile,
+  // the large title, the details) -- the page's own placeholders follow once the
+  // circle is in, so nothing here stands in for content shaped differently.
   if (wide) {
     return (
       <View className="flex-1 gap-5 bg-primary-50 px-20 pt-9 dark:bg-ink-950">
         <View className="flex-row items-center gap-4">
-          {back}
+          <View className="h-10 w-10 items-center justify-center">{back}</View>
           <SkeletonPulse style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 16 }}>
             <Bone className="h-14 w-14 rounded-2xl" />
-            <View className="flex-1 gap-2">
-              <Bone className="h-8 w-72 rounded-full" />
-              <Bone className="h-3.5 w-40 rounded-full" />
+            <View className="gap-1">
+              <View className="h-10 justify-center">
+                <Bone className="h-8 w-72 rounded-full" />
+              </View>
+              <Bone className="h-6 w-52 rounded-full" />
             </View>
           </SkeletonPulse>
         </View>
-        <RowsSkeleton rows={4} avatar={48} />
       </View>
     );
   }

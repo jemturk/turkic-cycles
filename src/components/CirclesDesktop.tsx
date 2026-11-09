@@ -18,7 +18,7 @@ import { useSearchOverlay } from "@/stores/searchOverlay";
 import { CIRCLE_TOPIC_COLORS, CIRCLE_TOPIC_ICONS, type CircleTopic } from "@/constants/circles";
 import { UpcomingEventsRail } from "@/components/UpcomingEventsRail";
 import { ToggleChip } from "@/components/ToggleChip";
-import { GridSkeleton } from "@/components/Skeleton";
+import { CircleCardsSkeleton } from "@/components/Skeleton";
 import { CARD_SHADOW } from "@/theme/surfaces";
 
 type Circle = NonNullable<ReturnType<typeof useCircles>["data"]>[number];
@@ -213,7 +213,7 @@ export function CirclesDesktop() {
             style={{ flexDirection: "row", flexWrap: "wrap", gap: GAP }}
           >
             {isLoading ? (
-              <GridSkeleton count={columns * 2} width={cardWidth} height={150} gap={GAP} />
+              <CircleCardsSkeleton count={6} width={cardWidth} gap={GAP} />
             ) : cardWidth > 0 ? (
               shownCircles.map(renderCircle)
             ) : null}

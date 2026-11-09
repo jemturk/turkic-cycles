@@ -27,7 +27,7 @@ import { useWideLayout } from "@/hooks/useWideLayout";
 import { goUp } from "@/lib/goUp";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
-import { Bone, GridSkeleton, RowsSkeleton, SkeletonPulse } from "@/components/Skeleton";
+import { Bone, EventCardsSkeleton, RowsSkeleton, SkeletonPulse } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
 
 type Tab = "upcoming" | "past";
@@ -259,7 +259,7 @@ export default function CircleEvents() {
               })}
             </View>
 
-            {events ? null : <GridSkeleton count={columns * 2} width={cardWidth} height={110} gap={WIDE_GAP} />}
+            {events ? null : <EventCardsSkeleton count={columns} width={cardWidth} gap={WIDE_GAP} />}
 
             {events && shown.length === 0 ? (
               // An empty list as a card, with the next step when there is one.

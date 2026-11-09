@@ -408,7 +408,13 @@ export default function Connections() {
           </>
         ) : null}
 
-        <View className={isEmpty ? "flex-1" : undefined} onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}>
+        <View
+          className={isEmpty ? "flex-1" : undefined}
+          // Desktop: never wider than three of the widest cards, so a fourth can't fit
+          // in the space left beside them (cards stop growing at WIDE_MAX_CARD_WIDTH).
+          style={wide ? { maxWidth: WIDE_MAX_COLUMNS * WIDE_MAX_CARD_WIDTH + (WIDE_MAX_COLUMNS - 1) * WIDE_GRID_GAP } : undefined}
+          onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
+        >
           {showLikesTeaser ? (
             <View className="gap-4">
               {cardWidth > 0 ? (

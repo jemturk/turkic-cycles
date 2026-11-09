@@ -123,6 +123,65 @@ export function GridSkeleton({
   );
 }
 
+// Desktop Circles: cards shaped like the circle cards (CirclesDesktop) -- the icon tile
+// top left, the name, two lines of description, the details -- at their height.
+export function CircleCardsSkeleton({ count, width, gap }: { count: number; width: number; gap: number }) {
+  if (width <= 0) return null;
+  return (
+    <SkeletonPulse style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
+      {Array.from({ length: count }, (_, index) => (
+        <View key={index} className="rounded-[22px]" style={[{ width }, CARD_SHADOW]}>
+          <View className="gap-3 rounded-[22px] bg-white p-5 dark:bg-ink-800">
+            <Bone className="h-11 w-11 rounded-[14px]" />
+            <View className="gap-1.5">
+              <View className="h-6 justify-center">
+                <Bone className="h-5 w-1/2 rounded-full" />
+              </View>
+              <View className="h-[18px] justify-center">
+                <Bone className="h-3.5 w-11/12 rounded-full" />
+              </View>
+              <View className="h-[18px] justify-center">
+                <Bone className="h-3.5 w-2/3 rounded-full" />
+              </View>
+            </View>
+            <View className="h-4 justify-center">
+              <Bone className="h-3 w-3/5 rounded-full" />
+            </View>
+          </View>
+        </View>
+      ))}
+    </SkeletonPulse>
+  );
+}
+
+// Desktop circle page: cards shaped like its event cards -- the date tile on the left,
+// the title, when and where.
+export function EventCardsSkeleton({ count, width, gap }: { count: number; width: number; gap: number }) {
+  if (width <= 0) return null;
+  return (
+    <SkeletonPulse style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
+      {Array.from({ length: count }, (_, index) => (
+        <View key={index} className="rounded-[22px]" style={[{ width }, CARD_SHADOW]}>
+          <View className="flex-row gap-4 rounded-[22px] bg-white p-5 dark:bg-ink-800">
+            <Bone className="h-16 w-[60px] rounded-xl" />
+            <View className="flex-1 gap-1">
+              <View className="h-7 justify-center">
+                <Bone className="h-4 w-3/4 rounded-full" />
+              </View>
+              <View className="h-5 justify-center">
+                <Bone className="h-3 w-1/3 rounded-full" />
+              </View>
+              <View className="h-5 justify-center">
+                <Bone className="h-3 w-1/2 rounded-full" />
+              </View>
+            </View>
+          </View>
+        </View>
+      ))}
+    </SkeletonPulse>
+  );
+}
+
 // One Settings-style group: an optional small title, then a card of icon-tile rows.
 export function GroupSkeleton({ rows, title = true }: { rows: number; title?: boolean }) {
   return (
