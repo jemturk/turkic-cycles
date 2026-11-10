@@ -128,6 +128,12 @@
     "attendeesGoing": "Katılıyor",
     "attendeesInterested": "İlgileniyor",
     "noRsvpsYet": "Henüz kimse yanıt vermedi. İlk sen ol!",
+    "noRsvpsEnded": "Bu etkinliğe kimse yanıt vermedi.",
+    "eventEnded": "Bu etkinlik sona erdi.",
+    "eventEndedYou": {
+      "going": "Katılacağını söylemiştin.",
+      "interested": "İlgilendiğini söylemiştin."
+    },
     "members": "Üyeler",
     "seeAll": "Tümünü gör · {{count}}",
     "rsvpLabel": "Katılım durumu",

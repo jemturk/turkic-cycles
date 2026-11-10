@@ -91,7 +91,26 @@ export default function CircleEventDetail() {
   const isJoined = (memberships ?? []).includes(circle.id);
   const location = [circle.city, circle.state, circle.country].filter(Boolean).join(", ");
 
-  const rsvpChips = (
+  // Once the event is over (its end, or two hours after the start when it has none),
+  // there's nothing to reply to: a line saying so, with the reply you gave, in place of
+  // the RSVP chips.
+  const ended =
+    !!event &&
+    (event.ends_at ? new Date(event.ends_at) : new Date(new Date(event.starts_at).getTime() + 2 * 60 * 60 * 1000)) <
+      new Date();
+  const rsvpChips = ended ? (
+    <View className="flex-row items-center gap-2">
+      <Ionicons name="checkmark-done-outline" size={18} color="#A99C95" />
+      <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">
+        {[
+          t("circles.eventEnded"),
+          rsvp?.status === "going" || rsvp?.status === "interested" ? t(`circles.eventEndedYou.${rsvp.status}`) : null,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      </Text>
+    </View>
+  ) : (
     <SingleSelectChips
       label={t("circles.rsvpLabel")}
       options={RSVP_STATUSES.map((s) => ({ value: s.value, label: t(`circles.rsvp.${s.value}`) }))}
@@ -119,7 +138,7 @@ export default function CircleEventDetail() {
     eventLoading || (event && !attendees) ? placeholderCard(2) : !event || !attendees ? null : groups.length === 0 ? (
       <View className="flex-row items-center gap-3 rounded-[22px] bg-white p-5 dark:bg-ink-800" style={CARD_SHADOW}>
         <Ionicons name="people-outline" size={20} color="#A99C95" />
-        <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t("circles.noRsvpsYet")}</Text>
+        <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t(ended ? "circles.noRsvpsEnded" : "circles.noRsvpsYet")}</Text>
       </View>
     ) : (
       groups.map((group) => (

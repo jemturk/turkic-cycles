@@ -136,6 +136,12 @@
     "attendeesGoing": "Идут",
     "attendeesInterested": "Интересуются",
     "noRsvpsYet": "Пока никто не ответил. Будьте первыми!",
+    "noRsvpsEnded": "На это событие никто не ответил.",
+    "eventEnded": "Это событие уже прошло.",
+    "eventEndedYou": {
+      "going": "Вы собирались пойти.",
+      "interested": "Вам было интересно."
+    },
     "members": "Участники",
     "seeAll": "Смотреть все ({{count}})",
     "rsvpLabel": "Участие",

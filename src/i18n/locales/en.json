@@ -128,6 +128,12 @@
     "attendeesGoing": "Going",
     "attendeesInterested": "Interested",
     "noRsvpsYet": "No one has replied yet. Be the first!",
+    "noRsvpsEnded": "No one replied to this event.",
+    "eventEnded": "This event has ended.",
+    "eventEndedYou": {
+      "going": "You were going.",
+      "interested": "You were interested."
+    },
     "members": "Members",
     "seeAll": "See all {{count}}",
     "rsvpLabel": "RSVP",

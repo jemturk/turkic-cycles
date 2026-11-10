@@ -128,6 +128,12 @@
     "attendeesGoing": "Zusagen",
     "attendeesInterested": "Interessiert",
     "noRsvpsYet": "Noch hat niemand geantwortet. Sei die erste Person!",
+    "noRsvpsEnded": "Auf diese Veranstaltung hat niemand geantwortet.",
+    "eventEnded": "Diese Veranstaltung ist vorbei.",
+    "eventEndedYou": {
+      "going": "Du hattest zugesagt.",
+      "interested": "Du warst interessiert."
+    },
     "members": "Mitglieder",
     "seeAll": "Alle {{count}} ansehen",
     "rsvpLabel": "Zusage",
