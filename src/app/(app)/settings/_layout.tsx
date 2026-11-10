@@ -20,7 +20,6 @@ export default function SettingsLayout() {
       <Stack.Screen name="static-page" />
       <Stack.Screen name="guidelines" />
       <Stack.Screen name="help" />
-      <Stack.Screen name="legal-documents" />
       <Stack.Screen name="legal" />
       <Stack.Screen name="verification" />
       <Stack.Screen name="safety" />

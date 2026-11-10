@@ -879,7 +879,7 @@
         },
         "delete": {
           "q": "Wie lösche ich mein Konto?",
-          "a": "Einstellungen > Konto > Konto löschen, ganz unten. Alles wird sofort gelöscht und lässt sich nicht wiederherstellen. Wenn du Plus hast, kündige es vorher in deinem Store-Konto. Ohne App geht es unter joinhalka.com/delete-account."
+          "a": "Einstellungen > Konto löschen, ganz unten. Alles wird sofort gelöscht und lässt sich nicht wiederherstellen. Wenn du Plus hast, kündige es vorher in deinem Store-Konto. Ohne App geht es unter joinhalka.com/delete-account."
         }
       },
       "contactTitle": "Brauchst du noch Hilfe?",
@@ -940,7 +940,6 @@
     },
     "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
-    "legal": "Rechtliches",
     "whatMatters": "Was dir am wichtigsten ist"
   },
   "branching": {

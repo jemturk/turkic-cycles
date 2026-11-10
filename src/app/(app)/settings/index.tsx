@@ -1,4 +1,4 @@
-import { Children, type ReactNode } from "react";
+import { Children, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Switch, View } from "react-native";
 import { Text } from "@/components/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -19,6 +19,7 @@ import {
   useSetMyTestVerified,
 } from "@/hooks/usePlus";
 import {
+  useDeleteAccount,
   useUpdateAppLocale,
   useUpdateDiscoverable,
   useUpdateNotificationPreferences,
@@ -28,11 +29,13 @@ import {
   useUpdateThemePreference,
 } from "@/hooks/useSettings";
 import { useOnboardingStore } from "@/stores/onboarding";
+import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Avatar } from "@/components/Avatar";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { showAlert } from "@/lib/alert";
 import { CARD_SHADOW } from "@/theme/surfaces";
+import { forgetSignedIn } from "@/lib/returningUser";
 import { SettingsSkeleton } from "@/components/Skeleton";
 import { FadeIn } from "@/components/FadeIn";
 
@@ -62,8 +65,9 @@ const SECTION_ROW_CLASS = "flex-row items-center justify-between gap-3 px-4 py-3
 const WIDE_ROW_CLASS = "flex-row items-center justify-between gap-3 px-5 py-3.5";
 
 // One setting: icon, label (and an optional hint behind an (i) beside it), then either a value
-// and a › for rows that open a page (onPress), or a control (`right`). `stacked` puts
-// the control under the label on a phone, for rows of choices that need the width.
+// and a › for rows that open a page (onPress), or a control (`right`). `iconOnly`
+// keeps just the icon on a phone, for rows whose controls need the width (the
+// label still reaches screen readers).
 function Row({
   icon,
   label,
@@ -73,7 +77,7 @@ function Row({
   right,
   danger = false,
   solid = false,
-  stacked = false,
+  iconOnly = false,
 }: {
   icon: IconName;
   label: string;
@@ -83,47 +87,40 @@ function Row({
   right?: ReactNode;
   danger?: boolean;
   solid?: boolean;
-  stacked?: boolean;
+  iconOnly?: boolean;
 }) {
   const { t } = useTranslation();
   const wide = useWideLayout();
-  const below = stacked && !wide;
+  const showLabel = wide || !iconOnly;
   const className = `${wide ? WIDE_ROW_CLASS : SECTION_ROW_CLASS} ${onPress ? "web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700" : ""}`;
-  const heading = (
-    <View className="flex-1 flex-row items-center gap-3">
-      <RowIcon icon={icon} danger={danger} solid={solid} />
-      <View className="flex-1">
-        <View className="flex-row flex-wrap items-center gap-1.5">
-          <Text className={`text-base ${danger ? "text-accent-600" : "text-ink-900 dark:text-ink-50"}`}>{label}</Text>
-          {/* The explanation behind an (i), so the row stays one line next to its control. */}
-          {hint ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("common.moreInfo")}
-              accessibilityHint={hint}
-              hitSlop={10}
-              onPress={() => showAlert(label, hint)}
-            >
-              <Ionicons name="information-circle-outline" size={18} color="#A99C95" />
-            </Pressable>
-          ) : null}
-        </View>
-      </View>
-    </View>
-  );
-  // Phone, stacked: the label on its own line, the choices under it, lined up with
-  // the label (past the 36 icon tile and its 12 gap).
-  if (below) {
-    return (
-      <View className="gap-2.5 px-4 py-3">
-        {heading}
-        <View className="ml-12">{right}</View>
-      </View>
-    );
-  }
   const content = (
     <>
-      {heading}
+      <View
+        className={`flex-row items-center gap-3 ${showLabel ? "flex-1" : ""}`}
+        accessible={!showLabel}
+        accessibilityLabel={showLabel ? undefined : label}
+      >
+        <RowIcon icon={icon} danger={danger} solid={solid} />
+        {showLabel ? (
+          <View className="flex-1">
+            <View className="flex-row flex-wrap items-center gap-1.5">
+              <Text className={`text-base ${danger ? "text-accent-600" : "text-ink-900 dark:text-ink-50"}`}>{label}</Text>
+              {/* The explanation behind an (i), so the row stays one line next to its control. */}
+              {hint ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("common.moreInfo")}
+                  accessibilityHint={hint}
+                  hitSlop={10}
+                  onPress={() => showAlert(label, hint)}
+                >
+                  <Ionicons name="information-circle-outline" size={18} color="#A99C95" />
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
+        ) : null}
+      </View>
       {right}
       {onPress ? (
         <View className="flex-row items-center gap-1.5">
@@ -196,14 +193,18 @@ export default function Settings() {
   const updateVisibility = useUpdateProfileVisibility(userId);
   const updateLocationVisibility = useUpdateLocationVisibility(userId);
   const updateDiscoverable = useUpdateDiscoverable(userId);
+  const deleteAccount = useDeleteAccount();
   const resetOnboardingStore = useOnboardingStore((s) => s.reset);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const wide = useWideLayout();
 
   const location = [profile?.city, profile?.state].filter(Boolean).join(", ");
 
-  const signOut = async () => {
+  // local: after deleting the account the session is already invalid server-side,
+  // so a global sign-out would fail -- just drop the session on this device.
+  const signOut = async (scope: "global" | "local" = "global") => {
     resetOnboardingStore();
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope });
     router.replace("/");
   };
 
@@ -283,9 +284,9 @@ export default function Settings() {
       <Row
         icon="language-outline"
         label={t("settings.appLanguage")}
-        stacked
+        iconOnly
         right={
-          <View className={`flex-row flex-wrap gap-2 ${wide ? "justify-end" : ""}`}>
+          <View className="flex-row flex-wrap justify-end gap-2">
             <Chip
               label="EN"
               selected={(profile?.app_locale ?? "en") === "en"}
@@ -300,7 +301,7 @@ export default function Settings() {
       <Row
         icon="contrast-outline"
         label={t("settings.theme")}
-        stacked
+        iconOnly
         right={
           <View className="flex-row gap-2">
             <Chip
@@ -319,7 +320,7 @@ export default function Settings() {
       <Row
         icon="text-outline"
         label={t("settings.textSize")}
-        stacked
+        iconOnly
         right={
           <View className="flex-row gap-2">
             <Chip
@@ -403,7 +404,6 @@ export default function Settings() {
       <Row
         icon="eye-outline"
         label={t("settings.profileVisibility")}
-        stacked
         right={
           <View className="flex-row gap-2">
             <Chip
@@ -423,9 +423,8 @@ export default function Settings() {
         icon="location-outline"
         label={t("settings.locationShown")}
         hint={t("settings.locationShownHint")}
-        stacked
         right={
-          <View className={`flex-row flex-wrap gap-2 ${wide ? "justify-end" : ""}`}>
+          <View className="flex-row flex-wrap justify-end gap-2">
             {(["city", "state", "country"] as const).map((level) => (
               <Chip
                 key={level}
@@ -490,12 +489,19 @@ export default function Settings() {
       />
       <Row
         icon="document-text-outline"
-        label={t("settings.legal")}
-        onPress={() => router.push("/(app)/settings/legal-documents", { withAnchor: true })}
+        label={t("settings.privacyPolicy")}
+        onPress={() => router.push("/(app)/settings/legal?doc=privacy", { withAnchor: true })}
+      />
+      <Row
+        icon="reader-outline"
+        label={t("settings.termsOfService")}
+        onPress={() => router.push("/(app)/settings/legal?doc=terms", { withAnchor: true })}
       />
     </Section>
   );
 
+  // Log out and Delete account as rows (Delete in coral); confirming the delete
+  // opens under them.
   // Temporary: named testers switch their own tier and Verified badge to try each state. English only,
   // like any test tool; removed again once purchases are tested for real.
   const testSection = isTierTester ? (
@@ -503,9 +509,8 @@ export default function Settings() {
       <Row
         icon="flask-outline"
         label="Subscription tier"
-        stacked
         right={
-          <View className={`flex-row flex-wrap gap-2 ${wide ? "justify-end" : ""}`}>
+          <View className="flex-row flex-wrap justify-end gap-2">
             {(["free", "plus", "premium"] as const).map((tier) => (
               <Chip
                 key={tier}
@@ -535,12 +540,42 @@ export default function Settings() {
     </Section>
   ) : null;
 
-  // Log out on its own: Delete account is on the Account page, a step away from a
-  // stray tap.
   const dangerSection = (
-    <Section>
-      <Row icon="log-out-outline" label={t("settings.logOut")} solid onPress={() => signOut()} />
-    </Section>
+    <>
+      <Section>
+        <Row icon="log-out-outline" label={t("settings.logOut")} solid onPress={() => signOut()} />
+        <Row
+          icon="trash-outline"
+          label={t("settings.deleteAccount")}
+          danger
+          onPress={() => setConfirmingDelete(true)}
+        />
+      </Section>
+
+      {confirmingDelete ? (
+        <View className="gap-2 rounded-xl border border-accent-500 bg-white dark:bg-ink-800 p-4">
+          <Text className="text-sm text-ink-700 dark:text-ink-200">{t("settings.deleteAccountWarning")}</Text>
+          <View className="flex-row gap-2">
+            <View className="flex-1">
+              <Button label={t("settings.cancel")} variant="secondary" onPress={() => setConfirmingDelete(false)} />
+            </View>
+            <View className="flex-1">
+              <Button
+                label={deleteAccount.isPending ? t("common.loading") : t("settings.confirmDelete")}
+                disabled={deleteAccount.isPending}
+                onPress={() =>
+                  deleteAccount.mutate(undefined, {
+                    // A deleted account is a fresh start: the intro again, not Log in.
+                    onSuccess: () => forgetSignedIn().then(() => signOut("local")),
+                    onError: () => showAlert(t("settings.deleteAccountFailed")),
+                  })
+                }
+              />
+            </View>
+          </View>
+        </View>
+      ) : null}
+    </>
   );
 
   // Desktop web: a large title and the sections as cards in two columns, in place

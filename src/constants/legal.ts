@@ -207,7 +207,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         "- Edit your profile, matching choices and settings at any time in the app.",
         "- Withdraw consent for sensitive information at any time in Edit profile, as described above.",
-        "- Delete your account at any time in Settings > Account > Delete account.",
+        "- Delete your account at any time in Settings > Delete account.",
         "- Turn notifications or location access off in the app or your device settings.",
         "- Ask us for a copy of your information, or to correct or delete it, by emailing " + LEGAL_CONTACT + ".",
         "Depending on where you live, you may have further rights:",
@@ -398,7 +398,7 @@ export const DELETE_ACCOUNT: LegalDocument = {
       heading: "In the app",
       body: [
         "- Open the app and sign in.",
-        "- Go to Settings > Account and tap Delete account.",
+        "- Go to Settings and tap Delete account.",
         "- Confirm. Your account is deleted straight away and you're signed out.",
       ],
     },
@@ -407,7 +407,7 @@ export const DELETE_ACCOUNT: LegalDocument = {
       body: [
         "- Go to https://joinhalka.com and sign in with the same email and password, or Google account. " +
           "(Sign in with Apple works in the iPhone app only; if that's how you signed up, use the app or email us.)",
-        "- Open Settings > Account and choose Delete account, then confirm.",
+        "- Open Settings and choose Delete account, then confirm.",
       ],
     },
     {

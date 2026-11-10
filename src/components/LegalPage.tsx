@@ -22,11 +22,11 @@ export function LegalPage({ document }: { document: LegalDocument }) {
   // logo and name; in Settings the sidebar already shows them.
   const publicPage = useSegments()[0] === "(auth)";
 
-  // In Settings: up to Legal (goUp). The public pages are opened from the
+  // In Settings: up to Settings (goUp). The public pages are opened from the
   // welcome screens or straight from a link (a store listing, an email); with no
   // history to go back through, go to the start instead.
   function goBack() {
-    if (!publicPage) goUp("/(app)/settings/legal-documents");
+    if (!publicPage) goUp("/(app)/settings");
     else if (navigation.canGoBack()) router.back();
     else router.replace("/");
   }
