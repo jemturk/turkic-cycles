@@ -879,7 +879,7 @@
         },
         "delete": {
           "q": "Hesabımı nasıl silerim?",
-          "a": "Ayarlar > Hesabı sil, en altta. Her şey hemen silinir ve geri alınamaz. Plus'ın varsa önce mağaza hesabından iptal et. Uygulama olmadan joinhalka.com/delete-account adresinden silebilirsin."
+          "a": "Ayarlar > Hesap > Hesabı sil, en altta. Her şey hemen silinir ve geri alınamaz. Plus'ın varsa önce mağaza hesabından iptal et. Uygulama olmadan joinhalka.com/delete-account adresinden silebilirsin."
         }
       },
       "contactTitle": "Hâlâ yardım mı lazım?",
@@ -940,6 +940,7 @@
     },
     "privacyPolicy": "Gizlilik politikası",
     "termsOfService": "Kullanım koşulları",
+    "legal": "Yasal",
     "whatMatters": "Senin için en önemlisi"
   },
   "branching": {

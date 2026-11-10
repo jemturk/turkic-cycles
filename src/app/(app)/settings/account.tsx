@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { Text } from "@/components/Text";
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { supabase } from "@/api/client";
 import { useSession } from "@/hooks/useSession";
+import { useDeleteAccount } from "@/hooks/useSettings";
+import { useOnboardingStore } from "@/stores/onboarding";
+import { forgetSignedIn } from "@/lib/returningUser";
 import { passwordComplexitySchema } from "@/schemas/auth";
 import { Button } from "@/components/Button";
 import { TextField } from "@/components/TextField";
@@ -17,6 +21,19 @@ export default function Account() {
   const [newPassword, setNewPassword] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const deleteAccount = useDeleteAccount();
+  const resetOnboardingStore = useOnboardingStore((s) => s.reset);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+  // A deleted account is a fresh start: the intro again, not Log in. The session is
+  // already invalid server-side, so only drop it on this device (a global sign-out
+  // would fail).
+  async function afterDelete() {
+    await forgetSignedIn();
+    resetOnboardingStore();
+    await supabase.auth.signOut({ scope: "local" });
+    router.replace("/");
+  }
 
   async function onChangePassword() {
     const result = passwordComplexitySchema.safeParse(newPassword);
@@ -67,6 +84,32 @@ export default function Account() {
           onPress={onChangePassword}
         />
       </Card>
+      {/* Delete account last, in coral; confirming opens in place. */}
+      <Group>
+        <Item icon="trash-outline" danger title={t("settings.deleteAccount")} onPress={() => setConfirmingDelete(true)} />
+      </Group>
+      {confirmingDelete ? (
+        <View className="gap-2 rounded-xl border border-accent-500 bg-white p-4 dark:bg-ink-800">
+          <Text className="text-sm text-ink-700 dark:text-ink-200">{t("settings.deleteAccountWarning")}</Text>
+          <View className="flex-row gap-2">
+            <View className="flex-1">
+              <Button label={t("settings.cancel")} variant="secondary" onPress={() => setConfirmingDelete(false)} />
+            </View>
+            <View className="flex-1">
+              <Button
+                label={deleteAccount.isPending ? t("common.loading") : t("settings.confirmDelete")}
+                disabled={deleteAccount.isPending}
+                onPress={() =>
+                  deleteAccount.mutate(undefined, {
+                    onSuccess: afterDelete,
+                    onError: () => showAlert(t("settings.deleteAccountFailed")),
+                  })
+                }
+              />
+            </View>
+          </View>
+        </View>
+      ) : null}
     </SubPage>
   );
 }

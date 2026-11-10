@@ -879,7 +879,7 @@
         },
         "delete": {
           "q": "How do I delete my account?",
-          "a": "Settings > Delete account, at the bottom. Everything is deleted straight away and can't be undone. If you have Plus, cancel it first in your store account. Without the app, go to joinhalka.com/delete-account."
+          "a": "Settings > Account > Delete account, at the bottom. Everything is deleted straight away and can't be undone. If you have Plus, cancel it first in your store account. Without the app, go to joinhalka.com/delete-account."
         }
       },
       "contactTitle": "Still need help?",
@@ -940,6 +940,7 @@
     },
     "privacyPolicy": "Privacy policy",
     "termsOfService": "Terms of service",
+    "legal": "Legal",
     "whatMatters": "What matters most to you"
   },
   "branching": {

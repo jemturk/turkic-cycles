@@ -98,13 +98,15 @@ export function Note({ icon, tone = "info", children }: { icon: IconName; tone?:
 }
 
 // The pale-coral tile a row leads with, as on the Settings screen; `solid` is the
-// filled teal one (Log out, Meet members).
-export function IconTile({ icon, solid = false }: { icon: IconName; solid?: boolean }) {
+// filled teal one (Log out, Meet members), `danger` the filled coral one (Delete account).
+export function IconTile({ icon, solid = false, danger = false }: { icon: IconName; solid?: boolean; danger?: boolean }) {
   return (
     <View
-      className={`h-9 w-9 items-center justify-center rounded-lg ${solid ? "bg-primary-500" : "bg-accent-100/60 dark:bg-ink-700"}`}
+      className={`h-9 w-9 items-center justify-center rounded-lg ${
+        danger ? "bg-accent-500" : solid ? "bg-primary-500" : "bg-accent-100/60 dark:bg-ink-700"
+      }`}
     >
-      <Ionicons name={icon} size={20} color={solid ? "#FFFFFF" : "#C1440E"} />
+      <Ionicons name={icon} size={20} color={solid || danger ? "#FFFFFF" : "#C1440E"} />
     </View>
   );
 }
@@ -136,11 +138,13 @@ export function Group({ title, children }: { title?: string; children: ReactNode
 // A row in a Group: icon tile, title and an optional line under it, then `right`
 // (a value, a button) or, for a row that opens something, a ›.
 // `leading` replaces the icon tile (an avatar, a circle's topic tile); `solid` gives
-// the icon the filled teal tile; `bold` sets the title in semibold (a chosen option).
+// the icon the filled teal tile; `danger` the filled coral tile and a coral title;
+// `bold` sets the title in semibold (a chosen option).
 export function Item({
   icon,
   leading,
   solid = false,
+  danger = false,
   bold = false,
   title,
   subtitle,
@@ -150,6 +154,7 @@ export function Item({
   icon?: IconName;
   leading?: ReactNode;
   solid?: boolean;
+  danger?: boolean;
   bold?: boolean;
   title: string;
   subtitle?: string;
@@ -158,9 +163,13 @@ export function Item({
 }) {
   const content = (
     <>
-      {leading ?? (icon ? <IconTile icon={icon} solid={solid} /> : null)}
+      {leading ?? (icon ? <IconTile icon={icon} solid={solid} danger={danger} /> : null)}
       <View className="flex-1">
-        <Text className={`text-base text-ink-900 dark:text-ink-50 ${bold ? "font-semibold" : ""}`}>{title}</Text>
+        <Text
+          className={`text-base ${danger ? "text-accent-600" : "text-ink-900 dark:text-ink-50"} ${bold ? "font-semibold" : ""}`}
+        >
+          {title}
+        </Text>
         {subtitle ? <Text className="text-sm text-ink-400 dark:text-ink-300">{subtitle}</Text> : null}
       </View>
       {right}
