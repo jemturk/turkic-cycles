@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.turek.app",
+      "sha256_cert_fingerprints": [
+        "4E:33:2F:9B:84:8F:F6:62:49:3B:9D:71:2B:E4:C0:D5:1A:E3:C2:89:7E:60:79:1F:0D:CF:28:4F:FE:FC:7A:CA"
+      ]
+    }
+  }
+]
