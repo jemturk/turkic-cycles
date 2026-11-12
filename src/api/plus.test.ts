@@ -1,4 +1,4 @@
-import { hasPlus, type MySubscription } from "./plus";
+import { hasPlus, isDailyLikeLimit, type MySubscription } from "./plus";
 
 jest.mock("@/api/client", () => ({ supabase: {} }));
 
@@ -6,7 +6,7 @@ const future = new Date(Date.now() + 86_400_000).toISOString();
 const past = new Date(Date.now() - 86_400_000).toISOString();
 
 function sub(overrides: Partial<MySubscription>): MySubscription {
-  return { tier: "plus", status: "active", currentPeriodEnd: future, ...overrides };
+  return { tier: "plus", status: "active", currentPeriodEnd: future, verificationPurchased: false, ...overrides };
 }
 
 describe("hasPlus", () => {
@@ -25,5 +25,13 @@ describe("hasPlus", () => {
     expect(hasPlus(sub({ status: "past_due" }))).toBe(true);
     expect(hasPlus(sub({ currentPeriodEnd: past }))).toBe(false);
     expect(hasPlus(sub({ status: "canceled" }))).toBe(false);
+  });
+});
+
+describe("isDailyLikeLimit", () => {
+  it("recognises only the server's daily like limit", () => {
+    expect(isDailyLikeLimit({ message: "daily_like_limit" })).toBe(true);
+    expect(isDailyLikeLimit({ message: "network error" })).toBe(false);
+    expect(isDailyLikeLimit(null)).toBe(false);
   });
 });

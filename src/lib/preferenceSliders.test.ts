@@ -1,4 +1,4 @@
-import { AGE_STOPS, ageToIndex, agesFromIndexes, distanceStops, distanceToIndex, milesFromIndex } from "./preferenceSliders";
+import { AGE_STOPS, ageToIndex, agesFromIndexes, distanceStops, distanceToIndex, lastFreeDistanceIndex, milesFromIndex } from "./preferenceSliders";
 
 describe("age slider", () => {
   it("never goes below 18, and tops out at 80+", () => {
@@ -26,5 +26,13 @@ describe("distance slider", () => {
     expect(milesFromIndex(3, "mi")).toBe(50);
     expect(distanceToIndex(62, "km")).toBe(3); // ~100 km
     expect(milesFromIndex(3, "km")).toBe(62);
+  });
+});
+
+describe("Free's distance cap", () => {
+  it("ends at the farthest stop within 100 miles", () => {
+    expect(distanceStops("mi")[lastFreeDistanceIndex("mi")]).toBe(100);
+    // 150 km is about 93 miles; 250 km would be past the cap.
+    expect(distanceStops("km")[lastFreeDistanceIndex("km")]).toBe(150);
   });
 });

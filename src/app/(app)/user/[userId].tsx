@@ -20,6 +20,7 @@ import { SwipeButton } from "@/components/SwipeButton";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { useRemoveConnection } from "@/hooks/useChat";
 import { confirmAlert, showAlert } from "@/lib/alert";
+import { explainSwipeFailure } from "@/lib/swipeFailure";
 import { haptic } from "@/lib/haptics";
 import { BrokenLinkIcon } from "@/components/BrokenLinkIcon";
 import { ProfileSkeleton } from "@/components/Skeleton";
@@ -69,7 +70,7 @@ export default function OtherProfile() {
             router.back();
           }
         },
-        onError: () => showAlert(t("discover.swipeFailed")),
+        onError: (error) => void explainSwipeFailure(error),
       }
     );
   }

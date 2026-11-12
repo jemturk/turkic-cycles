@@ -984,6 +984,7 @@ export type Database = {
           tier: string
           updated_at: string
           user_id: string
+          verification_purchased: boolean
         }
         Insert: {
           current_period_end?: string | null
@@ -994,6 +995,7 @@ export type Database = {
           tier?: string
           updated_at?: string
           user_id: string
+          verification_purchased?: boolean
         }
         Update: {
           current_period_end?: string | null
@@ -1004,6 +1006,7 @@ export type Database = {
           tier?: string
           updated_at?: string
           user_id?: string
+          verification_purchased?: boolean
         }
         Relationships: []
       }
@@ -1135,6 +1138,30 @@ export type Database = {
         }
         Relationships: []
       }
+      verification_checks: {
+        Row: {
+          created_at: string
+          outcome: string | null
+          paid_with: string
+          session_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          outcome?: string | null
+          paid_with: string
+          session_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          outcome?: string | null
+          paid_with?: string
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       verification_status: {
         Row: {
           status: string
@@ -1196,6 +1223,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      gets_plus: { Args: { uid: string }; Returns: boolean }
       has_answered: {
         Args: {
           every_scope: boolean
@@ -1214,6 +1242,7 @@ export type Database = {
       is_visible_circle: { Args: { target: string }; Returns: boolean }
       is_visible_person: { Args: { target: string }; Returns: boolean }
       likes_are_free: { Args: never; Returns: boolean }
+      likes_left_today: { Args: never; Returns: number }
       list_circle_discover_candidates: {
         Args: { target_circle: string }
         Returns: {
@@ -1238,6 +1267,13 @@ export type Database = {
         Args: { lat1: number; lat2: number; lon1: number; lon2: number }
         Returns: number
       }
+      my_circle_allowance: {
+        Args: never
+        Returns: {
+          max_circles: number
+          owned: number
+        }[]
+      }
       pass_cooldown_days: { Args: never; Returns: number }
       passes_discover_filters: {
         Args: { target: string; viewer: string }
@@ -1251,6 +1287,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      plus_limits_on: { Args: never; Returns: boolean }
       process_overdue_safety_checkins: { Args: never; Returns: undefined }
       purge_old_matching_logs: { Args: never; Returns: undefined }
       queue_event_cancellation: {

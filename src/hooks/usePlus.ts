@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
+  countFailedVerificationChecks,
   countIncomingLikes,
+  getMyCircleAllowance,
   getMySubscription,
   hasPlus,
   isOnPlusWaitlist,
@@ -11,11 +13,19 @@ import {
   type Tier,
   joinPlusWaitlist,
   leavePlusWaitlist,
-  likesAreFree,
+  likesLeftToday,
   listIncomingLikes,
+  plusLimitsOn,
   syncMySubscription,
 } from "@/api/plus";
-import { getPlusPackages, purchasePlusPackage, purchasesAvailable, restorePurchases } from "@/lib/purchases";
+import {
+  getPlusPackages,
+  getVerificationFeePrice,
+  purchasePlusPackage,
+  purchaseVerificationFee,
+  purchasesAvailable,
+  restorePurchases,
+} from "@/lib/purchases";
 
 export function useMySubscription(userId: string | undefined) {
   return useQuery({
@@ -31,22 +41,62 @@ export function useHasPlus(userId: string | undefined): boolean | undefined {
   return data ? hasPlus(data) : undefined;
 }
 
-export function useLikesAreFree(userId: string | undefined) {
+export function usePlusLimitsOn(userId: string | undefined) {
   return useQuery({
-    queryKey: ["likesAreFree"],
-    queryFn: likesAreFree,
+    queryKey: ["plusLimitsOn"],
+    queryFn: plusLimitsOn,
     enabled: !!userId,
     staleTime: 60 * 60 * 1000,
   });
 }
 
-// Whether the Likes tab lists people rather than the teaser: Plus, or everyone while
-// likes are free. undefined while either is loading.
-export function useCanSeeLikes(userId: string | undefined): boolean | undefined {
+// Whether someone gets what Plus includes: Plus, or everyone while Free's limits are
+// off (migration 0074). undefined while either is loading.
+export function useGetsPlus(userId: string | undefined): boolean | undefined {
   const subscribed = useHasPlus(userId);
-  const { data: free } = useLikesAreFree(userId);
-  if (subscribed || free) return true;
-  return subscribed === undefined || free === undefined ? undefined : false;
+  const { data: limitsOn } = usePlusLimitsOn(userId);
+  if (subscribed || limitsOn === false) return true;
+  return subscribed === undefined || limitsOn === undefined ? undefined : false;
+}
+
+// Whether the Likes tab lists people rather than the teaser.
+export function useCanSeeLikes(userId: string | undefined): boolean | undefined {
+  return useGetsPlus(userId);
+}
+
+// Likes left today on Free; null = unlimited.
+export function useLikesLeftToday(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["likesLeftToday", userId],
+    queryFn: likesLeftToday,
+    enabled: !!userId,
+  });
+}
+
+export function useMyCircleAllowance(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["circleAllowance", userId],
+    queryFn: getMyCircleAllowance,
+    enabled: !!userId,
+  });
+}
+
+export function useFailedVerificationChecks(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["failedVerificationChecks", userId],
+    queryFn: () => countFailedVerificationChecks(userId as string),
+    enabled: !!userId,
+  });
+}
+
+// The one-time verification fee's price in this store; null when it can't be bought here.
+export function useVerificationFeePrice(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["verificationFeePrice", userId],
+    queryFn: () => getVerificationFeePrice(userId as string),
+    enabled: !!userId && purchasesAvailable,
+    staleTime: 5 * 60 * 1000,
+  });
 }
 
 export function useIsTierTester(userId: string | undefined) {
@@ -119,6 +169,21 @@ export function usePurchasePlus(userId: string | undefined) {
     mutationFn: async (packageId: string) => {
       const outcome = await purchasePlusPackage(userId as string, packageId);
       if (outcome === "purchased") await afterStoreChange();
+      return outcome;
+    },
+  });
+}
+
+// Buys the verification fee, then has the server catch up so the check can start.
+export function usePurchaseVerificationFee(userId: string | undefined) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const outcome = await purchaseVerificationFee(userId as string);
+      if (outcome === "purchased") {
+        await syncMySubscription();
+        await queryClient.invalidateQueries({ queryKey: ["subscription", userId] });
+      }
       return outcome;
     },
   });

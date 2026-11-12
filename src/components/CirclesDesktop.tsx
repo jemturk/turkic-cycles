@@ -174,7 +174,7 @@ export function CirclesDesktop() {
               <Ionicons name="search-outline" size={18} color="#8A7C76" />
               <Text className="text-[15px] text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
             </Pressable>
-            {/* Plus with a verified ID, admins included (migration 0035); nobody else sees it. */}
+            {/* Verified members (migration 0074); nobody else sees it. */}
             {canHost ? (
               <Pressable
                 accessibilityRole="button"

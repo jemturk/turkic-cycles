@@ -150,8 +150,7 @@
     "createCircle": "Çemberi oluştur",
     "creating": "Oluşturuluyor…",
     "createCircleError": "Çember oluşturulamadı",
-    "hostRequirements": "Çember ve etkinlik oluşturmak için Halka Plus ve doğrulanmış kimlik gerekir.",
-    "requirePlus": "Halka Plus",
+    "hostRequirements": "Çember ve etkinlik oluşturmak için doğrulanmış kimlik gerekir.",
     "requireVerified": "Doğrulanmış kimlik",
     "addEvent": "Etkinlik ekle",
     "newEventTitle": "Yeni etkinlik",
@@ -172,7 +171,10 @@
     "deleteEventBody": "Etkinlik herkes için silinir. Bu geri alınamaz.",
     "deleteEventBodyReplies_one": "Etkinlik, yanıt veren {{count}} kişi dahil herkes için silinir. Bu geri alınamaz.",
     "deleteEventBodyReplies_other": "Etkinlik, yanıt veren {{count}} kişi dahil herkes için silinir. Bu geri alınamaz.",
-    "deleteFailed": "Silinemedi"
+    "deleteFailed": "Silinemedi",
+    "getPlus": "Halka Plus'a geç",
+    "circleLimitFree": "Ücretsiz üyelikte 1 çember yönetebilirsin ve zaten bir tane yönetiyorsun. Plus ile 5'e kadar yönetebilirsin.",
+    "circleLimitPlus": "Zaten {{count}} çember yönetiyorsun; Plus'ta en fazla bu kadar."
   },
   "search": {
     "placeholder": "Çember ve kişi ara",
@@ -230,7 +232,10 @@
       "proximity": "Yakında",
       "format_availability": "Aynı buluşma tarzı",
       "professional": "Uzmanlık uyumu"
-    }
+    },
+    "likeLimitTitle": "Bugünkü beğenilerin bitti",
+    "likeLimitBody": "Ücretsiz üyelikte günde 20 beğeni var. Yarın yenileri gelir; Plus ile sınırsız beğenebilirsin.",
+    "likeLimitPlus": "Plus'a göz at"
   },
   "connections": {
     "matched": "Eşleşmeler",
@@ -762,7 +767,15 @@
       "startFailed": "Doğrulama başlatılamadı",
       "doneTitle": "Teşekkürler, tamamdır",
       "doneBody": "Bu sayfayı kapatıp Halka'ya dönebilirsin. Stripe kontrolü bitirir bitirmez Doğrulandı rozetin görünür.",
-      "doneButton": "Halka'ya dön"
+      "doneButton": "Halka'ya dön",
+      "triesLeft_one": "{{count}} deneme hakkın kaldı.",
+      "triesLeft_other": "{{count}} deneme hakkın kaldı.",
+      "triesUsed": "3 deneme hakkını kullandın. Bize yaz, doğrulanmana yardım edelim.",
+      "howToPay": "Doğrulama Halka Plus ile ücretsiz, yoksa tek seferlik {{price}}. Plus ile aldığın Doğrulandı rozeti, ücretsiz üyeliğe dönsen de kalır.",
+      "howToPayPlusOnly": "Doğrulama Halka Plus'a dahil. Doğrulandı rozetin, ücretsiz üyeliğe dönsen de kalır.",
+      "getPlus": "Halka Plus'a geç",
+      "payOnce": "Tek seferlik {{price}} öde",
+      "feeFailed": "Ödeme tamamlanamadı"
     },
     "matchingPreferencesScreen": {
       "heading": "Eşleştirme tercihleri",
@@ -773,7 +786,8 @@
       "save": "Kaydet",
       "age": "Yaş",
       "distance": "Mesafe",
-      "anywhere": "Her yer"
+      "anywhere": "Her yer",
+      "fartherWithPlus": "{{distance}} üzeri ve her yer: Plus ile"
     },
     "blockedUsersScreen": {
       "heading": "Engellenen kullanıcılar",
@@ -1002,11 +1016,8 @@
     "subheading": "Topluluktan daha fazlasını al — ve ayakta kalmasına yardım et.",
     "seeLikes": "Seni kimlerin beğendiğini gör",
     "seeLikesBody": "Seni beğenen herkes; sen de beğen, hemen eşleşin.",
-    "seeLikesFree": "Plus gelene kadar herkese ücretsiz. Bağlantılar → Beğeniler bölümünde bulabilirsin.",
     "comingSoon": "Yakında",
-    "worldwide": "Başka ülkelerdeki insanları keşfet",
     "filters": "Gelişmiş filtreler",
-    "moreLikes": "Daha fazla günlük beğeni",
     "active": "Plus üyesisin",
     "billingIssue": "Ödemende bir sorun var. Plus'ı korumak için mağaza hesabından güncelle.",
     "renewsOn": "{{date}} tarihinde yenilenir veya sona erer",
@@ -1020,7 +1031,7 @@
     "autoRenewNote": "İptal edene kadar otomatik olarak yenilenir. İstediğin zaman mağaza hesabı ayarlarından iptal edebilirsin.",
     "purchaseErrorTitle": "Satın alma tamamlanamadı",
     "welcomeTitle": "Plus'a hoş geldin",
-    "welcomeBody": "Artık Bağlantılar'da seni kimlerin beğendiğini görebilirsin.",
+    "welcomeBody": "Artık sınırsız beğenin var ve Bağlantılar'da seni kimlerin beğendiğini görebilirsin.",
     "waitlistBody": "Plus burada henüz mevcut değil. Bekleme listesine katıl, hazır olduğunda sana haber verelim.",
     "joinWaitlist": "Bekleme listesine katıl",
     "joined": "Bekleme listesindesin",
@@ -1028,7 +1039,17 @@
     "leaveWaitlist": "Bekleme listesinden çık",
     "waitlistErrorTitle": "Bekleme listesi güncellenemedi",
     "statusActive": "Aktif",
-    "statusWaitlisted": "Bekleme listesinde"
+    "statusWaitlisted": "Bekleme listesinde",
+    "freeForNow": "Plus satışa çıkana kadar bunların hepsi herkese ücretsiz.",
+    "unlimitedLikes": "Sınırsız beğeni",
+    "unlimitedLikesBody": "Ücretsiz üyelikte günde 20.",
+    "verificationIncluded": "Doğrulama dahil",
+    "verificationIncludedBody": "İptal etsen de Doğrulandı rozetin kalır.",
+    "moreCircles": "5'e kadar çember yönet",
+    "moreCirclesBody": "Ücretsiz üyelikte 1. Çember yönetmek için doğrulanmış kimlik gerekir.",
+    "farther": "Daha uzaktakilerle tanış",
+    "fartherBody": "150 km'nin (100 mil) ötesinde, başka şehir ve ülkelerde.",
+    "filtersBody": "İlgi alanları, yalnızca doğrulanmış üyeler ve daha fazlası."
   },
   "safetyAlerts": {
     "planText": "Merhaba, ben {{name}}. {{when}} tarihinde {{location}} konumunda {{meetingWith}} ile buluşuyorum. En geç {{checkIn}} itibarıyla haber vereceğim. O saate kadar benden haber alamazsan lütfen bana ulaşmaya çalış. (Halka'dan gönderildi)",

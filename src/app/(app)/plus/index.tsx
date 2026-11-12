@@ -7,8 +7,8 @@ import { useTranslation } from "react-i18next";
 import { useSession } from "@/hooks/useSession";
 import {
   useHasPlus,
-  useLikesAreFree,
   useMySubscription,
+  usePlusLimitsOn,
   usePlusPackages,
   usePlusWaitlist,
   usePurchasePlus,
@@ -48,7 +48,8 @@ export default function Plus() {
   const userId = session?.user.id;
   const { data: subscription, isLoading: subscriptionLoading } = useMySubscription(userId);
   const subscribed = useHasPlus(userId);
-  const { data: likesFree } = useLikesAreFree(userId);
+  // Off until Plus is on sale: everything below is free for everyone meanwhile.
+  const { data: limitsOn } = usePlusLimitsOn(userId);
   const { data: onWaitlist, isLoading: waitlistLoading } = usePlusWaitlist(userId);
   const setWaitlist = useSetPlusWaitlist(userId);
   const { data: packages, isLoading: packagesLoading } = usePlusPackages(userId);
@@ -102,16 +103,22 @@ export default function Plus() {
     // wherever Plus was opened from (Settings, Likes, a profile).
     <SubPage title={t("plus.title")} subtitle={t("plus.subheading")} parent={null}>
 
+        {/* What Plus adds to Free (migration 0074). */}
         <View className="gap-4 rounded-[22px] border border-transparent bg-white p-4 dark:border-ink-700 dark:bg-ink-800" style={CARD_SHADOW}>
+          {limitsOn === false ? (
+            <Text className="text-sm text-teal-600">{t("plus.freeForNow")}</Text>
+          ) : null}
+          <Benefit icon="heart" title={t("plus.seeLikes")} body={t("plus.seeLikesBody")} />
+          <Benefit icon="infinite-outline" title={t("plus.unlimitedLikes")} body={t("plus.unlimitedLikesBody")} />
           <Benefit
-            icon="heart"
-            title={t("plus.seeLikes")}
-            body={likesFree ? t("plus.seeLikesFree") : t("plus.seeLikesBody")}
+            icon="shield-checkmark-outline"
+            title={t("plus.verificationIncluded")}
+            body={t("plus.verificationIncludedBody")}
           />
+          <Benefit icon="people-outline" title={t("plus.moreCircles")} body={t("plus.moreCirclesBody")} />
+          <Benefit icon="globe-outline" title={t("plus.farther")} body={t("plus.fartherBody")} />
           <Text className="mt-1 text-xs font-medium uppercase text-ink-400 dark:text-ink-300">{t("plus.comingSoon")}</Text>
-          <Benefit icon="globe-outline" title={t("plus.worldwide")} />
-          <Benefit icon="options-outline" title={t("plus.filters")} />
-          <Benefit icon="infinite-outline" title={t("plus.moreLikes")} />
+          <Benefit icon="options-outline" title={t("plus.filters")} body={t("plus.filtersBody")} />
         </View>
 
         {statusLoading ? (

@@ -178,6 +178,7 @@ export function useCreateCircle(userId: string | undefined) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["circles"] });
       queryClient.invalidateQueries({ queryKey: ["myCircleMemberships", userId] });
+      queryClient.invalidateQueries({ queryKey: ["circleAllowance", userId] });
     },
   });
 }

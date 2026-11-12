@@ -70,6 +70,32 @@ export async function purchasePlusPackage(userId: string, packageId: string): Pr
   }
 }
 
+// The one-time verification fee: a non-consumable product, the same id in both stores,
+// attached to the "verification" entitlement in RevenueCat (_shared/revenuecat.ts).
+const VERIFICATION_PRODUCT_ID = "halka_verification";
+
+async function verificationProduct(userId: string) {
+  await ready(userId);
+  const [product] = await Purchases.getProducts([VERIFICATION_PRODUCT_ID], Purchases.PRODUCT_CATEGORY.NON_SUBSCRIPTION);
+  return product ?? null;
+}
+
+export async function getVerificationFeePrice(userId: string): Promise<string | null> {
+  return (await verificationProduct(userId))?.priceString ?? null;
+}
+
+export async function purchaseVerificationFee(userId: string): Promise<PurchaseOutcome> {
+  const product = await verificationProduct(userId);
+  if (!product) throw new Error("The verification fee isn't available.");
+  try {
+    await Purchases.purchaseStoreProduct(product);
+    return "purchased";
+  } catch (error) {
+    if ((error as { code?: string }).code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return "cancelled";
+    throw error;
+  }
+}
+
 export async function restorePurchases(userId: string): Promise<void> {
   await ready(userId);
   await Purchases.restorePurchases();

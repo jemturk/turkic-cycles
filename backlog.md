@@ -56,13 +56,17 @@ The stores would reject the app, or it would break for real users, without these
   platforms), then test a sandbox purchase and Restore. Then [code]: RevenueCat keys
   (`EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `_ANDROID_KEY`) into `.env` and the EAS production
   environment, new builds; on Apple the first subscription goes in for review with that
-  new version. At launch: redefine `likes_are_free()` (0067) to return false, and put
-  the Plus paragraph and review-note line back (store-submission.md §5 and §6).
-- [ ] **Who can start a circle** [you, decision] — the seeded circles are testers-only now
-  (0065), so real members see only circles real people made, and starting one needs Plus
-  and a verified ID (0035). Until Plus is on sale nobody real can. Options: let verified
-  members host without Plus for now, or create a few real circles yourself in launch
-  cities.
+  new version. Also the one-time verification fee: a non-consumable product
+  `halka_verification` ($3.99) in both stores, on a RevenueCat entitlement `verification`.
+  Suggested Plus prices: $7.99 a month, $49.99 a year (`C:\DEV\Cloud\Halka-Free-and-Plus.pdf`).
+  At launch: redefine `plus_limits_on()` (0074) to return true -- that turns on every
+  Free limit at once -- and put the Plus paragraph and review-note line back
+  (store-submission.md §5 and §6). Plus refunds don't take the badge back yet (fee
+  refunds do): RevenueCat's REFUND event would, in revenuecat-webhook.
+- [ ] **Who can start a circle** [you] — decided (0074): a verified ID is enough; Free
+  runs 1 circle, Plus up to 5. Verification needs Stripe Identity finished (above), so
+  until then nobody real can host. Meanwhile, create a few real circles yourself in
+  launch cities.
 
 - [ ] **Photo check (Google Cloud Vision): finish setup** [you] — code done (migration
   0044, function `moderate-photo`). In this order, so uploads never break:

@@ -22,6 +22,16 @@ export async function purchasePlusPackage(_userId: string, _packageId: string): 
   throw new Error("In-app purchases aren't available on this platform.");
 }
 
+// The one-time verification fee (migration 0074): its store price, or null when it
+// can't be bought here.
+export async function getVerificationFeePrice(_userId: string): Promise<string | null> {
+  return null;
+}
+
+export async function purchaseVerificationFee(_userId: string): Promise<PurchaseOutcome> {
+  throw new Error("In-app purchases aren't available on this platform.");
+}
+
 export async function restorePurchases(_userId: string): Promise<void> {
   throw new Error("In-app purchases aren't available on this platform.");
 }

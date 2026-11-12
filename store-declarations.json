@@ -356,7 +356,8 @@
       "stripe_subscription_id",
       "tier",
       "updated_at",
-      "user_id"
+      "user_id",
+      "verification_purchased"
     ],
     "suggestion_log": [
       "connection_type",
@@ -391,6 +392,13 @@
     "user_connection_types": [
       "connection_type",
       "created_at",
+      "user_id"
+    ],
+    "verification_checks": [
+      "created_at",
+      "outcome",
+      "paid_with",
+      "session_id",
       "user_id"
     ],
     "verification_status": [

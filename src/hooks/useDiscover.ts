@@ -66,6 +66,7 @@ export function useRecordSwipe(circleId: string | null | undefined, userId: stri
       // Answering someone who liked you takes them off Likes you.
       queryClient.invalidateQueries({ queryKey: ["incomingLikes", userId] });
       queryClient.invalidateQueries({ queryKey: ["incomingLikesCount", userId] });
+      queryClient.invalidateQueries({ queryKey: ["likesLeftToday", userId] });
       if (isMatch) queryClient.invalidateQueries({ queryKey: ["newConnections", userId] });
     },
   });

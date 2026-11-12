@@ -23,6 +23,7 @@ import { useSession } from "@/hooks/useSession";
 import { useDiscoverCandidates, useRecordSwipe, useUndoSwipe } from "@/hooks/useDiscover";
 import { useMatchingPreferences } from "@/hooks/useSettings";
 import { showAlert } from "@/lib/alert";
+import { explainSwipeFailure } from "@/lib/swipeFailure";
 import type { DiscoverCandidate } from "@/api/discover";
 import { useOtherUserVerificationStatus } from "@/hooks/useVerification";
 import { MatchCelebrationModal, type MatchedPerson } from "@/components/MatchCelebrationModal";
@@ -527,10 +528,10 @@ function SwipeDeck({ circleId, emptyLabel, filtersHref, onOpenProfile }: Discove
         }
         return isMatch;
       })
-      .catch(() => {
+      .catch((error) => {
         // Not saved: they come back, there's nothing to undo either, and the member is
         // told, so a lost like never looks like a sent one.
-        showAlert(t("discover.swipeFailed"));
+        void explainSwipeFailure(error);
         setAnswered((current) => {
           const next = new Set(current);
           next.delete(person.userId);

@@ -23,14 +23,15 @@ import { HostRequirements } from "@/components/HostRequirements";
 import { showAlert } from "@/lib/alert";
 import { goUp } from "@/lib/goUp";
 
-// Plus with a verified ID, admins included (migration 0035 enforces it). The button
-// that leads here only shows for them; anyone reaching it by URL sees what they're
-// missing instead of the form. The creator becomes the owner.
+// A verified ID, with room under the membership's circle count: Free runs 1 circle,
+// Plus up to 5 (migration 0074 enforces it). The button that leads here only shows to
+// verified members; anyone who can't start one sees why instead of the form. The
+// creator becomes the owner.
 export default function NewCircle() {
   const { t } = useTranslation();
   const { session } = useSession();
   const userId = session?.user.id;
-  const { canHost, hasPlus, verified, isLoading } = useCanHost(userId);
+  const { canStartCircle, verified, allowance, isLoading } = useCanHost(userId);
   const createCircle = useCreateCircle(userId);
   const [isLocating, setIsLocating] = useState(false);
 
@@ -77,8 +78,8 @@ export default function NewCircle() {
 
         {isLoading ? (
           <ActivityIndicator color="#127A87" />
-        ) : !canHost ? (
-          <HostRequirements hasPlus={hasPlus} verified={verified} />
+        ) : !canStartCircle ? (
+          <HostRequirements verified={verified} allowance={allowance} />
         ) : (
           <>
             <Controller

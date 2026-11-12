@@ -31,6 +31,20 @@ export function distanceStops(unit: DistanceUnit): (number | null)[] {
   return [...DISTANCE_STOPS[unit], null];
 }
 
+// Free's farthest distance (migration 0074's passes_discover_filters); farther and
+// "Anywhere" come with Plus.
+export const FREE_MAX_MILES = 100;
+
+// The last stop Free can choose: the farthest within FREE_MAX_MILES.
+export function lastFreeDistanceIndex(unit: DistanceUnit): number {
+  const stops = DISTANCE_STOPS[unit];
+  let last = 0;
+  stops.forEach((stop, i) => {
+    if (toMiles(stop, unit) <= FREE_MAX_MILES + 0.5) last = i;
+  });
+  return last;
+}
+
 // The stop nearest a saved distance (miles), in the member's unit.
 export function distanceToIndex(miles: number | null | undefined, unit: DistanceUnit): number {
   const stops = DISTANCE_STOPS[unit];

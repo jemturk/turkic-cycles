@@ -206,8 +206,8 @@ export type NewCircle = {
   longitude: number | null;
 };
 
-// Plus with a verified ID, admins included -- create_circle checks (0035), and
-// makes the creator owner.
+// A verified ID, with room under the membership's circle count -- create_circle
+// checks (0074), and makes the creator owner.
 export async function createCircle(circle: NewCircle): Promise<string> {
   const { data, error } = await supabase.rpc("create_circle", {
     p_name: circle.name,

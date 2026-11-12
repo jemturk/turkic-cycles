@@ -150,8 +150,7 @@
     "createCircle": "Create circle",
     "creating": "Creating…",
     "createCircleError": "Couldn't create the circle",
-    "hostRequirements": "Creating circles and events needs Halka Plus and a verified ID.",
-    "requirePlus": "Halka Plus",
+    "hostRequirements": "Starting circles and adding events needs a verified ID.",
     "requireVerified": "Verified ID",
     "addEvent": "Add event",
     "newEventTitle": "New event",
@@ -172,7 +171,10 @@
     "deleteEventBody": "The event is deleted for everyone. This can't be undone.",
     "deleteEventBodyReplies_one": "The event is deleted for everyone, including the {{count}} person who replied. This can't be undone.",
     "deleteEventBodyReplies_other": "The event is deleted for everyone, including the {{count}} people who replied. This can't be undone.",
-    "deleteFailed": "Couldn't delete"
+    "deleteFailed": "Couldn't delete",
+    "getPlus": "Get Halka Plus",
+    "circleLimitFree": "On Free you can run 1 circle, and you already do. With Plus you can run up to 5.",
+    "circleLimitPlus": "You already run {{count}} circles, the most Plus allows."
   },
   "search": {
     "placeholder": "Search circles and people",
@@ -230,7 +232,10 @@
       "proximity": "Nearby",
       "format_availability": "Same way of meeting",
       "professional": "Expertise match"
-    }
+    },
+    "likeLimitTitle": "That's today's likes",
+    "likeLimitBody": "Free includes 20 likes a day. You'll have more tomorrow, or get unlimited likes with Plus.",
+    "likeLimitPlus": "See Plus"
   },
   "connections": {
     "matched": "Matched",
@@ -762,7 +767,15 @@
       "startFailed": "Couldn't start verification",
       "doneTitle": "Thanks, you're all set",
       "doneBody": "You can close this page and go back to Halka. Your Verified badge appears as soon as Stripe finishes checking.",
-      "doneButton": "Back to Halka"
+      "doneButton": "Back to Halka",
+      "triesLeft_one": "You have 1 try left.",
+      "triesLeft_other": "You have {{count}} tries left.",
+      "triesUsed": "You've used your 3 tries. Write to us and we'll help you get verified.",
+      "howToPay": "Verification is free with Halka Plus, or a one-time {{price}}. With Plus, your Verified badge stays even if you go back to Free.",
+      "howToPayPlusOnly": "Verification is included with Halka Plus. Your Verified badge stays even if you go back to Free.",
+      "getPlus": "Get Halka Plus",
+      "payOnce": "Pay {{price}} once",
+      "feeFailed": "Couldn't complete the payment"
     },
     "matchingPreferencesScreen": {
       "heading": "Matching preferences",
@@ -773,7 +786,8 @@
       "save": "Save",
       "age": "Age",
       "distance": "Distance",
-      "anywhere": "Anywhere"
+      "anywhere": "Anywhere",
+      "fartherWithPlus": "Farther than {{distance}}, or anywhere, with Plus"
     },
     "blockedUsersScreen": {
       "heading": "Blocked users",
@@ -1002,11 +1016,8 @@
     "subheading": "Get more out of the community — and help keep it running.",
     "seeLikes": "See who likes you",
     "seeLikesBody": "Everyone who's liked you, so you can like them back and match right away.",
-    "seeLikesFree": "Free for everyone while Plus is on its way. Find them in Connections → Likes.",
     "comingSoon": "Coming soon",
-    "worldwide": "Discover people in other countries",
     "filters": "Advanced filters",
-    "moreLikes": "More daily likes",
     "active": "You have Plus",
     "billingIssue": "There's a problem with your payment. Update it in your store account to keep Plus.",
     "renewsOn": "Renews or ends on {{date}}",
@@ -1020,7 +1031,7 @@
     "autoRenewNote": "Renews automatically until you cancel. Cancel anytime in your store account settings.",
     "purchaseErrorTitle": "Couldn't complete the purchase",
     "welcomeTitle": "Welcome to Plus",
-    "welcomeBody": "You can now see who likes you in Connections.",
+    "welcomeBody": "Unlimited likes are on, and you can see who likes you in Connections.",
     "waitlistBody": "Plus isn't available here yet. Join the waitlist and we'll let you know as soon as it is.",
     "joinWaitlist": "Join the waitlist",
     "joined": "You're on the waitlist",
@@ -1028,7 +1039,17 @@
     "leaveWaitlist": "Leave the waitlist",
     "waitlistErrorTitle": "Couldn't update the waitlist",
     "statusActive": "Active",
-    "statusWaitlisted": "On the waitlist"
+    "statusWaitlisted": "On the waitlist",
+    "freeForNow": "Everything here is free for everyone until Plus is on sale.",
+    "unlimitedLikes": "Unlimited likes",
+    "unlimitedLikesBody": "Free includes 20 a day.",
+    "verificationIncluded": "Verification included",
+    "verificationIncludedBody": "Your Verified badge stays even if you cancel.",
+    "moreCircles": "Run up to 5 circles",
+    "moreCirclesBody": "Free runs 1. Hosting needs a verified ID.",
+    "farther": "Meet people farther away",
+    "fartherBody": "Beyond 100 mi (150 km), in other cities and countries.",
+    "filtersBody": "Interests, verified members only, and more."
   },
   "safetyAlerts": {
     "planText": "Hi, it's {{name}}. I'm meeting {{meetingWith}} at {{location}} on {{when}}. I'll check in by {{checkIn}}. If you don't hear from me by then, please try to reach me. (Sent from Halka)",

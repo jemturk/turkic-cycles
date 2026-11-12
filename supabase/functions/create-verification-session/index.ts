@@ -10,7 +10,7 @@
 //   supabase functions deploy create-verification-session
 // (JWT verification stays ON: only a signed-in member can start their own check.)
 import Stripe from "npm:stripe@17";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,6 +34,28 @@ const RETURN_URLS: Record<string, string> = {
   app: `${SITE}/verification-done`,
 };
 
+const MAX_FAILED_CHECKS = 3;
+
+// What pays for this check: Plus (as public.has_plus counts it), the one-time fee, or
+// nothing needed while Plus isn't on sale. null = neither.
+async function paymentFor(admin: SupabaseClient, userId: string): Promise<"plus" | "fee" | "free" | null> {
+  const { data: limitsOn, error } = await admin.rpc("plus_limits_on");
+  if (error) throw error;
+  if (!limitsOn) return "free";
+  const { data: sub } = await admin
+    .from("subscriptions")
+    .select("tier, status, current_period_end, verification_purchased")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!sub) return null;
+  const subscribed =
+    (sub.tier === "plus" || sub.tier === "premium") &&
+    sub.status !== "canceled" &&
+    (!sub.current_period_end || new Date(sub.current_period_end).getTime() > Date.now());
+  if (subscribed) return "plus";
+  return sub.verification_purchased ? "fee" : null;
+}
+
 Deno.serve(async (req) => {
   // The web build calls this cross-origin, so the browser sends a preflight first.
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -49,6 +71,19 @@ Deno.serve(async (req) => {
 
   const { data: current } = await admin.from("verification_status").select("status").eq("user_id", user.id).maybeSingle();
   if (current?.status === "verified") return json({ error: "already verified" }, 409);
+
+  // Three failed checks, then support (migration 0074): every check costs Halka.
+  const { count: failed } = await admin
+    .from("verification_checks")
+    .select("session_id", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("outcome", "failed");
+  if ((failed ?? 0) >= MAX_FAILED_CHECKS) return json({ error: "attempts_used" }, 429);
+
+  // Paid for by Plus or the one-time fee -- or free for everyone while plus_limits_on()
+  // is off.
+  const paidWith = await paymentFor(admin, user.id);
+  if (!paidWith) return json({ error: "needs_plus_or_fee" }, 402);
 
   const body = await req.json().catch(() => ({}));
   const returnUrl = RETURN_URLS[body?.platform === "web" ? "web" : "app"];
@@ -74,6 +109,7 @@ Deno.serve(async (req) => {
     await admin
       .from("verification_status")
       .upsert({ user_id: user.id, status: "pending", stripe_identity_session_id: session.id });
+    await admin.from("verification_checks").insert({ session_id: session.id, user_id: user.id, paid_with: paidWith });
 
     // Only the URL goes back: it's single-use and expires in 48 hours.
     return json({ url: session.url }, 200);

@@ -8,8 +8,8 @@
 //   processing      -> pending     submitted, Stripe is still checking
 //   canceled        -> unverified  the session was abandoned
 //
-// Only the member's latest session counts, so a stale one can't overwrite a newer
-// attempt. Results are recorded as a status only; the ID images and selfie stay
+// Only the member's latest session sets their status, so a stale one can't overwrite a
+// newer attempt; every session's outcome goes into verification_checks. Results are recorded as a status only; the ID images and selfie stay
 // with Stripe.
 //
 // Called by Stripe, not a signed-in user, so JWT verification is OFF; instead each
@@ -76,5 +76,10 @@ Deno.serve(async (req) => {
     console.error("stripe-identity-webhook update failed", error);
     return json({ error: "update failed" }, 500);
   }
+
+  // How this check ended, for the 3-failed-checks limit (migration 0074). Every session
+  // counts here, not only the latest.
+  const { error: checkError } = await admin.from("verification_checks").update({ outcome: status }).eq("session_id", session.id);
+  if (checkError) console.error("stripe-identity-webhook check update failed", checkError);
   return json({ ok: true }, 200);
 });

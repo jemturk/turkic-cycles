@@ -6,20 +6,40 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@/components/Text";
 
 // Shown instead of the create-circle / create-event form to someone who can't host
-// yet (migration 0035): what's needed, what they already have, and where to get
-// the rest.
-export function HostRequirements({ hasPlus, verified }: { hasPlus: boolean; verified: boolean }) {
+// yet (migration 0074): a verified ID first; then, for a new circle, room under their
+// membership's circle count (Free runs 1, Plus up to 5), with Plus to get more.
+export function HostRequirements({
+  verified,
+  allowance,
+}: {
+  verified: boolean;
+  // The create-circle page only: circles owned and the most allowed.
+  allowance?: { owned: number; maxCircles: number };
+}) {
   const { t } = useTranslation();
 
+  if (!verified) {
+    return (
+      <View className="gap-3">
+        <Text className="text-base text-ink-700 dark:text-ink-200">{t("circles.hostRequirements")}</Text>
+        <RequirementRow
+          label={t("circles.requireVerified")}
+          met={false}
+          onPress={() => router.push("/(app)/settings/verification", { withAnchor: true })}
+        />
+      </View>
+    );
+  }
+  if (!allowance) return null;
+
+  // Verified, at the most circles their membership allows.
+  const onFree = allowance.maxCircles < 5;
   return (
     <View className="gap-3">
-      <Text className="text-base text-ink-700 dark:text-ink-200">{t("circles.hostRequirements")}</Text>
-      <RequirementRow label={t("circles.requirePlus")} met={hasPlus} onPress={() => router.push("/(app)/plus")} />
-      <RequirementRow
-        label={t("circles.requireVerified")}
-        met={verified}
-        onPress={() => router.push("/(app)/settings/verification", { withAnchor: true })}
-      />
+      <Text className="text-base text-ink-700 dark:text-ink-200">
+        {onFree ? t("circles.circleLimitFree") : t("circles.circleLimitPlus", { count: allowance.maxCircles })}
+      </Text>
+      {onFree ? <RequirementRow label={t("circles.getPlus")} met={false} onPress={() => router.push("/(app)/plus")} /> : null}
     </View>
   );
 }

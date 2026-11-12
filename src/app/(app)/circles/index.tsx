@@ -52,7 +52,7 @@ function CirclesPhone() {
 
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
-      {/* Hosts (Plus with a verified ID, migration 0035) get "New circle" as a + in the
+      {/* Hosts (a verified ID, migration 0074) get "New circle" as a + in the
           header, beside search: it's something they do rarely, so it doesn't take a row
           above the list. Nobody else sees it. */}
       <Stack.Screen

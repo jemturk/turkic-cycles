@@ -16,7 +16,10 @@ const TIER_BY_ENTITLEMENT: [entitlement: string, tier: "premium" | "plus"][] = [
   ["plus", "plus"],
 ];
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// The one-time verification fee's entitlement (a non-consumable product).
+const VERIFICATION_ENTITLEMENT = "verification";
+
+const UUID =/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function isUserId(value: unknown): value is string {
   return typeof value === "string" && UUID.test(value);
@@ -86,9 +89,42 @@ export async function syncSubscription(admin: SupabaseClient, userId: string) {
     break;
   }
 
+  // The one-time verification fee (migration 0074): a non-expiring entitlement, gone
+  // again if the store refunds it.
+  const verificationPurchased = !!subscriber.entitlements?.[VERIFICATION_ENTITLEMENT];
+  const { data: before } = await admin
+    .from("subscriptions")
+    .select("verification_purchased")
+    .eq("user_id", userId)
+    .maybeSingle();
+
   // update, not upsert: every user already has a row (0001's handle_new_user), and a
   // RevenueCat id for an account that's since been deleted shouldn't recreate one.
-  const { error } = await admin.from("subscriptions").update(row).eq("user_id", userId);
+  const { error } = await admin
+    .from("subscriptions")
+    .update({ ...row, verification_purchased: verificationPurchased })
+    .eq("user_id", userId);
   if (error) throw error;
+
+  // A refunded fee takes back the badge it paid for: the member is verified and their
+  // passing check was the one paid with the fee.
+  if (before?.verification_purchased && !verificationPurchased) await revokeFeeVerification(admin, userId);
   return row;
+}
+
+async function revokeFeeVerification(admin: SupabaseClient, userId: string) {
+  const { data: status } = await admin
+    .from("verification_status")
+    .select("status, stripe_identity_session_id")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (status?.status !== "verified" || !status.stripe_identity_session_id) return;
+  const { data: check } = await admin
+    .from("verification_checks")
+    .select("paid_with")
+    .eq("session_id", status.stripe_identity_session_id)
+    .maybeSingle();
+  if (check?.paid_with !== "fee") return;
+  const { error } = await admin.from("verification_status").update({ status: "unverified" }).eq("user_id", userId);
+  if (error) throw error;
 }

@@ -20,9 +20,9 @@ import { HostRequirements } from "@/components/HostRequirements";
 import { showAlert } from "@/lib/alert";
 import { goUp } from "@/lib/goUp";
 
-// A circle's owners and moderators who have Plus and a verified ID can add events (migration 0035 enforces it; the "Add event" button only shows for
-// them). Owners and moderators reaching this by URL without Plus or a verified ID
-// see what they're missing.
+// A circle's owners and moderators with a verified ID can add events (migration 0074
+// enforces it; the "Add event" button only shows for them). Owners and moderators
+// reaching this by URL without a verified ID see what they're missing.
 export default function NewCircleEvent() {
   const { t } = useTranslation();
   const { circleId } = useLocalSearchParams<{ circleId: string }>();
@@ -30,7 +30,7 @@ export default function NewCircleEvent() {
   const userId = session?.user.id;
   const { data: circle } = useCircle(circleId);
   const { data: role, isLoading: roleLoading } = useMyCircleRole(circleId, userId);
-  const { canHost, hasPlus, verified, isLoading: hostLoading } = useCanHost(userId);
+  const { canHost, verified, isLoading: hostLoading } = useCanHost(userId);
   const createEvent = useCreateCircleEvent(circleId);
   const isOrganizer = role === "owner" || role === "moderator";
 
@@ -75,7 +75,7 @@ export default function NewCircleEvent() {
         ) : !isOrganizer ? (
           <Text className="text-base text-ink-700 dark:text-ink-200">{t("circles.organizersOnly")}</Text>
         ) : !canHost ? (
-          <HostRequirements hasPlus={hasPlus} verified={verified} />
+          <HostRequirements verified={verified} />
         ) : (
           <>
             <Controller

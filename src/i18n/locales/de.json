@@ -150,8 +150,7 @@
     "createCircle": "Kreis erstellen",
     "creating": "Wird erstellt…",
     "createCircleError": "Kreis konnte nicht erstellt werden",
-    "hostRequirements": "Zum Erstellen von Kreisen und Veranstaltungen brauchst du Halka Plus und eine verifizierte Identität.",
-    "requirePlus": "Halka Plus",
+    "hostRequirements": "Zum Erstellen von Kreisen und Veranstaltungen brauchst du eine verifizierte Identität.",
     "requireVerified": "Verifizierte Identität",
     "addEvent": "Veranstaltung hinzufügen",
     "newEventTitle": "Neue Veranstaltung",
@@ -172,7 +171,10 @@
     "deleteEventBody": "Das Event wird für alle gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleteEventBodyReplies_one": "Das Event wird für alle gelöscht, auch für die {{count}} Person, die geantwortet hat. Das lässt sich nicht rückgängig machen.",
     "deleteEventBodyReplies_other": "Das Event wird für alle gelöscht, auch für die {{count}} Personen, die geantwortet haben. Das lässt sich nicht rückgängig machen.",
-    "deleteFailed": "Löschen fehlgeschlagen"
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "getPlus": "Halka Plus holen",
+    "circleLimitFree": "Mit Free kannst du 1 Kreis leiten, und das tust du schon. Mit Plus sind es bis zu 5.",
+    "circleLimitPlus": "Du leitest schon {{count}} Kreise, mehr sind mit Plus nicht möglich."
   },
   "search": {
     "placeholder": "Kreise und Personen suchen",
@@ -230,7 +232,10 @@
       "proximity": "In der Nähe",
       "format_availability": "Gleiche Art, sich zu treffen",
       "professional": "Passende Expertise"
-    }
+    },
+    "likeLimitTitle": "Das waren die Likes für heute",
+    "likeLimitBody": "Free enthält 20 Likes am Tag. Morgen hast du neue, oder du likst mit Plus unbegrenzt.",
+    "likeLimitPlus": "Plus ansehen"
   },
   "connections": {
     "matched": "Gematcht",
@@ -762,7 +767,15 @@
       "startFailed": "Verifizierung konnte nicht gestartet werden",
       "doneTitle": "Danke, alles erledigt",
       "doneBody": "Du kannst diese Seite schließen und zu Halka zurückkehren. Dein Verifiziert-Abzeichen erscheint, sobald Stripe fertig ist.",
-      "doneButton": "Zurück zu Halka"
+      "doneButton": "Zurück zu Halka",
+      "triesLeft_one": "Du hast noch 1 Versuch.",
+      "triesLeft_other": "Du hast noch {{count}} Versuche.",
+      "triesUsed": "Du hast deine 3 Versuche aufgebraucht. Schreib uns, wir helfen dir bei der Verifizierung.",
+      "howToPay": "Mit Halka Plus ist die Verifizierung kostenlos, sonst kostet sie einmalig {{price}}. Mit Plus bleibt dein Verifiziert-Abzeichen, auch wenn du zu Free zurückgehst.",
+      "howToPayPlusOnly": "Die Verifizierung ist in Halka Plus enthalten. Dein Verifiziert-Abzeichen bleibt, auch wenn du zu Free zurückgehst.",
+      "getPlus": "Halka Plus holen",
+      "payOnce": "Einmalig {{price}} zahlen",
+      "feeFailed": "Die Zahlung konnte nicht abgeschlossen werden"
     },
     "matchingPreferencesScreen": {
       "heading": "Matching-Einstellungen",
@@ -773,7 +786,8 @@
       "save": "Speichern",
       "age": "Alter",
       "distance": "Entfernung",
-      "anywhere": "Überall"
+      "anywhere": "Überall",
+      "fartherWithPlus": "Weiter als {{distance}} oder überall: mit Plus"
     },
     "blockedUsersScreen": {
       "heading": "Blockierte Nutzer",
@@ -1002,11 +1016,8 @@
     "subheading": "Hol mehr aus der Community heraus – und hilf, sie am Laufen zu halten.",
     "seeLikes": "Sieh, wer dich mag",
     "seeLikesBody": "Alle, die dich geliked haben – like zurück und ihr matcht sofort.",
-    "seeLikesFree": "Kostenlos für alle, bis Plus verfügbar ist. Du findest sie unter Verbindungen → Likes.",
     "comingSoon": "Demnächst",
-    "worldwide": "Menschen in anderen Ländern entdecken",
     "filters": "Erweiterte Filter",
-    "moreLikes": "Mehr tägliche Likes",
     "active": "Du hast Plus",
     "billingIssue": "Es gibt ein Problem mit deiner Zahlung. Aktualisiere sie in deinem Store-Konto, um Plus zu behalten.",
     "renewsOn": "Verlängert sich oder endet am {{date}}",
@@ -1020,7 +1031,7 @@
     "autoRenewNote": "Verlängert sich automatisch, bis du kündigst. Jederzeit in den Einstellungen deines Store-Kontos kündbar.",
     "purchaseErrorTitle": "Kauf konnte nicht abgeschlossen werden",
     "welcomeTitle": "Willkommen bei Plus",
-    "welcomeBody": "Unter Verbindungen siehst du jetzt, wer dich mag.",
+    "welcomeBody": "Du hast jetzt unbegrenzt Likes und siehst unter Verbindungen, wer dich mag.",
     "waitlistBody": "Plus ist hier noch nicht verfügbar. Trag dich in die Warteliste ein und wir melden uns, sobald es so weit ist.",
     "joinWaitlist": "Auf die Warteliste",
     "joined": "Du stehst auf der Warteliste",
@@ -1028,7 +1039,17 @@
     "leaveWaitlist": "Warteliste verlassen",
     "waitlistErrorTitle": "Warteliste konnte nicht aktualisiert werden",
     "statusActive": "Aktiv",
-    "statusWaitlisted": "Auf der Warteliste"
+    "statusWaitlisted": "Auf der Warteliste",
+    "freeForNow": "Bis Plus erhältlich ist, gibt es all das für alle kostenlos.",
+    "unlimitedLikes": "Unbegrenzt Likes",
+    "unlimitedLikesBody": "Free enthält 20 am Tag.",
+    "verificationIncluded": "Verifizierung inklusive",
+    "verificationIncludedBody": "Dein Verifiziert-Abzeichen bleibt, auch wenn du kündigst.",
+    "moreCircles": "Bis zu 5 Kreise leiten",
+    "moreCirclesBody": "Mit Free 1. Zum Leiten brauchst du eine verifizierte Identität.",
+    "farther": "Menschen weiter weg treffen",
+    "fartherBody": "Über 150 km (100 Meilen) hinaus, in anderen Städten und Ländern.",
+    "filtersBody": "Interessen, nur verifizierte Mitglieder und mehr."
   },
   "safetyAlerts": {
     "planText": "Hallo, hier ist {{name}}. Ich treffe {{meetingWith}} am {{when}} hier: {{location}}. Ich melde mich spätestens um {{checkIn}}. Wenn du bis dahin nichts von mir hörst, versuch bitte, mich zu erreichen. (Gesendet von Halka)",

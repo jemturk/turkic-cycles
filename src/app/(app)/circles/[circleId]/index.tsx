@@ -141,7 +141,7 @@ export default function CircleEvents() {
       onMembers={openMembers}
     />
   ) : null;
-  // Same rule the database enforces for creating events (migration 0035).
+  // Same rule the database enforces for creating events (migration 0074).
   const canAddEvent = canHost && (role === "owner" || role === "moderator");
   const wide = useWideLayout();
   const [gridWidth, setGridWidth] = useState(0);

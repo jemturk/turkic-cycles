@@ -511,10 +511,11 @@ export default function Settings() {
         label="Subscription tier"
         right={
           <View className="flex-row flex-wrap justify-end gap-2">
-            {(["free", "plus", "premium"] as const).map((tier) => (
+            {/* Free and Plus only: Premium stays in the database but isn't offered. */}
+            {(["free", "plus"] as const).map((tier) => (
               <Chip
                 key={tier}
-                label={tier === "free" ? "Free" : tier === "plus" ? "Plus" : "Premium"}
+                label={tier === "free" ? "Free" : "Plus"}
                 selected={subscription?.tier === tier}
                 onPress={() =>
                   setTestTier.mutate(tier, { onError: (e) => showAlert("Couldn't switch", e.message) })

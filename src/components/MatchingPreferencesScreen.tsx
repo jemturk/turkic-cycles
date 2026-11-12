@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import type { Href } from "expo-router";
+import { router, type Href } from "expo-router";
 
 import { useSession } from "@/hooks/useSession";
 import { useMatchingPreferences, useUpsertMatchingPreferences } from "@/hooks/useSettings";
 import { useMyProfile } from "@/hooks/useProfile";
+import { useGetsPlus } from "@/hooks/usePlus";
 import { distanceUnitFor, type DistanceUnit } from "@/lib/distanceUnits";
 import {
   AGE_MIN,
@@ -14,6 +15,7 @@ import {
   agesFromIndexes,
   distanceStops,
   distanceToIndex,
+  lastFreeDistanceIndex,
   milesFromIndex,
 } from "@/lib/preferenceSliders";
 import { LANGUAGES, LANGUAGE_OTHER } from "@/constants/languages";
@@ -34,12 +36,14 @@ type FormProps = {
   // km outside the US/UK; stored in miles either way.
   unit: DistanceUnit;
   parent: Href;
+  // Free (with Plus's limits on): the distance stops at FREE_MAX_MILES.
+  limitDistance: boolean;
 };
 
 // Initial state is captured lazily from `preferences` on this component's first (and
 // only relevant) render -- the parent only mounts it once loading is done, so there's
 // no async-data-arrives-later case to handle with an effect.
-function MatchingPreferencesForm({ preferences, userId, unit, parent }: FormProps) {
+function MatchingPreferencesForm({ preferences, userId, unit, parent, limitDistance }: FormProps) {
   const { t } = useTranslation();
   const upsert = useUpsertMatchingPreferences(userId);
   // Slider positions (stop indexes); the ends mean no limit.
@@ -47,16 +51,20 @@ function MatchingPreferencesForm({ preferences, userId, unit, parent }: FormProp
     ageToIndex(preferences?.age_min, 0),
     ageToIndex(preferences?.age_max, AGE_STOPS - 1),
   ]);
+  // On Free the track ends at the farthest stop within FREE_MAX_MILES, and that end is
+  // its "no filter"; on Plus it ends at Anywhere.
+  const stops = limitDistance ? distanceStops(unit).slice(0, lastFreeDistanceIndex(unit) + 1) : distanceStops(unit);
+  const noDistance = stops.length - 1;
   // One stop, kept as a one-item array like the age range's two.
-  const [distance, setDistance] = useState(() => [distanceToIndex(preferences?.max_distance_miles, unit)]);
-  const stops = distanceStops(unit);
+  const [distance, setDistance] = useState(() => [
+    Math.min(distanceToIndex(preferences?.max_distance_miles, unit), noDistance),
+  ]);
   const ageText = (index: number) => (index === AGE_STOPS - 1 ? `${AGE_MIN + index}+` : String(AGE_MIN + index));
   const distanceText = (index: number) => {
     const stop = stops[index];
     return stop === null ? t("settings.matchingPreferencesScreen.anywhere") : `${stop} ${unit}`;
   };
   const [languages, setLanguages] = useState<string[]>(preferences?.languages ?? []);
-  const noDistance = stops.length - 1;
   const filtered = ages[0] !== 0 || ages[1] !== AGE_STOPS - 1 || distance[0] !== noDistance || languages.length > 0;
   function reset() {
     setAges([0, AGE_STOPS - 1]);
@@ -101,6 +109,13 @@ function MatchingPreferencesForm({ preferences, userId, unit, parent }: FormProp
         describe={distanceText}
         tone="gold"
       />
+      {limitDistance ? (
+        <Pressable accessibilityRole="link" hitSlop={6} onPress={() => router.push("/(app)/plus")} className="-mt-2 self-start">
+          <Text className="text-sm text-primary-600 dark:text-primary-400">
+            {t("settings.matchingPreferencesScreen.fartherWithPlus", { distance: distanceText(noDistance) })}
+          </Text>
+        </Pressable>
+      ) : null}
 
       <ChipGroup
         label={t("settings.matchingPreferencesScreen.showMeSpeakersOf")}
@@ -141,6 +156,7 @@ export function MatchingPreferencesScreen({ parent }: { parent: Href }) {
   const userId = session?.user.id;
   const { data: preferences, isLoading } = useMatchingPreferences(userId);
   const { data: profile, isLoading: profileLoading } = useMyProfile(userId);
+  const getsPlus = useGetsPlus(userId);
 
   return (
     <SubPage
@@ -148,18 +164,19 @@ export function MatchingPreferencesScreen({ parent }: { parent: Href }) {
       subtitle={t("settings.matchingPreferencesScreen.filtersNote")}
       parent={parent}
       form
-      loading={!userId || isLoading || profileLoading}
+      loading={!userId || isLoading || profileLoading || getsPlus === undefined}
       skeleton={<FormSkeleton cards={[3]} />}
     >
       {/* Until the session loads the queries are disabled, which v5 doesn't count as
           loading; the form would start (and save) from the defaults. */}
-      {!userId || isLoading || profileLoading ? null : (
+      {!userId || isLoading || profileLoading || getsPlus === undefined ? null : (
         <Card>
           <MatchingPreferencesForm
             preferences={preferences}
             userId={userId}
             unit={distanceUnitFor(profile?.country)}
             parent={parent}
+            limitDistance={!getsPlus}
           />
         </Card>
       )}

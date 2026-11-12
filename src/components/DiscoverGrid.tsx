@@ -15,7 +15,7 @@ import { GridSkeleton } from "@/components/Skeleton";
 import { FadeIn } from "@/components/FadeIn";
 import { CONNECTION_TYPES, type ConnectionType } from "@/constants/connectionTypes";
 import type { DiscoverCandidate } from "@/api/discover";
-import { showAlert } from "@/lib/alert";
+import { explainSwipeFailure } from "@/lib/swipeFailure";
 import { haptic } from "@/lib/haptics";
 
 const GAP = 20;
@@ -165,8 +165,8 @@ export function DiscoverGrid({
         onSuccess: (isMatch) => {
           if (isMatch) setMatched({ name: person.displayName, avatarUrl: person.avatarUrl });
         },
-        onError: () => {
-          showAlert(t("discover.swipeFailed"));
+        onError: (error) => {
+          void explainSwipeFailure(error);
           setAnswered((current) => {
             const next = new Set(current);
             next.delete(person.userId);
