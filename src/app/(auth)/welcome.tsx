@@ -1,5 +1,5 @@
 import { useRef, useState, type ComponentType } from "react";
-import { NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, View, type ScrollViewInstance } from "react-native";
 import { Text } from "@/components/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { AppMark } from "@/components/AppMark";
 import { StoreBadges } from "@/components/StoreBadges";
-import { LinearGradient } from "expo-linear-gradient";
 import { CIRCLE_TOPIC_COLORS, CIRCLE_TOPIC_ICONS } from "@/constants/circles";
 // The same raised card as in the app (theme/surfaces.ts).
 import { CARD_SHADOW } from "@/theme/surfaces";
@@ -21,7 +20,7 @@ type Slide = {
   bodyKey: string;
   // Which illustrative screen preview to show instead of the plain icon --
   // undefined for the brand-intro slide, which has no specific screen to preview.
-  mockup?: "circles" | "discover" | "chat" | "safety";
+  mockup?: "circles" | "people" | "chat" | "safety";
 };
 
 const SLIDES: Slide[] = [
@@ -38,7 +37,7 @@ const SLIDES: Slide[] = [
     tint: "coral",
     titleKey: "welcome.slide3Title",
     bodyKey: "welcome.slide3Body",
-    mockup: "discover",
+    mockup: "people",
   },
   {
     icon: "chatbubbles-outline",
@@ -138,37 +137,50 @@ function CirclesMockup() {
   );
 }
 
-function DiscoverMockup() {
+// Members of a circle, each with what they share with you: meeting people grows out
+// of the circles, so the slide shows a circle's people rather than a single photo card.
+function PeopleMockup() {
   const { t } = useTranslation();
+  const people: [string, string, string, string, boolean][] = [
+    ["A", "#B5651D", "Aylin", "Architect · Hiking", true],
+    ["K", "#5A6B7B", "Kerem", "Software engineer · Chess", false],
+    ["Z", "#8A6A4F", "Zarina", "Teacher · Cooking", false],
+  ];
+  const reasons = [
+    t("discover.reasons.interests", { count: 3 }),
+    t("discover.reasons.circles", { count: 2 }),
+    t("discover.reasons.heritage"),
+  ];
   return (
-    <View className="w-full overflow-hidden rounded-3xl" style={[CARD_SHADOW, { height: 260 }]}>
-      <LinearGradient colors={["#D9A57E", "#9C6B4E", "#5C3D2E"]} style={StyleSheet.absoluteFill} />
-      <View className="flex-1 items-center justify-center">
-        <Ionicons name="person" size={110} color="rgba(255,255,255,0.28)" />
-      </View>
-      <View className="gap-2 bg-ink-950/55 p-4">
-        <View className="flex-row items-center gap-1.5">
-          <Text className="font-display text-xl text-white">Aylin, 27</Text>
-          <Ionicons name="checkmark-circle" size={18} color="white" />
+    <View className="w-full gap-3 rounded-[22px] bg-white p-4 dark:bg-ink-800" style={CARD_SHADOW}>
+      <View className="flex-row items-center gap-3">
+        <View className={`h-9 w-9 items-center justify-center rounded-xl ${CIRCLE_TOPIC_COLORS.culture.bg}`}>
+          <Ionicons name={CIRCLE_TOPIC_ICONS.culture} size={18} color={CIRCLE_TOPIC_COLORS.culture.fg} />
         </View>
-        <Text className="text-xs text-white/90">Tampa, FL</Text>
-        <View className="flex-row flex-wrap items-center gap-2">
-          <View className="flex-row items-center gap-1 rounded-full bg-gold-100 px-2.5 py-1">
-            <Ionicons name="sparkles" size={12} color="#9C7A28" />
-            <Text className="text-xs font-bold text-ink-900">{t("discover.strongMatch")}</Text>
-          </View>
-          <Text className="text-xs text-white">
-            {t("discover.reasons.interests", { count: 3 })} · {t("discover.reasons.proximity")}
+        <View className="flex-1">
+          <Text className="font-display text-base text-ink-900 dark:text-ink-50" numberOfLines={1}>
+            Tampa Türkiye Circle
           </Text>
-        </View>
-        <View className="flex-row flex-wrap gap-1.5">
-          {["Architect", "Hiking", "Friendship"].map((tag) => (
-            <View key={tag} className="rounded-full bg-white/20 px-2.5 py-1">
-              <Text className="text-[11px] font-medium text-white">{tag}</Text>
-            </View>
-          ))}
+          <Text className="text-xs text-ink-400 dark:text-ink-300">12 members</Text>
         </View>
       </View>
+      {people.map(([letter, color, name, about, verified], i) => (
+        <View key={name} className="flex-row items-center gap-3 rounded-2xl bg-primary-50 p-2.5 dark:bg-ink-900">
+          <Face letter={letter} color={color} size={38} />
+          <View className="flex-1 gap-0.5">
+            <View className="flex-row items-center gap-1">
+              <Text className="text-sm font-semibold text-ink-900 dark:text-ink-50">{name}</Text>
+              {verified ? <Ionicons name="checkmark-circle" size={14} color="#2C8B80" /> : null}
+            </View>
+            <Text className="text-[11px] text-ink-400 dark:text-ink-300" numberOfLines={1}>
+              {about}
+            </Text>
+            <Text className="text-[11px] font-medium text-teal-600 dark:text-teal-400" numberOfLines={1}>
+              {reasons[i]}
+            </Text>
+          </View>
+        </View>
+      ))}
     </View>
   );
 }
@@ -235,7 +247,7 @@ function SafetyMockup() {
 
 const MOCKUPS: Record<NonNullable<Slide["mockup"]>, ComponentType> = {
   circles: CirclesMockup,
-  discover: DiscoverMockup,
+  people: PeopleMockup,
   chat: ChatMockup,
   safety: SafetyMockup,
 };
