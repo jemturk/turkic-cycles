@@ -90,6 +90,12 @@ Deno.serve(async (req) => {
 
   const secretKey = Deno.env.get("STRIPE_SECRET_KEY");
   if (!secretKey) return json({ error: "verification isn't set up yet" }, 503);
+  // A test-mode key (before the Stripe account is activated): Stripe's test page can
+  // pass a check without a real ID, so only app admins may use it, to try the flow.
+  if (/^(sk|rk)_test_/.test(secretKey)) {
+    const { data: admin_ } = await admin.from("app_admins").select("user_id").eq("user_id", user.id).maybeSingle();
+    if (!admin_) return json({ error: "verification isn't set up yet" }, 503);
+  }
   const stripe = new Stripe(secretKey, { httpClient: Stripe.createFetchHttpClient() });
 
   try {
