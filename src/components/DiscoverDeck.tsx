@@ -275,7 +275,7 @@ function SwipeDeck({ circleId, emptyLabel, filtersHref, onOpenProfile }: Discove
     const fresh = (candidates ?? []).filter((c) => !inPool.has(c.userId));
     // Newer details for people already here (a changed photo, say), newcomers after. A
     // list fetched while ranking failed has no match info: keep what they had, so their
-    // "Strong match" and reasons don't vanish.
+    // "Great fit" and reasons don't vanish.
     const latest = new Map((candidates ?? []).map((c) => [c.userId, c]));
     setPool([
       ...pool.map((c) => {

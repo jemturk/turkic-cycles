@@ -117,7 +117,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           "when you like to meet, your goals, and for business and mentoring, professional fit. Your choices in " +
           "\"What matters most to you\" give some of these more or less weight, for the people you see only. A " +
           "match counts both ways: how well they fit what you want and how well you fit what they want.",
-        "A suggestion can be labelled \"Strong match\" with up to two reasons, such as shared interests. Reasons " +
+        "A suggestion can be labelled \"Great fit\" with up to two reasons, such as shared interests. Reasons " +
           "never mention anyone's heritage, faith or orientation.",
         "Ranking only decides the order you see people in. It doesn't decide anything with legal or similarly " +
           "significant effects, no one is excluded from the app by it, and you choose whom to like or message.",
@@ -336,7 +336,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       body: [
         'The app is provided "as is" and "as available", without warranties of any kind, to the fullest ' +
           "extent the law allows. We don't promise that it will always be available, error-free, or that you'll " +
-          "make any particular connection. Match suggestions, scores and labels such as \"Strong match\" are " +
+          "make any particular connection. Match suggestions, scores and labels such as \"Great fit\" are " +
           "estimates from what members tell us, not promises about anyone.",
       ],
     },

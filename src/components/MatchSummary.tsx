@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@/components/Text";
 import type { MatchInfo } from "@/api/discover";
 
-// On a Discover card: "Strong match" when the matching model says so, and the top
+// On a Discover card: "Great fit" when the matching model says so, and the top
 // reasons ("3 shared interests · Nearby"). Never a country or an exact distance --
 // heritage is just "Shared heritage", distance just "Nearby".
 export function MatchSummary({ match, className = "" }: { match: MatchInfo | undefined; className?: string }) {
