@@ -29,7 +29,7 @@
   "auth": {
     "login": {
       "heading": "Willkommen zurück",
-      "subheading": "Melde dich bei deinem Turkic-Circles-Konto an.",
+      "subheading": "Melde dich bei deinem Halka-Konto an.",
       "email": "E-Mail",
       "password": "Passwort",
       "forgotPassword": "Passwort vergessen?",
@@ -40,7 +40,7 @@
     },
     "signUp": {
       "heading": "Konto erstellen",
-      "subheading": "Werde Teil der Turkic-Circles-Community.",
+      "subheading": "Werde Teil der Halka-Community.",
       "email": "E-Mail",
       "password": "Passwort",
       "passwordHint": "Mindestens 8 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen.",

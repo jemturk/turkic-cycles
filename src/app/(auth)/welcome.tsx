@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/Button";
 import { AppMark } from "@/components/AppMark";
+import { StoreBadges } from "@/components/StoreBadges";
 import { LinearGradient } from "expo-linear-gradient";
 import { CIRCLE_TOPIC_COLORS, CIRCLE_TOPIC_ICONS } from "@/constants/circles";
 // The same raised card as in the app (theme/surfaces.ts).
@@ -362,6 +363,8 @@ export default function Welcome() {
                 </Text>
               </Text>
             </View>
+            {/* The website only: get the app instead. */}
+            <StoreBadges />
           </View>
         </View>
       </View>

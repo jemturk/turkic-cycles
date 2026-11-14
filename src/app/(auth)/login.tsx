@@ -15,6 +15,7 @@ import { TextField } from "@/components/TextField";
 import { FormScrollView } from "@/components/FormScrollView";
 import { useCaptcha } from "@/hooks/useCaptcha";
 import { SocialSignIn } from "@/components/SocialSignIn";
+import { StoreBadges } from "@/components/StoreBadges";
 import { showAlert } from "@/lib/alert";
 
 export default function Login() {
@@ -121,6 +122,8 @@ export default function Login() {
               {t("auth.login.signUp")}
             </Text>
           </Text>
+          {/* The website only: get the app instead. */}
+          <StoreBadges />
         </View>
       </FormScrollView>
     </SafeAreaView>
