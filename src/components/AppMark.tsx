@@ -23,7 +23,7 @@ export const MARK_STAR =
 // cream and the others lighten, as on the dark app-icon mockups.
 const ON_DARK: Record<string, string> = { "#14524F": "#FBF7EE", "#E2582B": "#F07A4E", "#2A9D8F": "#5CC5B5" };
 
-// onDark: always the light version (the footer's band); left out, it follows the app's
+// onDark: always the light version (on a dark ground); left out, it follows the app's
 // dark mode, where the dark teal people would disappear into the dark page.
 export function AppMark({ size = 80, onDark }: { size?: number; onDark?: boolean }) {
   const { colorScheme } = useColorScheme();

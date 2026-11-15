@@ -2,16 +2,17 @@ import { Linking, Pressable, View } from "react-native";
 import { Link, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
+import { useColorScheme } from "nativewind";
 
 import { AppMark } from "@/components/AppMark";
 import { Text } from "@/components/Text";
 import { LEGAL_CONTACT } from "@/constants/legal";
 import { SOCIAL_LINKS } from "@/constants/social";
 
-// The website's footer on a desktop-width window: a muted, greyed dark teal band
-// (quieter than the logo's #14524F) under the signed-out screens and public documents
-// (AppFrame, LegalPage) and under the signed-in app ((app)/_layout.tsx). Not on
-// phones, where Settings has these links.
+// The website's footer on a desktop-width window: a pale teal band (the selected
+// sidebar item's tint; the dark card colour in dark mode) under the signed-out
+// screens and public documents (AppFrame, LegalPage) and under the signed-in app
+// ((app)/_layout.tsx). Not on phones, where Settings has these links.
 //
 // Three parts: who runs the site on the left, the links in the middle, Halka's social
 // accounts (greyed icons) on the right. Signed out, the links are the public pages the
@@ -28,21 +29,25 @@ const APP_LINKS: { key: string; href: Href }[] = [
   { key: "footer.help", href: "/(app)/settings/help" },
 ];
 
-// Cream on the band is about 8:1 at full strength (7:1 for the 90% links), and the
-// dimmer copyright line (75%) still about 5.4:1.
-const LINK_CLASS = "text-sm text-[#FBF7EE]/90 web:hover:text-white web:hover:underline";
-// The social icons: greyed, brightening on hover. Accounts without a url yet are dimmer.
-const SOCIAL_COLOR = "rgba(251,247,238,0.55)";
-const SOCIAL_PENDING_COLOR = "rgba(251,247,238,0.3)";
+// On the pale teal: links 5.8:1, the copyright line 4.9:1.
+const LINK_CLASS = "text-sm text-primary-600 web:hover:underline dark:text-ink-200";
+// The social icons: greyed teal, darkening on hover; accounts without a url yet are
+// paler still (and not links).
+const SOCIAL = {
+  light: { color: "#4E6B68", hover: "#0E6470", pending: "#7FA7A2" },
+  dark: { color: "#A99C95", hover: "#F5F1EE", pending: "#6E625C" },
+};
 
 export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   const { t } = useTranslation();
   const links = signedIn ? APP_LINKS : PUBLIC_LINKS;
+  const { colorScheme } = useColorScheme();
+  const social = SOCIAL[colorScheme === "dark" ? "dark" : "light"];
   return (
-    <View role="contentinfo" className="w-full flex-row flex-wrap items-center gap-x-8 gap-y-3 bg-[#33504D] px-10 py-4">
+    <View role="contentinfo" className="w-full flex-row flex-wrap items-center gap-x-8 gap-y-3 bg-[#E3EFEE] px-10 py-4 dark:bg-ink-800">
       <View className="min-w-[200px] flex-1 flex-row items-center gap-2.5">
-        <AppMark size={24} onDark />
-        <Text className="text-sm text-[#FBF7EE]/75">{t("footer.copyright", { year: new Date().getFullYear() })}</Text>
+        <AppMark size={24} />
+        <Text className="text-sm text-[#4E6B68] dark:text-ink-300">{t("footer.copyright", { year: new Date().getFullYear() })}</Text>
       </View>
 
       <View className="flex-row flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -69,7 +74,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
               <Ionicons
                 name={icon}
                 size={20}
-                color={!url ? SOCIAL_PENDING_COLOR : hovered ? "#FBF7EE" : SOCIAL_COLOR}
+                color={!url ? social.pending : hovered ? social.hover : social.color}
               />
             )}
           </Pressable>
