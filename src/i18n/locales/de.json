@@ -1149,5 +1149,14 @@
     "requiredTitle": "Update erforderlich",
     "requiredBody": "Diese Version von Halka wird nicht mehr unterstützt. Aktualisiere sie, um Halka weiter zu nutzen – es dauert nur einen Moment.",
     "update": "Aktualisieren"
+  },
+  "footer": {
+    "copyright": "© {{year}} Halka LLC",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "childSafety": "Kinderschutz",
+    "deleteAccount": "Konto löschen",
+    "contact": "Kontakt",
+    "help": "Hilfe"
   }
 }

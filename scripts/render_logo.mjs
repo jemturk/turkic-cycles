@@ -43,13 +43,14 @@ function markSvg(size, { boxFraction, background, mono }) {
 // boxFraction: how much of the image the mark's 200-unit box fills.
 const PEACH = "#FCEAD6"; // the icon ground (android adaptiveIcon.backgroundColor, too)
 const OUTPUTS = [
-  ["assets/icon.png", 1024, { boxFraction: 0.9 }],
-  ["assets/icon-ios.png", 1024, { boxFraction: 0.78, background: PEACH }], // iOS: opaque, Apple rounds the corners
-  ["store-assets/play-icon-512.png", 512, { boxFraction: 0.9 }],
-  // Adaptive icon: launchers crop to a circle or squircle, and only the middle 66/108
-  // is guaranteed to show.
-  ["assets/android-icon-foreground.png", 512, { boxFraction: 0.6 }],
-  ["assets/android-icon-monochrome.png", 432, { boxFraction: 0.6, mono: "#FFFFFF" }],
+  ["assets/icon.png", 1024, { boxFraction: 0.8 }],
+  ["assets/icon-ios.png", 1024, { boxFraction: 0.68, background: PEACH }], // iOS: opaque, Apple rounds the corners
+  ["store-assets/play-icon-512.png", 512, { boxFraction: 0.78 }],
+  // Adaptive icon: launchers show only the middle 72 of its 108dp, cropped to a circle
+  // or squircle. 0.42 puts the mark at about 60% of that visible circle, the margin
+  // other launcher icons have (0.6 filled nearly all of it and looked crowded).
+  ["assets/android-icon-foreground.png", 512, { boxFraction: 0.42 }],
+  ["assets/android-icon-monochrome.png", 432, { boxFraction: 0.42, mono: "#FFFFFF" }],
   ["assets/favicon.png", 256, { boxFraction: 1 }],
   ["assets/splash-icon.png", 1024, { boxFraction: 0.9 }],
   // Android tints the status-bar icon one colour from its alpha.

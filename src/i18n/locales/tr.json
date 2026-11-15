@@ -1149,5 +1149,14 @@
     "requiredTitle": "Güncelleme gerekli",
     "requiredBody": "Halka'nın bu sürümü artık desteklenmiyor. Kullanmaya devam etmek için güncelle, bir dakika sürer.",
     "update": "Güncelle"
+  },
+  "footer": {
+    "copyright": "© {{year}} Halka LLC",
+    "privacy": "Gizlilik",
+    "terms": "Kullanım koşulları",
+    "childSafety": "Çocuk güvenliği",
+    "deleteAccount": "Hesabı sil",
+    "contact": "İletişim",
+    "help": "Yardım"
   }
 }

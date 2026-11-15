@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { Text } from "@/components/Text";
 import { AppMark } from "@/components/AppMark";
+import { SiteFooter } from "@/components/SiteFooter";
 import { useWideLayout } from "@/hooks/useWideLayout";
 
 const FEATURES: { icon: keyof typeof Ionicons.glyphMap; titleKey: string }[] = [
@@ -72,15 +73,18 @@ export function AppFrame({ children }: { children: ReactNode }) {
   }
 
   return (
-    <View className="flex-1 flex-row items-center justify-center gap-12 px-10 py-8 xl:gap-20">
-      {/* The welcome slides open with the same logo, name and tagline. */}
-      {route !== "welcome" && <BrandPanel />}
-      <View
-        {...FRAME_DATA}
-        className="h-full max-h-[920px] w-[440px] overflow-hidden rounded-[36px] border border-white/60 bg-primary-50 shadow-2xl dark:border-ink-800 dark:bg-ink-950"
-      >
-        {children}
+    <View className="flex-1">
+      <View className="flex-1 flex-row items-center justify-center gap-12 px-10 py-8 xl:gap-20">
+        {/* The welcome slides open with the same logo, name and tagline. */}
+        {route !== "welcome" && <BrandPanel />}
+        <View
+          {...FRAME_DATA}
+          className="h-full max-h-[920px] w-[440px] overflow-hidden rounded-[36px] border border-white/60 bg-primary-50 shadow-2xl dark:border-ink-800 dark:bg-ink-950"
+        >
+          {children}
+        </View>
       </View>
+      <SiteFooter />
     </View>
   );
 }

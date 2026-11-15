@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { AppMark } from "@/components/AppMark";
 import { Text } from "@/components/Text";
+import { SiteFooter } from "@/components/SiteFooter";
 import { APP_NAME, LEGAL_CONTACT, LEGAL_UPDATED, type LegalDocument } from "@/constants/legal";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { goUp } from "@/lib/goUp";
@@ -87,6 +88,12 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             <Text className="text-sm font-medium text-primary-600 dark:text-primary-400">{LEGAL_CONTACT}</Text>
           </Pressable>
         </View>
+        {/* The public pages on desktop end like the rest of the website. */}
+        {wide && publicPage && (
+          <View className="-mb-16 mt-12 w-full">
+            <SiteFooter />
+          </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
