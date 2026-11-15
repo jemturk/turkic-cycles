@@ -1158,5 +1158,85 @@
     "deleteAccount": "Delete account",
     "contact": "Contact",
     "help": "Help"
+  },
+  "home": {
+    "metaTitle": "Halka · Find your people, close to home",
+    "metaDescription": "Halka brings together people from Türkiye, Azerbaijan, Central Asia and the wider Turkic world who live near each other. Join circles, go to meetups, and make friends.",
+    "nav": {
+      "how": "How it works",
+      "circles": "Circles",
+      "safety": "Safety",
+      "login": "Log in",
+      "join": "Join Halka"
+    },
+    "hero": {
+      "eyebrow": "For the Turkic world, wherever you live",
+      "title": "Find your people,\nclose to home.",
+      "body": "Halka brings together people from Türkiye, Azerbaijan, Central Asia and the wider Turkic world who live near each other. Join circles, go to meetups, and turn neighbors into friends.",
+      "web": "Join on the web",
+      "note": "iPhone app coming soon · Free to join · Adults 18+",
+      "imageAlt": "Halka on three phones: a circle's event, the list of circles, and a member's profile"
+    },
+    "how": {
+      "title": "How Halka works",
+      "subtitle": "Three steps from scrolling to sitting at the same table.",
+      "s1Title": "Join circles",
+      "s1Body": "Circles are local groups around a community or an interest: your city's Türkiye circle, a creatives and music crowd, newcomers finding their feet.",
+      "s2Title": "Go to meetups",
+      "s2Body": "Circles host real events: coffee mornings, picnics, holiday dinners, music nights. RSVP in a tap and see who else is going.",
+      "s3Title": "Meet your people",
+      "s3Body": "Discover members you'd get along with, connect, and chat before you meet. Friends, mentors, business contacts: you choose what you're looking for."
+    },
+    "circles": {
+      "title": "Circles near you",
+      "subtitle": "A few of the kinds of circles you'll find on Halka.",
+      "c1Name": "Türkiye circles",
+      "c1Body": "Everyday connection for Turks and Turkish-Americans in your city: coffee meetups, holiday gatherings, and more.",
+      "c2Name": "Creatives & Music",
+      "c2Body": "Painters, musicians and makers keeping culture alive, from sketch walks to music nights.",
+      "c3Name": "Newcomers & New Arrivals",
+      "c3Body": "Just moved? Find your footing with people who've been there."
+    },
+    "safety": {
+      "title": "Safe by design",
+      "subtitle": "Meeting new people should feel easy. Halka is built so it does.",
+      "verifiedTitle": "Verified members.",
+      "verifiedBody": "A quick ID and selfie check earns a verified badge.",
+      "adultsTitle": "Adults only.",
+      "adultsBody": "Everyone on Halka is 18 or older.",
+      "plansTitle": "Share your plans.",
+      "plansBody": "Send meetup details to someone you trust, and check in when you're done.",
+      "reportTitle": "Report or block in two taps,",
+      "reportBody": "from any profile or conversation.",
+      "panelPlans": "Your plans",
+      "planTitle": "Coffee with Aylin",
+      "planWhen": "Thu · 5:00 PM · Salem St Cafe",
+      "planCheck": "Check in by 7:00 PM",
+      "checkIn": "I'm okay, check in",
+      "alert": "Alert my contacts",
+      "rowVerify": "Verification",
+      "rowShare": "Share your plans",
+      "rowReport": "Report or block someone"
+    },
+    "roots": {
+      "title": "One home for many roots",
+      "body": "Whether your family is from Istanbul, Baku, Almaty or Tashkent, there's a circle for you. Halka speaks English, Deutsch, Türkçe and Русский.",
+      "chips": [
+        "Turkish",
+        "Azerbaijani",
+        "Kazakh",
+        "Uzbek",
+        "Kyrgyz",
+        "Turkmen",
+        "Tatar",
+        "Uyghur",
+        "and friends of the Turkic world"
+      ]
+    },
+    "cta": {
+      "title": "There's a seat at the table for you.",
+      "body": "Join free, find a circle near you, and meet your people this week.",
+      "button": "Join Halka"
+    }
   }
 }

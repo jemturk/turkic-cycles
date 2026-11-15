@@ -1158,5 +1158,85 @@
     "deleteAccount": "Konto löschen",
     "contact": "Kontakt",
     "help": "Hilfe"
+  },
+  "home": {
+    "metaTitle": "Halka · Finde deine Leute, ganz in der Nähe",
+    "metaDescription": "Halka bringt Menschen aus der Türkei, Aserbaidschan, Zentralasien und der ganzen turksprachigen Welt zusammen, die nah beieinander wohnen. Tritt Kreisen bei, geh zu Treffen und finde Freunde.",
+    "nav": {
+      "how": "So funktioniert's",
+      "circles": "Kreise",
+      "safety": "Sicherheit",
+      "login": "Anmelden",
+      "join": "Halka beitreten"
+    },
+    "hero": {
+      "eyebrow": "Für die turksprachige Welt, wo immer du lebst",
+      "title": "Finde deine Leute,\nganz in der Nähe.",
+      "body": "Halka bringt Menschen aus der Türkei, Aserbaidschan, Zentralasien und der ganzen turksprachigen Welt zusammen, die nah beieinander wohnen. Tritt Kreisen bei, geh zu Treffen und mach aus Nachbarn Freunde.",
+      "web": "Im Browser beitreten",
+      "note": "iPhone-App folgt bald · Kostenlos · Ab 18 Jahren",
+      "imageAlt": "Halka auf drei Handys: ein Event eines Kreises, die Liste der Kreise und ein Mitgliedsprofil"
+    },
+    "how": {
+      "title": "So funktioniert Halka",
+      "subtitle": "In drei Schritten vom Scrollen an denselben Tisch.",
+      "s1Title": "Kreisen beitreten",
+      "s1Body": "Kreise sind lokale Gruppen rund um eine Community oder ein Interesse: der Türkei-Kreis deiner Stadt, eine Runde Kreativer und Musiker, Neuankömmlinge, die Anschluss suchen.",
+      "s2Title": "Zu Treffen gehen",
+      "s2Body": "Kreise veranstalten echte Events: Kaffeerunden, Picknicks, Festessen, Musikabende. Mit einem Tipp zusagen und sehen, wer noch kommt.",
+      "s3Title": "Deine Leute treffen",
+      "s3Body": "Entdecke Mitglieder, mit denen du dich verstehen würdest, vernetze dich und schreib vor dem Treffen. Freundschaften, Mentoren, Geschäftskontakte: Du entscheidest, was du suchst."
+    },
+    "circles": {
+      "title": "Kreise in deiner Nähe",
+      "subtitle": "Ein paar der Kreise, die du auf Halka findest.",
+      "c1Name": "Türkei-Kreise",
+      "c1Body": "Alltägliche Verbindung für Türkinnen und Türken in deiner Stadt: Kaffeetreffen, Feste und mehr.",
+      "c2Name": "Kreative & Musik",
+      "c2Body": "Malerinnen, Musiker und Macher, die Kultur lebendig halten, vom Zeichenspaziergang bis zum Musikabend.",
+      "c3Name": "Neu in der Stadt",
+      "c3Body": "Gerade umgezogen? Finde Halt bei Menschen, die das schon hinter sich haben."
+    },
+    "safety": {
+      "title": "Sicher von Anfang an",
+      "subtitle": "Neue Leute kennenzulernen sollte leicht sein. Halka ist dafür gebaut.",
+      "verifiedTitle": "Verifizierte Mitglieder.",
+      "verifiedBody": "Ein kurzer Ausweis- und Selfie-Check bringt ein Verifiziert-Abzeichen.",
+      "adultsTitle": "Nur für Erwachsene.",
+      "adultsBody": "Alle auf Halka sind 18 oder älter.",
+      "plansTitle": "Pläne teilen.",
+      "plansBody": "Schick die Details eines Treffens an jemanden, dem du vertraust, und melde dich danach zurück.",
+      "reportTitle": "Melden oder blockieren mit zwei Tipps,",
+      "reportBody": "aus jedem Profil und jedem Chat.",
+      "panelPlans": "Deine Pläne",
+      "planTitle": "Kaffee mit Aylin",
+      "planWhen": "Do · 17:00 · Salem St Cafe",
+      "planCheck": "Zurückmelden bis 19:00",
+      "checkIn": "Alles gut, zurückmelden",
+      "alert": "Kontakte alarmieren",
+      "rowVerify": "Verifizierung",
+      "rowShare": "Pläne teilen",
+      "rowReport": "Jemanden melden oder blockieren"
+    },
+    "roots": {
+      "title": "Ein Zuhause für viele Wurzeln",
+      "body": "Ob deine Familie aus Istanbul, Baku, Almaty oder Taschkent kommt: Es gibt einen Kreis für dich. Halka spricht English, Deutsch, Türkçe und Русский.",
+      "chips": [
+        "Türkisch",
+        "Aserbaidschanisch",
+        "Kasachisch",
+        "Usbekisch",
+        "Kirgisisch",
+        "Turkmenisch",
+        "Tatarisch",
+        "Uigurisch",
+        "und Freunde der turksprachigen Welt"
+      ]
+    },
+    "cta": {
+      "title": "Am Tisch ist ein Platz für dich frei.",
+      "body": "Kostenlos beitreten, einen Kreis in der Nähe finden und noch diese Woche deine Leute treffen.",
+      "button": "Halka beitreten"
+    }
   }
 }

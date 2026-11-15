@@ -60,6 +60,12 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const segments = useSegments();
   const route = segments[segments.length - 1] ?? "";
 
+  // The website's homepage (app/index.tsx, signed out) is a full-width page at every
+  // window size, with its own header and footer.
+  if ((segments as string[]).length === 0) {
+    return <View className="flex-1 bg-primary-50 dark:bg-ink-950">{children}</View>;
+  }
+
   if (wide && (segments[0] === "(app)" || (segments[0] === "(auth)" && DOCUMENT_ROUTES.has(route)))) {
     return <View className="flex-1 bg-primary-50 dark:bg-ink-950">{children}</View>;
   }

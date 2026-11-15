@@ -1158,5 +1158,85 @@
     "deleteAccount": "Hesabı sil",
     "contact": "İletişim",
     "help": "Yardım"
+  },
+  "home": {
+    "metaTitle": "Halka · İnsanlarını bul, hem de yakınında",
+    "metaDescription": "Halka; Türkiye, Azerbaycan, Orta Asya ve tüm Türk dünyasından birbirine yakın yaşayan insanları bir araya getirir. Halkalara katıl, buluşmalara git, dostlar edin.",
+    "nav": {
+      "how": "Nasıl çalışır",
+      "circles": "Halkalar",
+      "safety": "Güvenlik",
+      "login": "Giriş yap",
+      "join": "Halka'ya katıl"
+    },
+    "hero": {
+      "eyebrow": "Nerede yaşarsan yaşa, Türk dünyası için",
+      "title": "İnsanlarını bul,\nhem de yakınında.",
+      "body": "Halka; Türkiye, Azerbaycan, Orta Asya ve tüm Türk dünyasından birbirine yakın yaşayan insanları bir araya getirir. Halkalara katıl, buluşmalara git, komşularını dosta çevir.",
+      "web": "Web'den katıl",
+      "note": "iPhone uygulaması yakında · Ücretsiz · 18 yaş ve üzeri",
+      "imageAlt": "Üç telefonda Halka: bir halkanın etkinliği, halkalar listesi ve bir üyenin profili"
+    },
+    "how": {
+      "title": "Halka nasıl çalışır",
+      "subtitle": "Ekranda gezinmekten aynı masaya oturmaya üç adım.",
+      "s1Title": "Halkalara katıl",
+      "s1Body": "Halkalar bir topluluk ya da ilgi alanı etrafındaki yerel gruplardır: şehrinin Türkiye halkası, sanatçılar ve müzisyenler, yeni gelenler.",
+      "s2Title": "Buluşmalara git",
+      "s2Body": "Halkalar gerçek etkinlikler düzenler: kahve sabahları, piknikler, bayram yemekleri, müzik geceleri. Tek dokunuşla katıl ve kimlerin geldiğini gör.",
+      "s3Title": "İnsanlarınla tanış",
+      "s3Body": "Anlaşabileceğin üyeleri keşfet, bağlantı kur ve buluşmadan önce sohbet et. Arkadaşlık, mentorluk, iş bağlantıları: ne aradığına sen karar ver."
+    },
+    "circles": {
+      "title": "Yakınındaki halkalar",
+      "subtitle": "Halka'da bulacağın halkalardan birkaçı.",
+      "c1Name": "Türkiye halkaları",
+      "c1Body": "Şehrindeki Türkler için gündelik bağ: kahve buluşmaları, bayram toplantıları ve daha fazlası.",
+      "c2Name": "Sanat & Müzik",
+      "c2Body": "Kültürü yaşatan ressamlar, müzisyenler ve üreticiler; çizim yürüyüşlerinden müzik gecelerine.",
+      "c3Name": "Yeni gelenler",
+      "c3Body": "Yeni mi taşındın? Bu yollardan geçmiş insanlarla yerini bul."
+    },
+    "safety": {
+      "title": "Baştan güvenli",
+      "subtitle": "Yeni insanlarla tanışmak kolay olmalı. Halka bunun için tasarlandı.",
+      "verifiedTitle": "Doğrulanmış üyeler.",
+      "verifiedBody": "Kısa bir kimlik ve selfie kontrolüyle doğrulanmış rozeti kazanılır.",
+      "adultsTitle": "Sadece yetişkinler.",
+      "adultsBody": "Halka'daki herkes 18 yaş ve üzeridir.",
+      "plansTitle": "Planlarını paylaş.",
+      "plansBody": "Buluşma bilgilerini güvendiğin birine gönder, bitince haber ver.",
+      "reportTitle": "İki dokunuşla şikayet et ya da engelle,",
+      "reportBody": "her profilden ve her sohbetten.",
+      "panelPlans": "Planların",
+      "planTitle": "Aylin ile kahve",
+      "planWhen": "Per · 17:00 · Salem St Cafe",
+      "planCheck": "19:00'a kadar haber ver",
+      "checkIn": "İyiyim, haber ver",
+      "alert": "Kişilerimi uyar",
+      "rowVerify": "Doğrulama",
+      "rowShare": "Planlarını paylaş",
+      "rowReport": "Birini şikayet et ya da engelle"
+    },
+    "roots": {
+      "title": "Birçok köke tek bir yuva",
+      "body": "Ailen İstanbul'dan, Bakü'den, Almatı'dan ya da Taşkent'ten olsun, senin için bir halka var. Halka English, Deutsch, Türkçe ve Русский konuşur.",
+      "chips": [
+        "Türk",
+        "Azerbaycan",
+        "Kazak",
+        "Özbek",
+        "Kırgız",
+        "Türkmen",
+        "Tatar",
+        "Uygur",
+        "ve Türk dünyasının dostları"
+      ]
+    },
+    "cta": {
+      "title": "Masada senin için de bir yer var.",
+      "body": "Ücretsiz katıl, yakınında bir halka bul ve bu hafta insanlarınla tanış.",
+      "button": "Halka'ya katıl"
+    }
   }
 }

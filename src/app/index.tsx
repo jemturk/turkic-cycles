@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
 import { Redirect } from "expo-router";
 
+import { HomePage } from "@/components/HomePage";
 import { useSession } from "@/hooks/useSession";
 import { useMyProfile } from "@/hooks/useProfile";
 import { hasSignedInBefore, markSignedIn } from "@/lib/returningUser";
@@ -41,7 +42,10 @@ export default function Index() {
     );
   }
 
+  // The website's front door is its homepage, with Log in and Join on it; the apps
+  // open straight into the intro (or Log in, for someone who has signed in before).
   if (!session) {
+    if (Platform.OS === "web") return <HomePage />;
     return <Redirect href={returning ? "/(auth)/login" : "/(auth)/welcome"} />;
   }
 
