@@ -17,6 +17,8 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import { MARK_COLORS } from "@/components/AppMark";
+
 const SPINNER_SIZE = 28;
 const SPINNER_BORDER_WIDTH = 3;
 
@@ -89,12 +91,24 @@ function touchPageY(e: GestureResponderEvent): number | undefined {
 // ScrollView itself -- passive listeners that only ever read coordinates, never
 // call preventDefault or claim the gesture, so the browser's/ScrollView's own touch
 // scrolling is never in competition with anything.
+// Dark teal, orange, teal, amber.
+const REFRESH_COLORS = MARK_COLORS.slice(0, 4);
+
 export function RefreshableScrollView({ refreshing, onRefresh, children, ...scrollViewProps }: RefreshableScrollViewProps) {
   if (Platform.OS !== "web") {
     return (
       <ScrollView
         {...scrollViewProps}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#127A87" />}
+        refreshControl={
+          // In the logo's colours (AppMark): iOS's spinner takes one, Android's cycles
+          // through several as it spins.
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={MARK_COLORS[0]}
+            colors={REFRESH_COLORS}
+          />
+        }
       >
         {children}
       </ScrollView>
@@ -173,7 +187,7 @@ function WebPullToRefresh({
       <Animated.View
         style={[{ width: "100%", alignItems: "center", justifyContent: "center", overflow: "hidden" }, indicatorStyle]}
       >
-        <WebSpinner color="#127A87" />
+        <WebSpinner color={MARK_COLORS[0]} />
       </Animated.View>
       <ScrollView
         {...scrollViewProps}
