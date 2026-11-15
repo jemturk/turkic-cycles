@@ -67,10 +67,12 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
         width,
         // Above the screens beside it, so the handle can hang over the edge.
         zIndex: 10,
-        // A card, rounded top and bottom, ending a clear 16px above the footer under it
-        // (SiteFooter) -- touching it, the bottom corner left an accidental-looking sliver.
+        // A card, rounded top and bottom, with the same clear 16px above it (the window's
+        // top) as below it (the footer, SiteFooter) -- touching the footer, the bottom
+        // corner left an accidental-looking sliver.
         borderTopRightRadius: 28,
         borderBottomRightRadius: 28,
+        marginTop: 16,
         marginBottom: 16,
         shadowColor: "#000",
         shadowOffset: { width: 2, height: 0 },
