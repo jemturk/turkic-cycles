@@ -56,6 +56,7 @@ const WIDE_GRID_GAP = 20;
 const WIDE_MIN_CARD_WIDTH = 260;
 const WIDE_MAX_CARD_WIDTH = 300;
 const WIDE_MAX_COLUMNS = 3;
+const WIDE_GRID_MAX_WIDTH = WIDE_MAX_COLUMNS * WIDE_MAX_CARD_WIDTH + (WIDE_MAX_COLUMNS - 1) * WIDE_GRID_GAP;
 const WIDE_CARD_ASPECT = 5 / 4;
 // Placeholder cards behind the Likes teaser. Deliberately not their real photos,
 // blurred: the server never sends a free user who liked them, so there's nothing
@@ -298,7 +299,11 @@ export default function Connections() {
     if (contentTimer.current) clearTimeout(contentTimer.current);
     contentTimer.current = setTimeout(() => setContentTab(next), EXPANDING_TABS_DURATION);
   }
-  const [gridWidth, setGridWidth] = useState(0);
+  // The width the page has (measured), and the grid's share of it: on desktop never
+  // wider than three of the widest cards, so a fourth can't fit in the space left
+  // beside them (cards stop growing at WIDE_MAX_CARD_WIDTH).
+  const [availableWidth, setAvailableWidth] = useState(0);
+  const gridWidth = wide ? Math.min(availableWidth, WIDE_GRID_MAX_WIDTH) : availableWidth;
 
   // Math.floor matters here: a fractional width (e.g. 157.5) can get rounded UP by
   // the browser's layout engine, making COLUMNS cards + gaps a hair wider than the
@@ -311,6 +316,10 @@ export default function Connections() {
     : GRID_COLUMNS;
   const fitWidth = gridWidth > 0 ? Math.floor((gridWidth - gap * (columns - 1)) / columns) : 0;
   const cardWidth = wide ? Math.min(WIDE_MAX_CARD_WIDTH, fitWidth) : fitWidth;
+  // Desktop: the page is one column exactly as wide as a full row of cards, so the
+  // search box ends where the row does and an empty tab's message is centred under
+  // the title and tabs, not in the whole window.
+  const columnWidth = wide && cardWidth > 0 ? columns * cardWidth + (columns - 1) * gap : undefined;
 
   function refetch() {
     refetchMatched();
@@ -385,91 +394,90 @@ export default function Connections() {
         className={wide ? "flex-1 px-20 pt-9" : "flex-1 px-6 pt-4"}
         // grow lets an empty tab's message fill the space above the tabs and sit
         // centred in it, rather than hugging the top.
-        contentContainerClassName={wide ? "grow gap-5 pb-10" : "grow gap-6 pb-6"}
+        contentContainerClassName={wide ? "grow pb-10" : "grow pb-6"}
         showsVerticalScrollIndicator={!wide}
       >
-        {/* Desktop web: a large title, and the tabs up here with search beside them --
-            next to the controls, not off at the window's far edge. */}
-        {wide ? (
-          <>
-            <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.connections")}</Text>
-            <View className="flex-row flex-wrap items-center gap-2">
-              <DesktopTabs tabs={tabItems} value={tab} onChange={selectTab} />
-              <View className="mx-1 h-5 w-px bg-primary-100 dark:bg-ink-700" />
-              <Pressable
-                accessibilityRole="search"
-                onPress={() => openSearch(true)}
-                className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
-              >
-                <Ionicons name="search-outline" size={16} color="#8A7C76" />
-                <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
-              </Pressable>
-            </View>
-          </>
-        ) : null}
-
-        <View
-          className={isEmpty ? "flex-1" : undefined}
-          // Desktop: never wider than three of the widest cards, so a fourth can't fit
-          // in the space left beside them (cards stop growing at WIDE_MAX_CARD_WIDTH).
-          style={wide ? { maxWidth: WIDE_MAX_COLUMNS * WIDE_MAX_CARD_WIDTH + (WIDE_MAX_COLUMNS - 1) * WIDE_GRID_GAP } : undefined}
-          onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
-        >
-          {showLikesTeaser ? (
-            <View className="gap-4">
-              {cardWidth > 0 ? (
-                <View className="flex-row flex-wrap" style={{ gap }}>
-                  {Array.from({ length: Math.min(likesCount ?? 0, TEASER_CARDS) }, (_, i) => (
-                    <View
-                      key={i}
-                      className="items-center justify-center rounded-2xl border border-primary-100 dark:border-ink-700 bg-primary-100 dark:bg-ink-800"
-                      style={{ width: cardWidth, height: cardWidth }}
-                    >
-                      <Ionicons name="heart" size={32} color="#127A87" />
-                    </View>
-                  ))}
+        <View className="grow" onLayout={(e) => setAvailableWidth(e.nativeEvent.layout.width)}>
+          <View className={`grow ${wide ? "gap-5" : "gap-6"}`} style={columnWidth ? { width: columnWidth } : undefined}>
+            {/* Desktop web: a large title, and the tabs up here with search beside them --
+                next to the controls, not off at the window's far edge. */}
+            {wide ? (
+              <>
+                <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.connections")}</Text>
+                <View className="flex-row flex-wrap items-center gap-2">
+                  <DesktopTabs tabs={tabItems} value={tab} onChange={selectTab} />
+                  {/* Pushes search to the right edge, level with the last card. */}
+                  <View className="grow" />
+                  <Pressable
+                    accessibilityRole="search"
+                    onPress={() => openSearch(true)}
+                    className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
+                  >
+                    <Ionicons name="search-outline" size={16} color="#8A7C76" />
+                    <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
+                  </Pressable>
                 </View>
+              </>
+            ) : null}
+
+            <View className={isEmpty ? "flex-1" : undefined}>
+              {showLikesTeaser ? (
+                <View className="gap-4">
+                  {cardWidth > 0 ? (
+                    <View className="flex-row flex-wrap" style={{ gap }}>
+                      {Array.from({ length: Math.min(likesCount ?? 0, TEASER_CARDS) }, (_, i) => (
+                        <View
+                          key={i}
+                          className="items-center justify-center rounded-2xl border border-primary-100 dark:border-ink-700 bg-primary-100 dark:bg-ink-800"
+                          style={{ width: cardWidth, height: cardWidth }}
+                        >
+                          <Ionicons name="heart" size={32} color="#127A87" />
+                        </View>
+                      ))}
+                    </View>
+                  ) : null}
+                  <Text className="text-center font-display text-lg text-ink-900 dark:text-ink-50">
+                    {t("connections.likesTeaser", { count: likesCount ?? 0 })}
+                  </Text>
+                  <Button label={t("connections.seeWhoLikesYou")} onPress={() => router.push("/(app)/plus")} />
+                </View>
+              ) : loading ? (
+                <GridSkeleton
+                  count={4}
+                  width={cardWidth}
+                  height={wide ? Math.round(cardWidth * WIDE_CARD_ASPECT) : cardWidth}
+                  gap={gap}
+                />
+              ) : isEmpty ? (
+                <EmptyState icon={TABS.find((x) => x.value === contentTab)!.icon} label={emptyLabel} />
+              ) : cardWidth > 0 ? (
+                // Keyed by tab, so each tab's cards ease in.
+                <FadeIn key={contentTab} style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
+                  {contentTab === "saved" || contentTab === "likes"
+                    ? ((contentTab === "saved" ? saved : likes) ?? []).map((person) => (
+                        <PersonCard
+                          key={person.otherUserId}
+                          person={person}
+                          width={cardWidth}
+                          wide={wide}
+                          onPress={() => goToSavedProfile(person)}
+                        />
+                      ))
+                    : (people as MatchWithParticipant[]).map((person) => (
+                        <PersonCard
+                          key={person.matchId}
+                          person={person}
+                          width={cardWidth}
+                          wide={wide}
+                          unreadCount={contentTab === "connected" ? (person as MessageThread).unreadCount : undefined}
+                          onPress={() => goToProfile(person.otherUserId, person.matchId)}
+                          onQuickChat={contentTab === "connected" ? () => router.push(`/(app)/chat/${person.matchId}`, { withAnchor: true }) : undefined}
+                        />
+                      ))}
+                </FadeIn>
               ) : null}
-              <Text className="text-center font-display text-lg text-ink-900 dark:text-ink-50">
-                {t("connections.likesTeaser", { count: likesCount ?? 0 })}
-              </Text>
-              <Button label={t("connections.seeWhoLikesYou")} onPress={() => router.push("/(app)/plus")} />
             </View>
-          ) : loading ? (
-            <GridSkeleton
-              count={4}
-              width={cardWidth}
-              height={wide ? Math.round(cardWidth * WIDE_CARD_ASPECT) : cardWidth}
-              gap={gap}
-            />
-          ) : isEmpty ? (
-            <EmptyState icon={TABS.find((x) => x.value === contentTab)!.icon} label={emptyLabel} />
-          ) : cardWidth > 0 ? (
-            // Keyed by tab, so each tab's cards ease in.
-            <FadeIn key={contentTab} style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
-              {contentTab === "saved" || contentTab === "likes"
-                ? ((contentTab === "saved" ? saved : likes) ?? []).map((person) => (
-                    <PersonCard
-                      key={person.otherUserId}
-                      person={person}
-                      width={cardWidth}
-                      wide={wide}
-                      onPress={() => goToSavedProfile(person)}
-                    />
-                  ))
-                : (people as MatchWithParticipant[]).map((person) => (
-                    <PersonCard
-                      key={person.matchId}
-                      person={person}
-                      width={cardWidth}
-                      wide={wide}
-                      unreadCount={contentTab === "connected" ? (person as MessageThread).unreadCount : undefined}
-                      onPress={() => goToProfile(person.otherUserId, person.matchId)}
-                      onQuickChat={contentTab === "connected" ? () => router.push(`/(app)/chat/${person.matchId}`, { withAnchor: true }) : undefined}
-                    />
-                  ))}
-            </FadeIn>
-          ) : null}
+          </View>
         </View>
       </RefreshableScrollView>
 
