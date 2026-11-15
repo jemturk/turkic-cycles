@@ -319,9 +319,8 @@ export default function Welcome() {
                   <View key={s.titleKey} style={{ width: pageWidth, height: pageHeight }} className="items-center justify-center px-6">
                     <View className="w-full items-center gap-6">
                       {i === 0 ? (
-                        <View className="h-24 w-24 items-center justify-center rounded-3xl bg-white dark:bg-ink-800">
-                          <AppMark size={72} />
-                        </View>
+                        // The logo on its own, straight on the page (no tile).
+                        <AppMark size={104} />
                       ) : Mockup ? (
                         <View className="w-full max-w-[300px]">
                           <Mockup />

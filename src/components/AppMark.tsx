@@ -1,3 +1,4 @@
+import { useColorScheme } from "nativewind";
 import Svg, { Circle, G, Path, Polygon } from "react-native-svg";
 
 // The app's logo mark, the "round table": six people sitting around a round table
@@ -22,9 +23,13 @@ export const MARK_STAR =
 // cream and the others lighten, as on the dark app-icon mockups.
 const ON_DARK: Record<string, string> = { "#14524F": "#FBF7EE", "#E2582B": "#F07A4E", "#2A9D8F": "#5CC5B5" };
 
-export function AppMark({ size = 80, onDark = false }: { size?: number; onDark?: boolean }) {
-  const colors = onDark ? MARK_COLORS.map((c) => ON_DARK[c] ?? c) : MARK_COLORS;
-  const star = onDark ? ON_DARK[MARK_STAR_COLOR] : MARK_STAR_COLOR;
+// onDark: always the light version (the footer's band); left out, it follows the app's
+// dark mode, where the dark teal people would disappear into the dark page.
+export function AppMark({ size = 80, onDark }: { size?: number; onDark?: boolean }) {
+  const { colorScheme } = useColorScheme();
+  const light = onDark ?? colorScheme === "dark";
+  const colors = light ? MARK_COLORS.map((c) => ON_DARK[c] ?? c) : MARK_COLORS;
+  const star = light ? ON_DARK[MARK_STAR_COLOR] : MARK_STAR_COLOR;
   return (
     <Svg width={size} height={size} viewBox="-100 -100 200 200">
       {colors.map((color, k) => (
