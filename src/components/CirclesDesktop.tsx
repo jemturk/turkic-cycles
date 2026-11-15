@@ -63,7 +63,7 @@ function Segmented({
 // choice -- a pin that fills and a check when it's on, in a pale tint rather than the
 // segmented control's solid teal.
 // The Circles tab on desktop web (circles/index.tsx picks it on a wide window):
-// a large title with search and New circle beside it, filter chips, a grid of
+// a large title with New circle beside it, filter chips with search, a grid of
 // same-sized circle cards, and the next events in your circles down the right.
 export function CirclesDesktop() {
   const { t } = useTranslation();
@@ -166,14 +166,6 @@ export function CirclesDesktop() {
         >
           <View className="flex-row flex-wrap items-center gap-4">
             <Text className="flex-1 font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.circles")}</Text>
-            <Pressable
-              accessibilityRole="search"
-              onPress={() => openSearch(true)}
-              className="h-11 w-[320px] flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-ink-800"
-            >
-              <Ionicons name="search-outline" size={18} color="#8A7C76" />
-              <Text className="text-[15px] text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
-            </Pressable>
             {/* Verified members (migration 0074); nobody else sees it. */}
             {canHost ? (
               <Pressable
@@ -195,6 +187,17 @@ export function CirclesDesktop() {
             />
             <View className="h-5 w-px bg-primary-100 dark:bg-ink-700" />
             <ToggleChip label={t("circles.nearMe")} on={nearMeOn} onPress={() => setLocalEnabled(!nearMeOn)} />
+            {/* As on Connections: search at the end of the filter row, its right edge
+                level with the cards'. */}
+            <View className="grow" />
+            <Pressable
+              accessibilityRole="search"
+              onPress={() => openSearch(true)}
+              className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
+            >
+              <Ionicons name="search-outline" size={16} color="#8A7C76" />
+              <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
+            </Pressable>
           </View>
           {localStatus === "denied" || localStatus === "unavailable" ? (
             <Text className="-mt-2 text-xs text-accent-600">
