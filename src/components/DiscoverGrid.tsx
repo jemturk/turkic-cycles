@@ -17,16 +17,21 @@ import { CONNECTION_TYPES, type ConnectionType } from "@/constants/connectionTyp
 import type { DiscoverCandidate } from "@/api/discover";
 import { explainSwipeFailure } from "@/lib/swipeFailure";
 import { haptic } from "@/lib/haptics";
+import {
+  DESKTOP_GRID_GAP,
+  DESKTOP_GRID_MAX_WIDTH,
+  DESKTOP_MAX_CARD_WIDTH,
+  DESKTOP_MAX_COLUMNS,
+  DESKTOP_MIN_CARD_WIDTH,
+} from "@/lib/desktopGrid";
 
-const GAP = 20;
-// Cards are between these widths and there are never more than MAX_COLUMNS, so a
-// wide window gets breathing room beside the grid rather than ever-bigger cards.
-const MIN_CARD_WIDTH = 260;
-const MAX_CARD_WIDTH = 300;
-const MAX_COLUMNS = 3;
-// The grid is never wider than MAX_COLUMNS of the widest cards: cards stop growing at
-// MAX_CARD_WIDTH, and without this a fourth would fit in the space left beside them.
-const MAX_GRID_WIDTH = MAX_COLUMNS * MAX_CARD_WIDTH + (MAX_COLUMNS - 1) * GAP;
+// The desktop grid's sizes, shared with Connections and what Chat and Settings line
+// up with (lib/desktopGrid.ts).
+const GAP = DESKTOP_GRID_GAP;
+const MIN_CARD_WIDTH = DESKTOP_MIN_CARD_WIDTH;
+const MAX_CARD_WIDTH = DESKTOP_MAX_CARD_WIDTH;
+const MAX_COLUMNS = DESKTOP_MAX_COLUMNS;
+const MAX_GRID_WIDTH = DESKTOP_GRID_MAX_WIDTH;
 // Portrait, a little less tall than the phone's card.
 const CARD_ASPECT = 5 / 4;
 

@@ -38,6 +38,7 @@ import { CARD_SHADOW } from "@/theme/surfaces";
 import { forgetSignedIn } from "@/lib/returningUser";
 import { SettingsSkeleton } from "@/components/Skeleton";
 import { FadeIn } from "@/components/FadeIn";
+import { desktopColumnWidth } from "@/lib/desktopGrid";
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -197,6 +198,8 @@ export default function Settings() {
   const resetOnboardingStore = useOnboardingStore((s) => s.reset);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const wide = useWideLayout();
+  // Desktop: the screen's width beside the sidebar (measured), for lining the cards up.
+  const [screenWidth, setScreenWidth] = useState(0);
 
   const location = [profile?.city, profile?.state].filter(Boolean).join(", ");
 
@@ -585,30 +588,35 @@ export default function Settings() {
     return (
       <ScrollView
         className="flex-1 bg-primary-50 dark:bg-ink-950"
-        contentContainerClassName="gap-6 px-20 pb-12 pt-9"
+        contentContainerClassName="px-20 pb-12 pt-9"
         showsVerticalScrollIndicator={false}
+        onLayout={(e) => setScreenWidth(e.nativeEvent.layout.width)}
       >
-        <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.settings")}</Text>
-        {loading ? (
-          <SettingsSkeleton columns={2} />
-        ) : (
-          <FadeIn style={{ flexDirection: "row", alignItems: "flex-start", gap: 24 }}>
-            <View className="flex-1 gap-4">
-              {testSection}
-              {profileSection}
-              {appearanceSection}
-              {accountSection}
-              {discoverSection}
-              {safetySection}
-            </View>
-            <View className="flex-1 gap-4">
-              {privacySection}
-              {notificationsSection}
-              {communitySection}
-              {dangerSection}
-            </View>
-          </FadeIn>
-        )}
+        {/* Exactly as wide as the Connections / Discover grid's full row, so the
+            cards' right edge lines up with theirs (lib/desktopGrid.ts). */}
+        <View className="gap-6" style={screenWidth > 0 ? { width: desktopColumnWidth(screenWidth) } : undefined}>
+          <Text className="font-display text-4xl text-ink-900 dark:text-ink-50">{t("tabs.settings")}</Text>
+          {loading ? (
+            <SettingsSkeleton columns={2} />
+          ) : (
+            <FadeIn style={{ flexDirection: "row", alignItems: "flex-start", gap: 24 }}>
+              <View className="flex-1 gap-4">
+                {testSection}
+                {profileSection}
+                {appearanceSection}
+                {accountSection}
+                {discoverSection}
+                {safetySection}
+              </View>
+              <View className="flex-1 gap-4">
+                {privacySection}
+                {notificationsSection}
+                {communitySection}
+                {dangerSection}
+              </View>
+            </FadeIn>
+          )}
+        </View>
       </ScrollView>
     );
   }

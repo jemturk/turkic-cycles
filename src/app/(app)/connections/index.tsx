@@ -25,6 +25,13 @@ import { FadeIn } from "@/components/FadeIn";
 import type { MatchWithParticipant, MessageThread } from "@/api/chat";
 import type { SavedPerson } from "@/api/discover";
 import { CARD_SHADOW, PHOTO_FADE_MS } from "@/theme/surfaces";
+import {
+  DESKTOP_GRID_GAP,
+  DESKTOP_GRID_MAX_WIDTH,
+  DESKTOP_MAX_CARD_WIDTH,
+  DESKTOP_MAX_COLUMNS,
+  DESKTOP_MIN_CARD_WIDTH,
+} from "@/lib/desktopGrid";
 
 type Tab = "matched" | "connected" | "saved" | "likes";
 
@@ -49,14 +56,13 @@ type PersonCardData = Pick<
 
 const GRID_GAP = 12;
 const GRID_COLUMNS = 2;
-// Desktop web: the Discover grid's sizes (DiscoverGrid) -- cards between these
-// widths, at most 3 to a row, so a wide window gets room beside the grid rather
-// than ever-bigger cards.
-const WIDE_GRID_GAP = 20;
-const WIDE_MIN_CARD_WIDTH = 260;
-const WIDE_MAX_CARD_WIDTH = 300;
-const WIDE_MAX_COLUMNS = 3;
-const WIDE_GRID_MAX_WIDTH = WIDE_MAX_COLUMNS * WIDE_MAX_CARD_WIDTH + (WIDE_MAX_COLUMNS - 1) * WIDE_GRID_GAP;
+// Desktop web: the grid's sizes, shared with Discover and what Chat and Settings line
+// up with (lib/desktopGrid.ts).
+const WIDE_GRID_GAP = DESKTOP_GRID_GAP;
+const WIDE_MIN_CARD_WIDTH = DESKTOP_MIN_CARD_WIDTH;
+const WIDE_MAX_CARD_WIDTH = DESKTOP_MAX_CARD_WIDTH;
+const WIDE_MAX_COLUMNS = DESKTOP_MAX_COLUMNS;
+const WIDE_GRID_MAX_WIDTH = DESKTOP_GRID_MAX_WIDTH;
 const WIDE_CARD_ASPECT = 5 / 4;
 // Placeholder cards behind the Likes teaser. Deliberately not their real photos,
 // blurred: the server never sends a free user who liked them, so there's nothing
