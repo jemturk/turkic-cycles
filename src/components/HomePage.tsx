@@ -176,14 +176,11 @@ export function HomePage() {
           <View className="gap-10">
             <Heading title={t("home.how.title")} subtitle={t("home.how.subtitle")} />
             <View className="flex-row flex-wrap gap-6">
-              {STEPS.map(({ key, icon, bg, color }, i) => (
+              {STEPS.map(({ key, icon, bg, color }) => (
                 <View key={key} className="min-w-[280px] flex-1 gap-3.5 rounded-3xl bg-white p-8 dark:bg-ink-800" style={CARD_SHADOW}>
                   <View className={`h-[52px] w-[52px] items-center justify-center rounded-2xl ${bg}`}>
                     <Ionicons name={icon} size={26} color={color} />
                   </View>
-                  <Text className="text-sm font-bold" style={{ color }}>
-                    {i + 1}
-                  </Text>
                   <Text role="heading" aria-level={3} className="font-display text-2xl text-ink-900 dark:text-ink-50">
                     {t(`home.how.${key}Title`)}
                   </Text>
