@@ -54,9 +54,9 @@ function ButtonLink({
   href: Href;
   label: string;
   variant?: "solid" | "outline" | "plain";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
 }) {
-  const box = size === "lg" ? "h-12 px-6" : "h-11 px-5";
+  const box = size === "lg" ? "h-12 px-6" : size === "md" ? "h-10 px-5" : "h-9 px-4";
   const look =
     variant === "solid"
       ? "bg-primary-500 web:hover:bg-primary-600"
@@ -67,7 +67,7 @@ function ButtonLink({
   return (
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" className={`items-center justify-center rounded-full ${box} ${look}`}>
-        <Text className={`font-semibold ${size === "lg" ? "text-base" : "text-[15px]"} ${text}`}>{label}</Text>
+        <Text className={`font-semibold ${size === "lg" ? "text-base" : size === "md" ? "text-[15px]" : "text-sm"} ${text}`}>{label}</Text>
       </Pressable>
     </Link>
   );
@@ -121,11 +121,12 @@ export function HomePage() {
           between it and the footer, which stays put too on a desktop-width window. */}
       <View className="border-b border-ink-100 bg-primary-50 dark:border-ink-800 dark:bg-ink-950">
         {/* Header */}
-        <Section className="py-5">
+        {/* Kept slim, since it stays on screen: smaller still on a phone. */}
+        <Section className={roomy ? "py-3" : "py-2"}>
           <View className={`flex-row flex-wrap items-center gap-y-3 ${roomy ? "gap-x-8" : "gap-x-2"}`}>
             <Pressable accessibilityRole="link" accessibilityLabel="Halka" onPress={() => scrollRef.current?.scrollTo({ y: 0, animated: true })} className="flex-row items-center gap-2.5">
-              <AppMark size={36} />
-              <Text className="font-display text-2xl text-ink-900 dark:text-ink-50">Halka</Text>
+              <AppMark size={roomy ? 32 : 28} />
+              <Text className={`font-display text-ink-900 dark:text-ink-50 ${roomy ? "text-2xl" : "text-xl"}`}>Halka</Text>
             </Pressable>
             {roomy ? (
               <View role="navigation" className="flex-1 flex-row gap-7">
@@ -139,8 +140,8 @@ export function HomePage() {
               <View className="flex-1" />
             )}
             <View className="flex-row items-center gap-1">
-              <ButtonLink href="/(auth)/login" label={t("home.nav.login")} variant="plain" size="md" />
-              <ButtonLink href="/(auth)/sign-up" label={t("home.nav.join")} variant="solid" size="md" />
+              <ButtonLink href="/(auth)/login" label={t("home.nav.login")} variant="plain" size={roomy ? "md" : "sm"} />
+              <ButtonLink href="/(auth)/sign-up" label={t("home.nav.join")} variant="solid" size={roomy ? "md" : "sm"} />
             </View>
           </View>
         </Section>
