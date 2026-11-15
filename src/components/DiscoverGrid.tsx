@@ -160,6 +160,8 @@ export function DiscoverGrid({
   const columns = Math.min(MAX_COLUMNS, Math.max(1, Math.floor((containerWidth + GAP) / (MIN_CARD_WIDTH + GAP))));
   const cardWidth =
     containerWidth > 0 ? Math.min(MAX_CARD_WIDTH, Math.floor((containerWidth - GAP * (columns - 1)) / columns)) : 0;
+  // A full row of cards, which the chip row above matches.
+  const gridWidth = cardWidth > 0 ? columns * cardWidth + (columns - 1) * GAP : 0;
 
   function onSwipe(person: DiscoverCandidate, action: SwipeAction) {
     haptic(action === "like" ? "medium" : action === "pass" ? "light" : "selection");
@@ -191,9 +193,10 @@ export function DiscoverGrid({
         contentContainerClassName="gap-5 px-3 pb-10 pt-2"
         showsVerticalScrollIndicator={false}
       >
-        {/* What they're looking for, then Filters -- beside the chips, not off at the
-            window's far edge. */}
-        <View className="flex-row flex-wrap items-center gap-2">
+        {/* What they're looking for, then Filters at the row's end, where search sits on
+            Circles and Connections: the row is as wide as the grid, so Filters' right
+            edge is level with the last card. */}
+        <View className="flex-row flex-wrap items-center gap-2" style={gridWidth > 0 ? { width: gridWidth } : undefined}>
           {offeredTypes.length > 1 ? (
             <>
               <FilterChip
@@ -209,9 +212,9 @@ export function DiscoverGrid({
                   onPress={() => setLookingFor(type)}
                 />
               ))}
-              <View className="mx-1 h-5 w-px bg-primary-100 dark:bg-ink-700" />
             </>
           ) : null}
+          <View className="grow" />
           <DiscoverFiltersChip filtersHref={filtersHref} />
         </View>
 
