@@ -44,9 +44,9 @@ const TAB_ICONS: Record<string, { active: keyof typeof Ionicons.glyphMap; inacti
 };
 
 // Circles' icon on the bottom bar is the app logo, in its own colors rather than the
-// tint -- so it's dimmed instead of recolored when another tab is active. AppMark's circles
-// fill only ~65% of its viewBox height, hence the larger size than other icons.
-const LOGO_ICON_SIZE = 40;
+// tint -- so it's dimmed instead of recolored when another tab is active. The round mark
+// fills its whole box, so it's only a little larger than the other icons.
+const LOGO_ICON_SIZE = 30;
 
 // Desktop web: screens are phone-first, so on a wide window they get a readable
 // column beside the sidebar rather than stretching edge to edge.
