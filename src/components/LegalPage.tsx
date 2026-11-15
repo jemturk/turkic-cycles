@@ -34,6 +34,16 @@ export function LegalPage({ document }: { document: LegalDocument }) {
 
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950">
+      {/* The public pages on desktop: a logo bar pinned at the top and the website's
+          footer pinned at the bottom, with the document scrolling between them. */}
+      {wide && publicPage && (
+        <View className="items-center border-b border-ink-100 px-8 py-4 dark:border-ink-800">
+          <Pressable onPress={() => router.replace("/")} className="w-full max-w-[760px] flex-row items-center gap-3">
+            <AppMark size={36} />
+            <Text className="font-display text-xl text-ink-900 dark:text-ink-50">{APP_NAME}</Text>
+          </Pressable>
+        </View>
+      )}
       {/* In Settings on desktop: laid out like every other settings page (SubPage) --
           on the left, 720 wide, a large title. The public pages stay centred. */}
       <ScrollView
@@ -43,12 +53,6 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         showsVerticalScrollIndicator={!wide}
       >
         <View className={wide ? (publicPage ? "w-full max-w-[760px] gap-4" : "max-w-[720px] gap-5") : "gap-4"}>
-          {wide && publicPage && (
-            <Pressable onPress={() => router.replace("/")} className="mb-4 flex-row items-center gap-3 self-start">
-              <AppMark size={36} />
-              <Text className="font-display text-xl text-ink-900 dark:text-ink-50">{APP_NAME}</Text>
-            </Pressable>
-          )}
           <View className="gap-2">
             <Pressable
               accessibilityLabel={t("common.back")}
@@ -88,14 +92,8 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             <Text className="text-sm font-medium text-primary-600 dark:text-primary-400">{LEGAL_CONTACT}</Text>
           </Pressable>
         </View>
-        {/* The public pages on desktop end like the rest of the website. */}
-        {wide && publicPage && (
-          // Out to the edges and the bottom, past the page's padding.
-          <View className="-mx-8 -mb-16 mt-12 self-stretch">
-            <SiteFooter />
-          </View>
-        )}
       </ScrollView>
+      {wide && publicPage && <SiteFooter />}
     </SafeAreaView>
   );
 }
