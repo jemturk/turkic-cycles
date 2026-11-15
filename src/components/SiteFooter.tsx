@@ -1,4 +1,5 @@
-import { Linking, Pressable, View } from "react-native";
+import { Linking, Pressable, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Link, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -37,6 +38,8 @@ const SOCIAL = {
   light: { color: "#6E625C", hover: "#127A87", pending: "#C9BFB9" },
   dark: { color: "#A99C95", hover: "#F5F1EE", pending: "#6E625C" },
 };
+// Below this the footer stacks (see SiteFooter).
+const NARROW_WIDTH = 700;
 // A soft shadow cast up onto the page, as the cards cast theirs.
 const BAND_SHADOW = {
   shadowColor: "#4A2814",
@@ -51,18 +54,28 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   const links = signedIn ? APP_LINKS : PUBLIC_LINKS;
   const { colorScheme } = useColorScheme();
   const social = SOCIAL[colorScheme === "dark" ? "dark" : "light"];
+  // A phone-width window (the homepage is shown at any width): the three parts stack,
+  // centred, with a hairline on top instead of the shadow (which showed as a muddy band
+  // there) and room for the phone's home bar underneath.
+  const { width } = useWindowDimensions();
+  const narrow = width < NARROW_WIDTH;
+  const insets = useSafeAreaInsets();
   return (
     <View
       role="contentinfo"
-      className="w-full flex-row flex-wrap items-center gap-x-8 gap-y-3 bg-white px-10 py-4 dark:bg-ink-800"
-      style={BAND_SHADOW}
+      className={`w-full bg-white dark:bg-ink-800 ${
+        narrow
+          ? "items-center gap-5 border-t border-ink-100 px-6 pt-7 dark:border-ink-700"
+          : "flex-row flex-wrap items-center gap-x-8 gap-y-3 px-10 py-4"
+      }`}
+      style={narrow ? { paddingBottom: 24 + insets.bottom } : BAND_SHADOW}
     >
-      <View className="min-w-[200px] flex-1 flex-row items-center gap-2.5">
+      <View className={`flex-row items-center gap-2.5 ${narrow ? "" : "min-w-[200px] flex-1"}`}>
         <AppMark size={24} />
         <Text className="text-sm text-ink-400 dark:text-ink-300">{t("footer.copyright", { year: new Date().getFullYear() })}</Text>
       </View>
 
-      <View className="flex-row flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <View className={`flex-row flex-wrap items-center justify-center gap-x-6 gap-y-3 ${narrow ? "w-full" : ""}`}>
         {links.map(({ key, href }) => (
           <Link key={key} href={href} className={LINK_CLASS}>
             {t(key)}
@@ -73,7 +86,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
         </Link>
       </View>
 
-      <View className="min-w-[200px] flex-1 flex-row items-center justify-end gap-4">
+      <View className={`flex-row items-center gap-5 ${narrow ? "justify-center" : "min-w-[200px] flex-1 justify-end"}`}>
         {SOCIAL_LINKS.map(({ name, icon, url }) => (
           <Pressable
             key={name}
