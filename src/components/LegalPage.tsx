@@ -90,7 +90,8 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </View>
         {/* The public pages on desktop end like the rest of the website. */}
         {wide && publicPage && (
-          <View className="-mb-16 mt-12 w-full">
+          // Out to the edges and the bottom, past the page's padding.
+          <View className="-mx-8 -mb-16 mt-12 self-stretch">
             <SiteFooter />
           </View>
         )}

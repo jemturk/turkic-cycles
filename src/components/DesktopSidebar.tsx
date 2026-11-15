@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { router, type Href } from "expo-router";
+import { router } from "expo-router";
 import type { BottomTabBarProps } from "expo-router/tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { useColorScheme } from "nativewind";
@@ -192,26 +192,6 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
           </Pressable>
         )}
       </View>
-
-      {/* The signed-in app's stand-in for the website footer (SiteFooter): the legal
-          pages and help, quietly under your card. Hidden in the icon rail. */}
-      {collapsed ? null : (
-        <View className="flex-row flex-wrap gap-x-4 gap-y-1 px-3 pt-2">
-          {SIDEBAR_LINKS.map(({ key, href }) => (
-            <Pressable key={key} accessibilityRole="link" onPress={() => router.push(href, { withAnchor: true })}>
-              <Text className="text-xs text-ink-400 web:hover:text-primary-600 web:hover:underline dark:text-ink-300">
-                {t(key)}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
     </View>
   );
 }
-
-const SIDEBAR_LINKS: { key: string; href: Href }[] = [
-  { key: "footer.privacy", href: "/(app)/settings/legal?doc=privacy" },
-  { key: "footer.terms", href: "/(app)/settings/legal?doc=terms" },
-  { key: "footer.help", href: "/(app)/settings/help" },
-];

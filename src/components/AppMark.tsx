@@ -18,16 +18,22 @@ export const MARK_STAR =
   "0,-26 4.18,-10.09 18.38,-18.38 10.09,-4.18 26,0 10.09,4.18 18.38,18.38 4.18,10.09 " +
   "0,26 -4.18,10.09 -18.38,18.38 -10.09,4.18 -26,0 -10.09,-4.18 -18.38,-18.38 -4.18,-10.09";
 
-export function AppMark({ size = 80 }: { size?: number }) {
+// On a dark ground (the dark teal of the website footer): the dark teal people turn
+// cream and the others lighten, as on the dark app-icon mockups.
+const ON_DARK: Record<string, string> = { "#14524F": "#FBF7EE", "#E2582B": "#F07A4E", "#2A9D8F": "#5CC5B5" };
+
+export function AppMark({ size = 80, onDark = false }: { size?: number; onDark?: boolean }) {
+  const colors = onDark ? MARK_COLORS.map((c) => ON_DARK[c] ?? c) : MARK_COLORS;
+  const star = onDark ? ON_DARK[MARK_STAR_COLOR] : MARK_STAR_COLOR;
   return (
     <Svg width={size} height={size} viewBox="-100 -100 200 200">
-      {MARK_COLORS.map((color, k) => (
+      {colors.map((color, k) => (
         <G key={k} transform={`rotate(${k * 60})`} fill={color}>
           <Circle cx={MARK_HEAD.cx} cy={MARK_HEAD.cy} r={MARK_HEAD.r} />
           <Path d={MARK_BODY} />
         </G>
       ))}
-      <Polygon points={MARK_STAR} fill={MARK_STAR_COLOR} />
+      <Polygon points={MARK_STAR} fill={star} />
     </Svg>
   );
 }

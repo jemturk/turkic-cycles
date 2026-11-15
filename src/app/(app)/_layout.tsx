@@ -24,6 +24,7 @@ import { useSearchOverlay } from "@/stores/searchOverlay";
 import { alertCoverRequired, useHasCover } from "@/hooks/useCoverGuard";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { DesktopSidebar, useSidebarWidth } from "@/components/DesktopSidebar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { markSignedIn } from "@/lib/returningUser";
 
 // The only screen reachable while the cover slot is empty: their own profile,
@@ -255,6 +256,8 @@ export default function AppTabsLayout() {
             Center -- hidden for the same reason. */}
         <Tabs.Screen name="report" options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }} />
       </Tabs>
+      {/* Desktop: the website's footer, under the sidebar and the screen beside it. */}
+      {wide ? <SiteFooter signedIn /> : null}
       {/* A conversation shows its own, under its header (chat/[matchId].tsx). */}
       {inConversation ? null : <OfflineBanner />}
       <SearchOverlay visible={searchOpen} onClose={() => setSearchOpen(false)} />
