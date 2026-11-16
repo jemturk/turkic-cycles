@@ -47,10 +47,11 @@ const OUTPUTS = [
   ["assets/icon-ios.png", 1024, { boxFraction: 0.68, background: PEACH }], // iOS: opaque, Apple rounds the corners
   ["store-assets/play-icon-512.png", 512, { boxFraction: 0.78 }],
   // Adaptive icon: launchers show only the middle 72 of its 108dp, cropped to a circle
-  // or squircle. 0.42 puts the mark at about 60% of that visible circle, the margin
-  // other launcher icons have (0.6 filled nearly all of it and looked crowded).
-  ["assets/android-icon-foreground.png", 512, { boxFraction: 0.42 }],
-  ["assets/android-icon-monochrome.png", 432, { boxFraction: 0.42, mono: "#FFFFFF" }],
+  // or squircle. 0.48 fills about 70% of that visible circle's width -- the figures'
+  // pointed edges make it read like the ~60% other launcher icons fill (0.42 looked
+  // small beside them, 0.6 crowded).
+  ["assets/android-icon-foreground.png", 512, { boxFraction: 0.48 }],
+  ["assets/android-icon-monochrome.png", 432, { boxFraction: 0.48, mono: "#FFFFFF" }],
   ["assets/favicon.png", 256, { boxFraction: 1 }],
   ["assets/splash-icon.png", 1024, { boxFraction: 0.9 }],
   // Android tints the status-bar icon one colour from its alpha.
