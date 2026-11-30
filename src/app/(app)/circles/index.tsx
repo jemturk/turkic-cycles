@@ -28,7 +28,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { AppHeader } from "@/components/AppHeader";
 import { AppMark } from "@/components/AppMark";
-import { COBALT, DateTile, Headline, Hero, SectionHeading } from "@/components/design";
+import { PRIMARY, DateTile, Headline, Hero, SectionHeading } from "@/components/design";
 import type { Tables } from "@/types/database";
 
 // Desktop web gets its own layout (CirclesDesktop): a two-column grid with filter
@@ -89,7 +89,7 @@ function CirclesPhone() {
                     hitSlop={8}
                     onPress={() => router.push("/(app)/circles/new", { withAnchor: true })}
                   >
-                    <Ionicons name="add" size={28} color={COBALT} />
+                    <Ionicons name="add" size={28} color={PRIMARY} />
                   </Pressable>
                 ) : null
               }
@@ -115,11 +115,11 @@ function CirclesPhone() {
             onPress={() => setLocalEnabled(!nearMeOn)}
             className="flex-row items-center gap-1.5 self-start"
           >
-            <Ionicons name={nearMeOn ? "location" : "location-outline"} size={14} color={COBALT} />
+            <Ionicons name={nearMeOn ? "location" : "location-outline"} size={14} color={PRIMARY} />
             <Text className="text-xs font-bold uppercase tracking-wider text-primary-500 dark:text-primary-400">
               {nearMeOn ? t("circles.nearMe") : place || t("design.circlesHere")}
             </Text>
-            <Ionicons name={nearMeOn ? "checkmark" : "chevron-down"} size={14} color={COBALT} />
+            <Ionicons name={nearMeOn ? "checkmark" : "chevron-down"} size={14} color={PRIMARY} />
           </Pressable>
           <Headline>{t("design.homeHeadline")}</Headline>
         </View>
@@ -265,7 +265,7 @@ function CircleCard({
           </Text>
         </View>
         {joined ? (
-          <Ionicons name="arrow-forward" size={22} color={COBALT} />
+          <Ionicons name="arrow-forward" size={22} color={PRIMARY} />
         ) : (
           <Pressable
             accessibilityRole="button"

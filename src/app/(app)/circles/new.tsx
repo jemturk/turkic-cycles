@@ -77,7 +77,7 @@ export default function NewCircle() {
         <Text className="mt-2 font-display text-3xl text-ink-900 dark:text-ink-50">{t("circles.newCircleTitle")}</Text>
 
         {isLoading ? (
-          <ActivityIndicator color="#463BEF" />
+          <ActivityIndicator color="#0D7A52" />
         ) : !canStartCircle ? (
           <HostRequirements verified={verified} allowance={allowance} />
         ) : (

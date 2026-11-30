@@ -15,7 +15,7 @@ export const CIRCLE_TOPIC_ICONS: Record<CircleTopic, keyof typeof Ionicons.glyph
 // card background -- shared by the circles list's icon badges and the circle detail
 // page's header band, so a circle reads as the same color in both places.
 export const CIRCLE_TOPIC_COLORS: Record<CircleTopic, { bg: string; fg: string }> = {
-  culture: { bg: "bg-primary-100", fg: "#463BEF" },
+  culture: { bg: "bg-primary-100", fg: "#0D7A52" },
   business: { bg: "bg-ink-100", fg: "#202126" },
   newcomers: { bg: "bg-citron-100", fg: "#5E7A0E" },
   family: { bg: "bg-gold-100", fg: "#A2542A" },

@@ -39,7 +39,7 @@ export function SwipeButton({ action, onPress }: { action: SwipeAction; onPress:
       className="h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 dark:bg-ink-800"
       onPress={onPress}
     >
-      <Ionicons name={ICONS[action]} size={action === "pass" ? 26 : 22} color="#463BEF" />
+      <Ionicons name={ICONS[action]} size={action === "pass" ? 26 : 22} color="#0D7A52" />
     </Pressable>
   );
 }

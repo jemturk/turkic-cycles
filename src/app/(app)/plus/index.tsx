@@ -32,7 +32,7 @@ function Benefit({ icon, title, body }: { icon: keyof typeof Ionicons.glyphMap; 
   return (
     <View className="flex-row items-center gap-3">
       <View className="h-10 w-10 items-center justify-center rounded-lg bg-primary-50 dark:bg-ink-700">
-        <Ionicons name={icon} size={22} color="#463BEF" />
+        <Ionicons name={icon} size={22} color="#0D7A52" />
       </View>
       <View className="flex-1">
         <Text className="font-display text-base text-ink-900 dark:text-ink-50">{title}</Text>
@@ -160,7 +160,7 @@ export default function Plus() {
                         <Ionicons
                           name={isSelected ? "radio-button-on" : "radio-button-off"}
                           size={20}
-                          color={isSelected ? "#463BEF" : "#A0A1AA"}
+                          color={isSelected ? "#0D7A52" : "#A0A1AA"}
                         />
                       </Pressable>
                     );

@@ -154,7 +154,7 @@ export function SearchablePicker({
                   className="flex-row items-center justify-between rounded-xl px-3 py-3"
                 >
                   <Text className="flex-1 text-base text-ink-900 dark:text-ink-50">{item.option.label}</Text>
-                  {item.option.value === value ? <Ionicons name="checkmark" size={20} color="#463BEF" /> : null}
+                  {item.option.value === value ? <Ionicons name="checkmark" size={20} color="#0D7A52" /> : null}
                 </Pressable>
               )
             }

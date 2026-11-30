@@ -28,7 +28,7 @@ export function ToggleChip({
           : "border-transparent bg-white web:hover:bg-primary-100/40 dark:bg-ink-800"
       }`}
     >
-      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#FFFFFF" : "#463BEF"} />
+      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#FFFFFF" : "#0D7A52"} />
       <Text className={`text-sm font-semibold ${on ? "text-white" : "text-ink-900 dark:text-ink-50"}`}>
         {label}
       </Text>

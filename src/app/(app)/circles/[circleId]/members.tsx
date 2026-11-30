@@ -178,7 +178,7 @@ export default function CircleMembers() {
           onPress={meetMembers}
           className="h-12 flex-row items-center justify-center gap-2 rounded-2xl bg-primary-500 web:hover:bg-primary-600"
           style={{
-            shadowColor: "#463BEF",
+            shadowColor: "#0D7A52",
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.3,
             shadowRadius: 10,

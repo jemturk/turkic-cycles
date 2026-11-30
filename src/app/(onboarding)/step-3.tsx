@@ -120,7 +120,7 @@ export default function OnboardingStep3Screen() {
               <Ionicons
                 name={field.value === true ? "checkbox" : "square-outline"}
                 size={22}
-                color="#463BEF"
+                color="#0D7A52"
               />
               <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">
                 {t("onboarding.step3.consentOriginCountries")}

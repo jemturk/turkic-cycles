@@ -101,7 +101,7 @@ export function Card({ children }: { children: ReactNode }) {
 export function Note({ icon, tone = "info", children }: { icon: IconName; tone?: "info" | "warning"; children: ReactNode }) {
   return (
     <View className={`flex-row gap-2.5 rounded-[20px] p-4 ${tone === "warning" ? "bg-accent-50" : "bg-primary-100"}`}>
-      <Ionicons name={icon} size={18} color={tone === "warning" ? "#C23A20" : "#463BEF"} />
+      <Ionicons name={icon} size={18} color={tone === "warning" ? "#C23A20" : "#0D7A52"} />
       <Text className={`flex-1 text-sm ${tone === "warning" ? "text-ink-700" : "text-primary-600"}`}>{children}</Text>
     </View>
   );
@@ -113,7 +113,7 @@ export function IconTile({ icon, solid = false }: { icon: IconName; solid?: bool
   return (
     // manrope-blue: a bare Cobalt glyph (the Figma's safety toolkit); solid keeps a tile.
     <View className={`h-9 w-9 items-center justify-center rounded-xl ${solid ? "bg-primary-500" : ""}`}>
-      <Ionicons name={icon} size={22} color={solid ? "#FFFFFF" : "#463BEF"} />
+      <Ionicons name={icon} size={22} color={solid ? "#FFFFFF" : "#0D7A52"} />
     </View>
   );
 }

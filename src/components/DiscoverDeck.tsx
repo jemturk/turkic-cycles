@@ -737,14 +737,14 @@ function SwipeDeck({ circleId, emptyLabel, filtersHref, onOpenProfile }: Discove
             pointerEvents="none"
             style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, alignItems: "center", justifyContent: "center" }}
           >
-            <Animated.View style={[STAMP, { backgroundColor: "#463BEF" }, likeStampStyle]}>
+            <Animated.View style={[STAMP, { backgroundColor: "#0D7A52" }, likeStampStyle]}>
               <Ionicons name="heart" size={46} color="#FFFFFF" />
             </Animated.View>
-            <Animated.View style={[STAMP, { backgroundColor: "#EAE7FF" }, passStampStyle]}>
-              <Ionicons name="close" size={52} color="#463BEF" />
+            <Animated.View style={[STAMP, { backgroundColor: "#D6EEDF" }, passStampStyle]}>
+              <Ionicons name="close" size={52} color="#0D7A52" />
             </Animated.View>
             <Animated.View style={[STAMP, { backgroundColor: "#FFFFFF" }, saveStampStyle]}>
-              <Ionicons name="bookmark" size={42} color="#463BEF" />
+              <Ionicons name="bookmark" size={42} color="#0D7A52" />
             </Animated.View>
           </View>
           </View>

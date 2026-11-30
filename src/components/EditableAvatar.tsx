@@ -118,14 +118,14 @@ export function EditableAvatar({ userId, uri, name, size }: EditableAvatarProps)
                 className="flex-row items-center gap-3 rounded-2xl p-3 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
                 onPress={() => pickFrom("camera")}
               >
-                <Ionicons name="camera-outline" size={22} color="#463BEF" />
+                <Ionicons name="camera-outline" size={22} color="#0D7A52" />
                 <Text className="text-base text-ink-900 dark:text-ink-50">{t("avatar.takePhoto")}</Text>
               </Pressable>
               <Pressable
                 className="flex-row items-center gap-3 rounded-2xl p-3 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
                 onPress={() => pickFrom("library")}
               >
-                <Ionicons name="image-outline" size={22} color="#463BEF" />
+                <Ionicons name="image-outline" size={22} color="#0D7A52" />
                 <Text className="text-base text-ink-900 dark:text-ink-50">{t("avatar.chooseFromLibrary")}</Text>
               </Pressable>
               {uri ? (

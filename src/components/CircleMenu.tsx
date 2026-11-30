@@ -99,7 +99,7 @@ export function CircleMenu({
             }}
             className="flex-row items-center gap-3 px-4 py-3 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
           >
-            <Ionicons name="add-circle-outline" size={18} color="#463BEF" />
+            <Ionicons name="add-circle-outline" size={18} color="#0D7A52" />
             <Text className="text-sm font-semibold text-primary-600 dark:text-primary-400">
               {t("circles.joinCircle")}
             </Text>

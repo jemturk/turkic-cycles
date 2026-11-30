@@ -142,9 +142,11 @@ export default function AppTabsLayout() {
                 ...wideScene(WIDE_SCENE_MAX_WIDTH),
               }
             : null),
-          tabBarActiveTintColor: "#463BEF",
+          // Light: emerald-500 on the white bar. Dark: emerald-400, so the active
+          // icon/label reads on the dark-emerald pill and the dark bar.
+          tabBarActiveTintColor: isDark ? "#3DBB89" : "#0D7A52",
           tabBarInactiveTintColor: isDark ? "#8A8B94" : "#A0A1AA",
-          // manrope-blue: a short label under each icon, the selected one in a Lilac pill.
+          // A short label under each icon, the selected one in an emerald-tint pill.
           tabBarShowLabel: true,
           tabBarLabelStyle: { fontFamily: "Manrope_600SemiBold", fontSize: 11, marginTop: 2 },
           // Otherwise Android pushes the tab bar up on top of the keyboard while
@@ -182,7 +184,7 @@ export default function AppTabsLayout() {
               return (
                 <View
                   className="items-center justify-center rounded-full"
-                  style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#2E2A66" : "#EAE7FF") : "transparent" }}
+                  style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#123D2C" : "#D6EEDF") : "transparent" }}
                 >
                   <View style={{ opacity: focused ? 1 : 0.45 }}>
                     <AppMark size={LOGO_ICON_SIZE - 6} />
@@ -194,7 +196,7 @@ export default function AppTabsLayout() {
             return (
               <View
                 className="items-center justify-center rounded-full"
-                style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#2E2A66" : "#EAE7FF") : "transparent" }}
+                style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#123D2C" : "#D6EEDF") : "transparent" }}
               >
                 <Ionicons name={focused ? icons.active : icons.inactive} size={size - 2} color={typeof color === "string" ? color : undefined} />
               </View>

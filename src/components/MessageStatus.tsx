@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 // Your message's status under its bubble, drawn from the logo's circles: sent = a
 // teal ring, delivered = a teal sun, read = a coral sun. Still in the outbox
 // (useSendMessage): waiting = a grey clock, failed = a coral "!".
-const TEAL = "#463BEF";
+const TEAL = "#0D7A52";
 const CORAL = "#C1440E";
 const GREY = "#A0A1AA";
 

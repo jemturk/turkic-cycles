@@ -35,7 +35,7 @@ const LINK_CLASS = "text-sm text-ink-700 web:hover:text-primary-600 web:hover:un
 // The social icons: grey, teal on hover; accounts without a url yet are paler still
 // (and not links).
 const SOCIAL = {
-  light: { color: "#6B6C75", hover: "#463BEF", pending: "#C8C9D0" },
+  light: { color: "#6B6C75", hover: "#0D7A52", pending: "#C8C9D0" },
   dark: { color: "#A0A1AA", hover: "#F3F3F5", pending: "#6B6C75" },
 };
 // Below this the footer stacks (see SiteFooter).

@@ -24,7 +24,7 @@ html.dark body {
   body {
     background-color: #F1F0EB;
     background-image:
-      radial-gradient(circle at 18% 22%, rgba(70, 59, 239, 0.14), transparent 42%),
+      radial-gradient(circle at 18% 22%, rgba(13, 122, 82, 0.14), transparent 42%),
       radial-gradient(circle at 82% 78%, rgba(220, 250, 118, 0.35), transparent 45%);
     background-attachment: fixed;
   }
@@ -32,7 +32,7 @@ html.dark body {
   html.dark body {
     background-color: #0f0c0a;
     background-image:
-      radial-gradient(circle at 18% 22%, rgba(70, 59, 239, 0.22), transparent 42%),
+      radial-gradient(circle at 18% 22%, rgba(13, 122, 82, 0.22), transparent 42%),
       radial-gradient(circle at 82% 78%, rgba(220, 250, 118, 0.08), transparent 45%);
   }
 }

@@ -78,7 +78,7 @@ function sameRun(a: Message | undefined, b: Message | undefined) {
 // tail: the color at the bubble's bottom corner, where the flick joins it (yours is
 // the end of the sheen).
 const BUBBLE_COLORS = {
-  own: { background: "#463BEF", text: "#FFFFFF", tail: "#463BEF" },
+  own: { background: "#0D7A52", text: "#FFFFFF", tail: "#0D7A52" },
   their: { background: "#FFFFFF", text: "#202126", tail: "#FFFFFF" },
 };
 
@@ -297,7 +297,7 @@ export default function ChatThread() {
         className="mb-2 rounded-lg border-l-4 px-3 py-1.5"
         style={{
           backgroundColor: onOwnBubble ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.55)",
-          borderLeftColor: fromMe ? "#463BEF" : "#C1440E",
+          borderLeftColor: fromMe ? "#0D7A52" : "#C1440E",
         }}
       >
         <Text className="text-xs font-semibold text-ink-900">{fromMe ? t("chat.you") : otherName}</Text>
@@ -392,9 +392,9 @@ export default function ChatThread() {
             onPress={() => router.push("/(app)/settings/safety/share-plans", { withAnchor: true })}
             className="mx-4 mb-1 mt-1 flex-row items-center gap-3 rounded-2xl bg-primary-100 px-4 py-3 dark:bg-ink-800"
           >
-            <Ionicons name="shield-checkmark-outline" size={20} color="#463BEF" />
+            <Ionicons name="shield-checkmark-outline" size={20} color="#0D7A52" />
             <Text className="flex-1 text-sm font-bold text-primary-500 dark:text-primary-400">{t("design.takingOffline")}</Text>
-            <Ionicons name="chevron-forward" size={18} color="#463BEF" />
+            <Ionicons name="chevron-forward" size={18} color="#0D7A52" />
           </Pressable>
         )}
         <ScrollView
@@ -514,7 +514,7 @@ export default function ChatThread() {
                   {/* Yours has a faint top-to-bottom sheen; theirs stays flat. */}
                   {isOwn ? (
                     <LinearGradient
-                      colors={["#5048F2", "#463BEF"]}
+                      colors={["#12A06C", "#0D7A52"]}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 0.4, y: 1 }}
                       style={[StyleSheet.absoluteFill, corners]}
@@ -692,7 +692,7 @@ export default function ChatThread() {
               wide ? "border-t border-[#E8E6E0] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
             }`}
           >
-            <Ionicons name="shield-checkmark-outline" size={20} color="#463BEF" />
+            <Ionicons name="shield-checkmark-outline" size={20} color="#0D7A52" />
             <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t("chat.contactTip")}</Text>
             <Pressable
               accessibilityRole="button"

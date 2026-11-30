@@ -17,17 +17,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // "manrope-blue" experiment: Cobalt primary, Citron highlight, Paper ground,
-        // Lilac tint, cool neutral Ink (the Figma "New identity" frame).
+        // "Bosphorus" palette: emerald primary, Citron highlight, Paper ground,
+        // emerald-tint, cool neutral Ink. (Was the manrope-blue Cobalt experiment;
+        // retheme to the "01 Bosphorus" emerald, layout unchanged.)
         //
         // primary: buttons, selected states, links, icons. 50 is the Paper page ground
-        // and 100 the Lilac hairline/tint.
+        // and 100 the emerald-tint hairline/tile. 500 is held at WCAG AA (>=4.5:1) for
+        // white button text and link text on the Paper ground.
         primary: {
           50: "#F6F5F1",
-          100: "#EAE7FF",
-          400: "#8C85F7",
-          500: "#463BEF",
-          600: "#3A2FD6",
+          100: "#D6EEDF",
+          400: "#3DBB89",
+          500: "#0D7A52",
+          600: "#0A6042",
         },
         // accent: unread dots, errors, warnings and destructive actions.
         accent: {

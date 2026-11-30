@@ -29,7 +29,7 @@ import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
 import { Bone, EventCardsSkeleton, RowsSkeleton, SkeletonPulse } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
-import { BackHeader, COBALT, DateTile, Headline, Hero, PrimaryButton } from "@/components/design";
+import { BackHeader, PRIMARY, DateTile, Headline, Hero, PrimaryButton } from "@/components/design";
 
 type Tab = "upcoming" | "past";
 
@@ -363,7 +363,7 @@ export default function CircleEvents() {
         <View className="gap-2">
           <Headline>{circle.name}</Headline>
           <Pressable onPress={openMembers} accessibilityRole="button" className="flex-row items-center gap-1.5 self-start">
-            <Ionicons name="location-outline" size={16} color={COBALT} />
+            <Ionicons name="location-outline" size={16} color={PRIMARY} />
             <Text className="text-sm font-bold text-primary-500 dark:text-primary-400">
               {[[circle.city, circle.state].filter(Boolean).join(", "), t("circles.membersCount", { count: circle.member_count })]
                 .filter(Boolean)
@@ -414,7 +414,7 @@ export default function CircleEvents() {
             onPress={() => router.push(`/(app)/circles/${circleId}/events/new`, { withAnchor: true })}
             className="h-12 flex-row items-center justify-center gap-1.5 rounded-2xl bg-primary-100 dark:bg-ink-800"
           >
-            <Ionicons name="add" size={18} color={COBALT} />
+            <Ionicons name="add" size={18} color={PRIMARY} />
             <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("circles.addEvent")}</Text>
           </Pressable>
         ) : null}

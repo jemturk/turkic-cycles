@@ -32,7 +32,7 @@ export function UpcomingEventsRail({
           // Nothing coming up: a card saying where events will come from.
           <View className="items-center gap-2 rounded-[22px] bg-white px-6 py-8 dark:bg-ink-800" style={CARD_SHADOW}>
             <View className="h-12 w-12 items-center justify-center rounded-2xl bg-primary-100 dark:bg-ink-700">
-              <Ionicons name="calendar-outline" size={22} color="#463BEF" />
+              <Ionicons name="calendar-outline" size={22} color="#0D7A52" />
             </View>
             <Text className="mt-1 font-semibold text-ink-900 dark:text-ink-50">{t("circles.noUpcomingEvents")}</Text>
             <Text className="text-center text-[13px] text-ink-400 dark:text-ink-300">{t("circles.upcomingRailHint")}</Text>
@@ -42,7 +42,7 @@ export function UpcomingEventsRail({
           const startsAt = new Date(event.starts_at);
           const circle = circleInfo.get(event.circle_id);
           // The date tile wears its circle's topic colors, like that circle's icon.
-          const colors = CIRCLE_TOPIC_COLORS[circle?.topic as CircleTopic] ?? { bg: "bg-primary-100", fg: "#3A2FD6" };
+          const colors = CIRCLE_TOPIC_COLORS[circle?.topic as CircleTopic] ?? { bg: "bg-primary-100", fg: "#0A6042" };
           return (
             <Pressable
               key={event.id}

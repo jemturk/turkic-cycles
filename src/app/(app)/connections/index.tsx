@@ -118,7 +118,7 @@ function PersonCard({
             className="absolute right-3 top-3 h-[38px] w-[38px] items-center justify-center rounded-full bg-white/70 web:hover:bg-white dark:bg-ink-800/70 dark:web:hover:bg-ink-800"
             style={{ shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.15, shadowRadius: 6 }}
           >
-            <Ionicons name="chatbubble-outline" size={18} color="#463BEF" />
+            <Ionicons name="chatbubble-outline" size={18} color="#0D7A52" />
             {unreadCount ? (
               <View className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-accent-500" />
             ) : null}
@@ -250,7 +250,7 @@ function DesktopTabs({
               selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
             }`}
           >
-            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#463BEF"} />
+            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#0D7A52"} />
             <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
               {tab.label}
             </Text>
@@ -437,7 +437,7 @@ export default function Connections() {
                           className="items-center justify-center rounded-2xl border border-primary-100 dark:border-ink-700 bg-primary-100 dark:bg-ink-800"
                           style={{ width: cardWidth, height: cardWidth }}
                         >
-                          <Ionicons name="heart" size={32} color="#463BEF" />
+                          <Ionicons name="heart" size={32} color="#0D7A52" />
                         </View>
                       ))}
                     </View>

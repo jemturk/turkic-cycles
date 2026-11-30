@@ -15,7 +15,9 @@ import { CIRCLE_TOPIC_COLORS, CIRCLE_TOPIC_ICONS, type CircleTopic } from "@/con
 // band (members' faces on the circle's colour -- circles and events have no photos),
 // small-caps section labels and the bottom action bar.
 
-export const COBALT = "#463BEF";
+// The Bosphorus emerald primary (icons/glyphs drawn in code, where a Tailwind class
+// can't reach). Kept in step with primary-500 in tailwind.config.js.
+export const PRIMARY = "#0D7A52";
 
 // A small back link with the screen's name ("< Your circles") and icons on the right,
 // on the Paper page with no band or shadow.
@@ -128,7 +130,7 @@ export function Hero({
   chip?: string;
   height?: number;
 }) {
-  const colors = CIRCLE_TOPIC_COLORS[topic as CircleTopic] ?? { bg: "bg-primary-100", fg: COBALT };
+  const colors = CIRCLE_TOPIC_COLORS[topic as CircleTopic] ?? { bg: "bg-primary-100", fg: PRIMARY };
   const icon = CIRCLE_TOPIC_ICONS[topic as CircleTopic] ?? "people-outline";
   const shown = (faces ?? []).slice(0, 5);
   const size = Math.round(height * 0.44);
@@ -208,7 +210,7 @@ export function SquareButton({
       onPress={onPress}
       className={`h-14 w-14 items-center justify-center rounded-2xl ${active ? "bg-primary-500" : "bg-primary-100 dark:bg-ink-800"}`}
     >
-      <Ionicons name={icon} size={22} color={active ? "#FFFFFF" : COBALT} />
+      <Ionicons name={icon} size={22} color={active ? "#FFFFFF" : PRIMARY} />
     </Pressable>
   );
 }

@@ -119,7 +119,7 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
         .map((route) => {
           const { options } = descriptors[route.key];
           const focused = route.name === focusedName;
-          const color = focused ? "#463BEF" : iconColor;
+          const color = focused ? "#0D7A52" : iconColor;
           const badge = route.name === "chat" && unread > 0 ? formatCount(unread) : null;
 
           function onPress() {

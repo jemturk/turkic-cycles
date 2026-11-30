@@ -33,7 +33,7 @@ import { goUp } from "@/lib/goUp";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
 import { CardSkeleton, SkeletonPulse } from "@/components/Skeleton";
-import { BackHeader, COBALT, Headline, HeaderIcon, Hero } from "@/components/design";
+import { BackHeader, PRIMARY, Headline, HeaderIcon, Hero } from "@/components/design";
 
 export default function CircleEventDetail() {
   const { t } = useTranslation();
@@ -267,7 +267,7 @@ export default function CircleEventDetail() {
                     : "bg-primary-500 web:hover:bg-primary-600"
                 }`}
               >
-                {isJoined ? <Ionicons name="checkmark" size={18} color="#463BEF" /> : null}
+                {isJoined ? <Ionicons name="checkmark" size={18} color="#0D7A52" /> : null}
                 <Text className={`font-semibold ${isJoined ? "text-primary-600 dark:text-primary-400" : "text-white"}`}>
                   {isJoined ? t("circles.joined") : t("circles.join")}
                 </Text>
@@ -327,14 +327,14 @@ export default function CircleEventDetail() {
 
             <View className="gap-3">
               <View className="flex-row items-center gap-3">
-                <Ionicons name="calendar-outline" size={20} color={COBALT} />
+                <Ionicons name="calendar-outline" size={20} color={PRIMARY} />
                 <Text className="flex-1 text-base font-bold text-ink-900 dark:text-ink-50">
                   {format(startsAtPhone, "EEEE, MMM d · h:mm a")}
                 </Text>
               </View>
               {event.location ? (
                 <View className="flex-row items-center gap-3">
-                  <Ionicons name="location-outline" size={20} color={COBALT} />
+                  <Ionicons name="location-outline" size={20} color={PRIMARY} />
                   <Text className="flex-1 text-base text-ink-900 dark:text-ink-50">{event.location}</Text>
                 </View>
               ) : null}
@@ -385,7 +385,7 @@ export default function CircleEventDetail() {
                 onPress={() => router.push("/(app)/settings/safety/share-plans", { withAnchor: true })}
                 className="flex-row items-center gap-3 rounded-[20px] bg-primary-100 p-4 dark:bg-ink-800"
               >
-                <Ionicons name="shield-checkmark-outline" size={22} color={COBALT} />
+                <Ionicons name="shield-checkmark-outline" size={22} color={PRIMARY} />
                 <View className="flex-1 gap-0.5">
                   <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("design.planWorthSharing")}</Text>
                   <Text className="text-[13px] text-primary-500/80 dark:text-primary-400">{t("design.planWorthSharingBody")}</Text>
