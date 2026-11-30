@@ -59,7 +59,7 @@ function ConsentField({ control, errors, name, label }: { control: any; errors: 
             className="flex-row items-start gap-2"
             onPress={() => field.onChange(field.value === true ? undefined : true)}
           >
-            <Ionicons name={field.value === true ? "checkbox" : "square-outline"} size={22} color="#127A87" />
+            <Ionicons name={field.value === true ? "checkbox" : "square-outline"} size={22} color="#463BEF" />
             <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{label}</Text>
           </Pressable>
           {errors[group]?.[key] ? <Text className="text-xs text-accent-600">{t("consent.required")}</Text> : null}

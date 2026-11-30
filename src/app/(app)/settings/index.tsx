@@ -115,7 +115,7 @@ function Row({
                   hitSlop={10}
                   onPress={() => showAlert(label, hint)}
                 >
-                  <Ionicons name="information-circle-outline" size={18} color="#A99C95" />
+                  <Ionicons name="information-circle-outline" size={18} color="#A0A1AA" />
                 </Pressable>
               ) : null}
             </View>
@@ -126,7 +126,7 @@ function Row({
       {onPress ? (
         <View className="flex-row items-center gap-1.5">
           {value ? <Text className="text-sm text-ink-400 dark:text-ink-300">{value}</Text> : null}
-          <Ionicons name="chevron-forward" size={18} color="#A99C95" />
+          <Ionicons name="chevron-forward" size={18} color="#A0A1AA" />
         </View>
       ) : null}
     </>
@@ -145,7 +145,7 @@ function Row({
 function Section({ title, children }: { title?: string; children: ReactNode }) {
   const wide = useWideLayout();
   const rows = Children.toArray(children).map((child, index) => (
-    <View key={index} className={index > 0 ? "border-t border-[#F3E3D2] dark:border-ink-700" : undefined}>
+    <View key={index} className={index > 0 ? "border-t border-[#E8E6E0] dark:border-ink-700" : undefined}>
       {child}
     </View>
   ));

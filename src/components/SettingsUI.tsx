@@ -117,7 +117,7 @@ export function Group({ title, children }: { title?: string; children: ReactNode
     <View className="rounded-[22px]" style={CARD_SHADOW}>
       <View className="overflow-hidden rounded-[22px] bg-white dark:bg-ink-800">
         {Children.toArray(children).map((child, index) => (
-          <View key={index} className={index > 0 ? "border-t border-[#F3E3D2] dark:border-ink-700" : undefined}>
+          <View key={index} className={index > 0 ? "border-t border-[#E8E6E0] dark:border-ink-700" : undefined}>
             {child}
           </View>
         ))}
@@ -164,7 +164,7 @@ export function Item({
         {subtitle ? <Text className="text-sm text-ink-400 dark:text-ink-300">{subtitle}</Text> : null}
       </View>
       {right}
-      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color="#A99C95" /> : null}
+      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color="#A0A1AA" /> : null}
     </>
   );
   const className = "flex-row items-center gap-3 px-4 py-3";

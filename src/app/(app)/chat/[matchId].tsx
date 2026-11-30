@@ -77,8 +77,8 @@ function sameRun(a: Message | undefined, b: Message | undefined) {
 // tail: the color at the bubble's bottom corner, where the flick joins it (yours is
 // the end of the sheen).
 const BUBBLE_COLORS = {
-  own: { background: "#BEDFE2", text: "#0E3F45", tail: "#B2D8DB" },
-  their: { background: "#F8DBCF", text: "#2B2320", tail: "#F8DBCF" },
+  own: { background: "#463BEF", text: "#FFFFFF", tail: "#463BEF" },
+  their: { background: "#FFFFFF", text: "#202126", tail: "#FFFFFF" },
 };
 
 // The quick reactions offered on the other person's messages (migration 0038 stores
@@ -280,7 +280,7 @@ export default function ChatThread() {
           onPress={() => startReply(message)}
           className="h-10 w-10 items-center justify-center rounded-full web:hover:bg-primary-100/40"
         >
-          <Ionicons name="arrow-undo-outline" size={20} color="#4A3F3A" />
+          <Ionicons name="arrow-undo-outline" size={20} color="#44454D" />
         </Pressable>
       </View>
     );
@@ -296,7 +296,7 @@ export default function ChatThread() {
         className="mb-2 rounded-lg border-l-4 px-3 py-1.5"
         style={{
           backgroundColor: onOwnBubble ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.55)",
-          borderLeftColor: fromMe ? "#127A87" : "#C1440E",
+          borderLeftColor: fromMe ? "#463BEF" : "#C1440E",
         }}
       >
         <Text className="text-xs font-semibold text-ink-900">{fromMe ? t("chat.you") : otherName}</Text>
@@ -315,13 +315,13 @@ export default function ChatThread() {
     // with a hairline under the header and over the composer, a lighter message
     // area, and the other person's bubbles in a neutral grey instead of coral.
     <SafeAreaView
-      className={wide ? "flex-1 bg-white dark:bg-ink-800" : "flex-1 bg-[#FFFAF4] dark:bg-ink-900"}
+      className={wide ? "flex-1 bg-white dark:bg-ink-800" : "flex-1 bg-[#FBFAF7] dark:bg-ink-900"}
       edges={["left", "right"]}
     >
       <View
         className={
           wide
-            ? "flex-row items-center gap-3 border-b border-[#F3E3D2] px-6 py-4 dark:border-ink-700"
+            ? "flex-row items-center gap-3 border-b border-[#E8E6E0] px-6 py-4 dark:border-ink-700"
             : "flex-row items-center gap-3 bg-white dark:bg-ink-800 px-4 pb-3"
         }
         style={
@@ -394,7 +394,7 @@ export default function ChatThread() {
           // The lighter cream behind the messages (rather than the page's) keeps the
           // pale bubbles visible -- the coral one all but vanished on the page color.
           className={
-            wide ? "flex-1 bg-[#FFFAF4] px-6 pt-5 dark:bg-ink-900" : "flex-1 bg-[#FFFAF4] px-4 pt-4 dark:bg-ink-900"
+            wide ? "flex-1 bg-[#FBFAF7] px-6 pt-5 dark:bg-ink-900" : "flex-1 bg-[#FBFAF7] px-4 pt-4 dark:bg-ink-900"
           }
           // Offline, room at the top for the floating offline pill.
           contentContainerClassName={online ? "grow pb-4" : "grow pb-4 pt-9"}
@@ -495,7 +495,7 @@ export default function ChatThread() {
                       // Only the last bubble of a run casts a shadow, so the run sits on the
                       // page as one card -- one under each would show as a dark line in
                       // the 2px seam between them.
-                      shadowColor: "#2B2320",
+                      shadowColor: "#202126",
                       shadowOffset: { width: 0, height: 1 },
                       shadowOpacity: continues ? 0 : 0.08,
                       shadowRadius: 2,
@@ -506,7 +506,7 @@ export default function ChatThread() {
                   {/* Yours has a faint top-to-bottom sheen; theirs stays flat. */}
                   {isOwn ? (
                     <LinearGradient
-                      colors={["#C9E6E8", "#B2D8DB"]}
+                      colors={["#5048F2", "#463BEF"]}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 0.4, y: 1 }}
                       style={[StyleSheet.absoluteFill, corners]}
@@ -529,13 +529,13 @@ export default function ChatThread() {
                     >
                       <Path
                         d={isOwn ? TAIL_PATH_OWN : TAIL_PATH_THEIRS}
-                        fill="#2B2320"
+                        fill="#202126"
                         opacity={0.06}
                         transform="translate(0 1)"
                       />
                       <Path
                         d={isOwn ? TAIL_PATH_OWN : TAIL_PATH_THEIRS}
-                        fill="#2B2320"
+                        fill="#202126"
                         opacity={0.04}
                         transform="translate(0 2)"
                       />
@@ -625,7 +625,7 @@ export default function ChatThread() {
                           onPress={() => setActionsFor(actionsFor === message.id ? null : message.id)}
                           className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-white dark:web:hover:bg-ink-800"
                         >
-                          <Ionicons name="happy-outline" size={18} color="#8A7C76" />
+                          <Ionicons name="happy-outline" size={18} color="#8A8B94" />
                         </Pressable>
                         <Pressable
                           accessibilityRole="button"
@@ -633,7 +633,7 @@ export default function ChatThread() {
                           onPress={() => startReply(message)}
                           className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-white dark:web:hover:bg-ink-800"
                         >
-                          <Ionicons name="arrow-undo-outline" size={18} color="#8A7C76" />
+                          <Ionicons name="arrow-undo-outline" size={18} color="#8A8B94" />
                         </Pressable>
                       </View>
                     ) : null}
@@ -691,10 +691,10 @@ export default function ChatThread() {
           <View
             accessibilityRole="alert"
             className={`flex-row items-center gap-3 bg-primary-100/60 dark:bg-ink-800 ${
-              wide ? "border-t border-[#F3E3D2] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
+              wide ? "border-t border-[#E8E6E0] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
             }`}
           >
-            <Ionicons name="shield-checkmark-outline" size={20} color="#127A87" />
+            <Ionicons name="shield-checkmark-outline" size={20} color="#463BEF" />
             <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t("chat.contactTip")}</Text>
             <Pressable
               accessibilityRole="button"
@@ -703,7 +703,7 @@ export default function ChatThread() {
               onPress={() => setContactTipDismissed(true)}
               className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-primary-100/40"
             >
-              <Ionicons name="close" size={18} color="#4A3F3A" />
+              <Ionicons name="close" size={18} color="#44454D" />
             </Pressable>
           </View>
         ) : null}
@@ -711,7 +711,7 @@ export default function ChatThread() {
         {replyTo ? (
           <View
             className={`flex-row items-center gap-3 bg-white dark:bg-ink-800 ${
-              wide ? "border-t border-[#F3E3D2] px-6 pt-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
+              wide ? "border-t border-[#E8E6E0] px-6 pt-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
             }`}
           >
             <View className="flex-1 border-l-4 border-accent-500 pl-3">
@@ -727,7 +727,7 @@ export default function ChatThread() {
               onPress={() => setReplyTo(null)}
               className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-primary-100/40"
             >
-              <Ionicons name="close" size={18} color="#4A3F3A" />
+              <Ionicons name="close" size={18} color="#44454D" />
             </Pressable>
           </View>
         ) : null}
@@ -735,7 +735,7 @@ export default function ChatThread() {
         {wide ? (
           <View
             className={`flex-row items-center gap-2.5 px-6 py-4 ${
-              replyTo || showContactTip ? "" : "border-t border-[#F3E3D2] dark:border-ink-700"
+              replyTo || showContactTip ? "" : "border-t border-[#E8E6E0] dark:border-ink-700"
             }`}
           >
             <TextInput

@@ -58,9 +58,9 @@ export function TypingDots() {
         className="flex-row items-center gap-1 rounded-2xl px-3 py-2.5"
         style={{ backgroundColor: dark ? "#3A302C" : "#FBEAE2" }}
       >
-        <Dot delay={0} color={dark ? "#E8DED8" : "#2B2320"} />
-        <Dot delay={150} color={dark ? "#E8DED8" : "#2B2320"} />
-        <Dot delay={300} color={dark ? "#E8DED8" : "#2B2320"} />
+        <Dot delay={0} color={dark ? "#E8DED8" : "#202126"} />
+        <Dot delay={150} color={dark ? "#E8DED8" : "#202126"} />
+        <Dot delay={300} color={dark ? "#E8DED8" : "#202126"} />
       </View>
     </Animated.View>
   );

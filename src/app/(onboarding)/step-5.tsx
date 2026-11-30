@@ -23,7 +23,7 @@ function Requirement({ done, label }: { done: boolean; label: string }) {
       <Ionicons
         name={done ? "checkmark-circle" : "ellipse-outline"}
         size={18}
-        color={done ? "#2C8B80" : "#A99C95"}
+        color={done ? "#2C8B80" : "#A0A1AA"}
       />
       <Text className={`text-sm ${done ? "text-ink-900 dark:text-ink-50" : "text-ink-400 dark:text-ink-300"}`}>{label}</Text>
     </View>

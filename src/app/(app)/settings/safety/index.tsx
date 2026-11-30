@@ -25,11 +25,12 @@ type SafetyItem = {
 // A small action button on a plan card.
 function PlanAction({ label, onPress, tone }: { label: string; onPress: () => void; tone: "solid" | "outline" | "danger" }) {
   const styles = {
-    solid: "bg-primary-500 web:hover:bg-primary-600",
-    outline: "border border-primary-100 dark:border-ink-700 web:hover:bg-primary-100/40",
+    // On the dark plan card: Citron to check in, white outlines for the rest.
+    solid: "bg-citron-300 web:hover:bg-citron-100",
+    outline: "border border-white/25 web:hover:bg-white/10",
     danger: "bg-accent-600",
   }[tone];
-  const text = tone === "outline" ? "text-primary-600 dark:text-primary-400" : "text-white";
+  const text = tone === "solid" ? "text-ink-900" : "text-white";
   return (
     <Pressable onPress={onPress} className={`h-10 justify-center rounded-full px-4 ${styles}`}>
       <Text className={`text-sm font-semibold ${text}`}>{label}</Text>
@@ -73,21 +74,21 @@ function YourPlans() {
         const due = checkInTime(plan);
         const overdue = plan.status === "overdue" || due.getTime() < now;
         return (
-          <View key={plan.id} className="gap-3 rounded-[22px] bg-white p-4 dark:bg-ink-800" style={CARD_SHADOW}>
+          <View key={plan.id} className="gap-3 rounded-[22px] bg-ink-900 p-4 dark:bg-ink-800" style={CARD_SHADOW}>
             <View className="flex-row items-start gap-3">
               <View
-                className={`h-9 w-9 items-center justify-center rounded-lg ${overdue ? "bg-accent-600" : "bg-accent-100/60 dark:bg-ink-700"}`}
+                className={`h-9 w-9 items-center justify-center rounded-lg ${overdue ? "bg-accent-600" : "bg-white/10"}`}
               >
-                <Ionicons name={overdue ? "alert" : "time-outline"} size={20} color={overdue ? "#FFFFFF" : "#C1440E"} />
+                <Ionicons name={overdue ? "alert" : "time-outline"} size={20} color={overdue ? "#FFFFFF" : "#DCFA76"} />
               </View>
               <View className="flex-1 gap-0.5">
-                <Text className="text-base font-semibold text-ink-900 dark:text-ink-50">
+                <Text className="text-base font-semibold text-white">
                   {t("safetyAlerts.meeting", { name: plan.meeting_with })}
                 </Text>
-                <Text className="text-sm text-ink-700 dark:text-ink-200">
+                <Text className="text-sm text-ink-200">
                   {[format(new Date(plan.meeting_at), "EEE, MMM d · h:mm a"), plan.location].filter(Boolean).join(" · ")}
                 </Text>
-                <Text className={`text-sm ${overdue ? "font-semibold text-accent-600" : "text-ink-400 dark:text-ink-300"}`}>
+                <Text className={`text-sm ${overdue ? "font-semibold text-accent-400" : "text-citron-300"}`}>
                   {overdue
                     ? t("safetyAlerts.overdueSince", { time: format(due, "h:mm a") })
                     : t("safetyAlerts.checkInBy", { time: format(due, "h:mm a") })}

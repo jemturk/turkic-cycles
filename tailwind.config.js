@@ -17,65 +17,62 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // İznik Tile palette (from the "Palette Alternatives" design canvas), tuned:
-        // turquoise-leaning primary, coral-red accent, warm apricot-cream ground. The
-        // logo (AppMark.tsx) has its own four colours, close to these.
+        // "manrope-blue" experiment: Cobalt primary, Citron highlight, Paper ground,
+        // Lilac tint, cool neutral Ink (the Figma "New identity" frame).
         //
-        // primary: buttons, selected states, links, icons. 50 is the apricot-cream
-        // page ground and 100 the hairline border/tint -- the roles coral-50/100 had.
+        // primary: buttons, selected states, links, icons. 50 is the Paper page ground
+        // and 100 the Lilac hairline/tint.
         primary: {
-          50: "#FEF6EC",
-          100: "#D5EBEC",
-          400: "#3E9BA7",
-          500: "#127A87",
-          600: "#0E6470",
+          50: "#F6F5F1",
+          100: "#EAE7FF",
+          400: "#8C85F7",
+          500: "#463BEF",
+          600: "#3A2FD6",
         },
         // accent: unread dots, errors, warnings and destructive actions.
         accent: {
-          50: "#FBE9E1",
-          100: "#F5CDBE",
-          // Dark mode's coral text (dark:text-accent-400): 6.3:1 on the dark page,
-          // where 600 is only 2.6:1.
-          400: "#E8774F",
-          500: "#C1440E",
-          600: "#9E370B",
+          50: "#FFEFE6",
+          100: "#FFC8A9",
+          400: "#FF8A65",
+          500: "#E5482B",
+          600: "#C23A20",
         },
-        // Turquoise, the tilework's second blue-green: trust and success (verified,
-        // confirmations, checkmarks) and the Discover card.
+        // Citron: the bright highlight -- "you have something in common" chips,
+        // the check-in button, the meet-or-talk prompt. Always with ink text.
+        citron: {
+          100: "#F2FDD0",
+          300: "#DCFA76",
+          600: "#5E7A0E",
+        },
+        // Trust and success (verified, confirmations, checkmarks).
         teal: {
-          50: "#E4F3F1",
-          100: "#BFE3DD",
-          400: "#3FA79A",
-          500: "#2C8B80",
-          600: "#206E65",
+          50: "#E7F6EE",
+          100: "#C4EBD5",
+          400: "#4CC38A",
+          500: "#1F9D63",
+          600: "#177A4C",
         },
-        // Third accent hue, used only for circle-topic badges so 5 topics can each
-        // get a genuinely distinct color instead of doubling up on coral/teal.
+        // Circle-topic badges only.
         gold: {
-          100: "#F3DFA8",
-          600: "#9C7A28",
+          100: "#FFE3CF",
+          600: "#A2542A",
         },
         ink: {
-          // 50/100/200/800/950 exist only for dark mode or neutral-tint badges
-          // (primary text, a neutral badge bg, secondary text, card surface, and
-          // page background respectively) -- 900/700/400 above are the original
-          // light-mode-only scale used everywhere else.
-          950: "#171310",
-          900: "#2B2320",
-          800: "#352C27",
-          700: "#4A3F3A",
-          // Secondary text. Light mode: 5.5:1+ on the cream surfaces (WCAG AA for small
-          // text; it was #8A7C76, 3.9:1). Dark mode uses 300 (dark:text-ink-300).
-          400: "#6E625C",
-          300: "#A99C95",
-          200: "#C9BFB9",
-          100: "#E8DFDA",
-          50: "#F5F1EE",
+          950: "#121216",
+          900: "#202126",
+          800: "#2A2B31",
+          700: "#44454D",
+          400: "#6B6C75",
+          300: "#A0A1AA",
+          200: "#C8C9D0",
+          100: "#E4E4E8",
+          50: "#F3F3F5",
         },
       },
       fontFamily: {
-        display: ["Fraunces_600SemiBold"],
-        body: ["System"],
+        // Manrope everywhere; Text.tsx picks the weight's own font file.
+        display: ["Manrope_800ExtraBold"],
+        body: ["Manrope_400Regular"],
       },
     },
   },

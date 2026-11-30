@@ -8,7 +8,7 @@
    than a wrong-looking full-width layout. */
 html,
 body {
-  background-color: #ece3db;
+  background-color: #ECEBE6;
 }
 
 /* ThemeSync (src/app/_layout.tsx) puts .dark on <html> for the dark preference. */
@@ -22,18 +22,18 @@ html.dark body {
    the panel, coral-red behind the app. */
 @media (min-width: 1024px) {
   body {
-    background-color: #f6e7d6;
+    background-color: #F1F0EB;
     background-image:
-      radial-gradient(circle at 18% 22%, rgba(18, 122, 135, 0.16), transparent 42%),
-      radial-gradient(circle at 82% 78%, rgba(193, 68, 14, 0.12), transparent 45%);
+      radial-gradient(circle at 18% 22%, rgba(70, 59, 239, 0.14), transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(220, 250, 118, 0.35), transparent 45%);
     background-attachment: fixed;
   }
 
   html.dark body {
     background-color: #0f0c0a;
     background-image:
-      radial-gradient(circle at 18% 22%, rgba(18, 122, 135, 0.22), transparent 42%),
-      radial-gradient(circle at 82% 78%, rgba(193, 68, 14, 0.14), transparent 45%);
+      radial-gradient(circle at 18% 22%, rgba(70, 59, 239, 0.22), transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(220, 250, 118, 0.08), transparent 45%);
   }
 }
 
@@ -71,6 +71,12 @@ html.dark body {
 
   html.dark,
   html.dark body {
-    background-color: #352c27;
+    background-color: #2A2B31;
   }
+}
+
+/* manrope-blue: text fields (TextInput is an <input> on web) in the app's face. */
+input,
+textarea {
+  font-family: Manrope_400Regular, system-ui, sans-serif;
 }

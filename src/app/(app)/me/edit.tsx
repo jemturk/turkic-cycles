@@ -397,7 +397,7 @@ export default function ProfileEdit() {
             className="flex-row items-start gap-2"
             onPress={() => field.onChange(field.value === true ? undefined : true)}
           >
-            <Ionicons name={field.value === true ? "checkbox" : "square-outline"} size={22} color="#127A87" />
+            <Ionicons name={field.value === true ? "checkbox" : "square-outline"} size={22} color="#463BEF" />
             <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t("fields.consentOriginCountries")}</Text>
           </Pressable>
         )}

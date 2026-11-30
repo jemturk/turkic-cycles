@@ -94,7 +94,7 @@ export function SearchablePicker({
         >
           {displayLabel || placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={18} color="#8A7C76" />
+        <Ionicons name="chevron-down" size={18} color="#8A8B94" />
       </Pressable>
       {error ? <Text className="text-xs text-accent-600">{error}</Text> : null}
 
@@ -105,13 +105,13 @@ export function SearchablePicker({
         >
           <View className="flex-row items-center gap-3 px-4 pb-3">
             <Pressable accessibilityLabel={t("common.close")} hitSlop={8} onPress={close}>
-              <Ionicons name="close" size={26} color="#8A7C76" />
+              <Ionicons name="close" size={26} color="#8A8B94" />
             </Pressable>
             <Text className="flex-1 font-display text-xl text-ink-900 dark:text-ink-50">{label}</Text>
           </View>
 
           <View className="mx-4 mb-2 flex-row items-center gap-2 rounded-xl border border-primary-100 dark:border-ink-700 bg-white dark:bg-ink-800 px-4 py-3">
-            <Ionicons name="search" size={18} color="#8A7C76" />
+            <Ionicons name="search" size={18} color="#8A8B94" />
             <TextInput
               autoFocus
               value={query}
@@ -127,7 +127,7 @@ export function SearchablePicker({
             />
             {query ? (
               <Pressable accessibilityLabel={t("common.clear")} hitSlop={8} onPress={() => setQuery("")}>
-                <Ionicons name="close-circle" size={18} color="#8A7C76" />
+                <Ionicons name="close-circle" size={18} color="#8A8B94" />
               </Pressable>
             ) : null}
           </View>
@@ -154,7 +154,7 @@ export function SearchablePicker({
                   className="flex-row items-center justify-between rounded-xl px-3 py-3"
                 >
                   <Text className="flex-1 text-base text-ink-900 dark:text-ink-50">{item.option.label}</Text>
-                  {item.option.value === value ? <Ionicons name="checkmark" size={20} color="#127A87" /> : null}
+                  {item.option.value === value ? <Ionicons name="checkmark" size={20} color="#463BEF" /> : null}
                 </Pressable>
               )
             }

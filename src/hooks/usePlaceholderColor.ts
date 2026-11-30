@@ -4,5 +4,5 @@ import { useColorScheme } from "nativewind";
 // both pass the 4.5:1 contrast small text needs on their theme's surfaces.
 export function usePlaceholderColor(): string {
   const { colorScheme } = useColorScheme();
-  return colorScheme === "dark" ? "#A99C95" : "#6E625C";
+  return colorScheme === "dark" ? "#A0A1AA" : "#6B6C75";
 }

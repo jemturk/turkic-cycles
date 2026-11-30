@@ -41,7 +41,7 @@ export function TextField({ label, error, secureTextEntry, ref, style, ...inputP
             className="absolute right-3"
             onPress={() => setIsVisible((v) => !v)}
           >
-            <Ionicons name={isVisible ? "eye-off-outline" : "eye-outline"} size={20} color="#8A7C76" />
+            <Ionicons name={isVisible ? "eye-off-outline" : "eye-outline"} size={20} color="#8A8B94" />
           </Pressable>
         ) : null}
       </View>

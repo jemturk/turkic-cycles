@@ -35,8 +35,8 @@ const LINK_CLASS = "text-sm text-ink-700 web:hover:text-primary-600 web:hover:un
 // The social icons: grey, teal on hover; accounts without a url yet are paler still
 // (and not links).
 const SOCIAL = {
-  light: { color: "#6E625C", hover: "#127A87", pending: "#C9BFB9" },
-  dark: { color: "#A99C95", hover: "#F5F1EE", pending: "#6E625C" },
+  light: { color: "#6B6C75", hover: "#463BEF", pending: "#C8C9D0" },
+  dark: { color: "#A0A1AA", hover: "#F3F3F5", pending: "#6B6C75" },
 };
 // Below this the footer stacks (see SiteFooter).
 const NARROW_WIDTH = 700;
@@ -95,7 +95,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
             disabled={!url}
             onPress={() => url && Linking.openURL(url)}
           >
-            {({ hovered }: { hovered?: boolean }) => (
+            {({ hovered }: { pressed: boolean; hovered?: boolean }) => (
               <Ionicons
                 name={icon}
                 size={20}

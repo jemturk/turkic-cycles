@@ -55,18 +55,32 @@ const LINE_HEIGHT_REM: Record<string, number> = {
   "text-3xl": 2.25,
 };
 
+// Manrope comes as one font file per weight, and Android ignores fontWeight on a
+// custom font -- so the weight class picks the file. font-display is the headline
+// face: ExtraBold, set a little tight.
+function fontFor(classes: string[]): { fontFamily: string; display: boolean } {
+  if (classes.includes("font-display")) return { fontFamily: "Manrope_800ExtraBold", display: true };
+  if (classes.includes("font-extrabold")) return { fontFamily: "Manrope_800ExtraBold", display: false };
+  if (classes.includes("font-bold")) return { fontFamily: "Manrope_700Bold", display: false };
+  if (classes.includes("font-semibold")) return { fontFamily: "Manrope_600SemiBold", display: false };
+  if (classes.includes("font-medium")) return { fontFamily: "Manrope_500Medium", display: false };
+  return { fontFamily: "Manrope_400Regular", display: false };
+}
+
 function ScaledText({ className, style, ...props }: TextProps & { className?: string }) {
   const scale = useTextScale();
-  const sizeClass = className?.split(/\s+/).find((c) => c in FONT_SIZE_REM);
+  const classes = className?.split(/\s+/) ?? [];
+  const sizeClass = classes.find((c) => c in FONT_SIZE_REM);
+  const { fontFamily, display } = fontFor(classes);
+  const fontSize = sizeClass ? REM_BASE * FONT_SIZE_REM[sizeClass] * scale : undefined;
 
-  const sizeOverride = sizeClass
-    ? {
-        fontSize: REM_BASE * FONT_SIZE_REM[sizeClass] * scale,
-        lineHeight: REM_BASE * LINE_HEIGHT_REM[sizeClass] * scale,
-      }
-    : undefined;
+  const override = {
+    fontFamily,
+    ...(fontSize ? { fontSize, lineHeight: REM_BASE * LINE_HEIGHT_REM[sizeClass!] * scale } : null),
+    ...(display ? { letterSpacing: -0.02 * (fontSize ?? REM_BASE * 1.25) } : null),
+  };
 
-  return <Text {...props} className={className} style={[style, sizeOverride]} />;
+  return <Text {...props} className={className} style={[style, override]} />;
 }
 
 export { ScaledText as Text };

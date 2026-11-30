@@ -51,7 +51,7 @@ export function CoverPreviewModal({
         ) : null}
 
         {isSaving ? (
-          <ActivityIndicator color="#127A87" />
+          <ActivityIndicator color="#463BEF" />
         ) : (
           <View className="w-full flex-row gap-3">
             <View className="flex-1">

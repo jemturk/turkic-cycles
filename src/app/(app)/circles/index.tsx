@@ -68,7 +68,7 @@ function CirclesPhone() {
                     hitSlop={8}
                     onPress={() => router.push("/(app)/circles/new", { withAnchor: true })}
                   >
-                    <Ionicons name="add" size={28} color="#127A87" />
+                    <Ionicons name="add" size={28} color="#463BEF" />
                   </Pressable>
                 ) : null
               }

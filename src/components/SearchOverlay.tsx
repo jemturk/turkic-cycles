@@ -74,7 +74,7 @@ export function SearchOverlay({ visible, onClose }: { visible: boolean; onClose:
           style={{ paddingTop: insets.top + 16 }}
         >
           <View className="flex-row items-center gap-3 rounded-2xl bg-white dark:bg-ink-800 px-5 py-4 shadow-lg">
-            <Ionicons name="search" size={20} color="#8A7C76" />
+            <Ionicons name="search" size={20} color="#8A8B94" />
             <TextInput
               autoFocus
               value={query}
@@ -96,7 +96,7 @@ export function SearchOverlay({ visible, onClose }: { visible: boolean; onClose:
             />
             {query ? (
               <Pressable accessibilityLabel={t("common.clear")} hitSlop={8} onPress={() => setQuery("")}>
-                <Ionicons name="close-circle" size={20} color="#8A7C76" />
+                <Ionicons name="close-circle" size={20} color="#8A8B94" />
               </Pressable>
             ) : null}
             {/* Closes the overlay outright -- the backdrop does too, but isn't obvious. */}
@@ -107,7 +107,7 @@ export function SearchOverlay({ visible, onClose }: { visible: boolean; onClose:
               onPress={close}
               className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
             >
-              <Ionicons name="close" size={22} color="#4A3F3A" />
+              <Ionicons name="close" size={22} color="#44454D" />
             </Pressable>
           </View>
 

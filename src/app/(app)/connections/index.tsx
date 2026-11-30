@@ -118,7 +118,7 @@ function PersonCard({
             className="absolute right-3 top-3 h-[38px] w-[38px] items-center justify-center rounded-full bg-white/70 web:hover:bg-white dark:bg-ink-800/70 dark:web:hover:bg-ink-800"
             style={{ shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.15, shadowRadius: 6 }}
           >
-            <Ionicons name="chatbubble-outline" size={18} color="#127A87" />
+            <Ionicons name="chatbubble-outline" size={18} color="#463BEF" />
             {unreadCount ? (
               <View className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-accent-500" />
             ) : null}
@@ -250,7 +250,7 @@ function DesktopTabs({
               selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
             }`}
           >
-            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#127A87"} />
+            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#463BEF"} />
             <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
               {tab.label}
             </Text>
@@ -419,7 +419,7 @@ export default function Connections() {
                     onPress={() => openSearch(true)}
                     className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
                   >
-                    <Ionicons name="search-outline" size={16} color="#8A7C76" />
+                    <Ionicons name="search-outline" size={16} color="#8A8B94" />
                     <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
                   </Pressable>
                 </View>
@@ -437,7 +437,7 @@ export default function Connections() {
                           className="items-center justify-center rounded-2xl border border-primary-100 dark:border-ink-700 bg-primary-100 dark:bg-ink-800"
                           style={{ width: cardWidth, height: cardWidth }}
                         >
-                          <Ionicons name="heart" size={32} color="#127A87" />
+                          <Ionicons name="heart" size={32} color="#463BEF" />
                         </View>
                       ))}
                     </View>

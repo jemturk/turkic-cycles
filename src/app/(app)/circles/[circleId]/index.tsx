@@ -447,7 +447,7 @@ export default function CircleEvents() {
                 ) : null}
                 {going ? <Text className="text-xs font-medium text-primary-600">{going}</Text> : null}
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#A99C95" />
+              <Ionicons name="chevron-forward" size={18} color="#A0A1AA" />
             </Pressable>
           );
         })}

@@ -3,7 +3,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 // "Remove connection": the logo's two circles as rings, set apart, with a cut between
 // them. Outline style, to sit with the menu's Ionicons outlines. (Rings touching or
 // overlapping read as "connected" -- an infinity sign -- so they're clearly apart.)
-export function BrokenLinkIcon({ size = 18, color = "#4A3F3A" }: { size?: number; color?: string }) {
+export function BrokenLinkIcon({ size = 18, color = "#44454D" }: { size?: number; color?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
       <Circle cx={6} cy={12} r={4} fill="none" stroke={color} strokeWidth={1.8} />

@@ -76,7 +76,7 @@ export default function Discover() {
         topic={topic}
         onBack={goBack}
         subtitle={t("circles.meetMembers")}
-        right={<DiscoverFiltersButton filtersHref={filtersHref} iconColor="#2B2320" />}
+        right={<DiscoverFiltersButton filtersHref={filtersHref} iconColor="#202126" />}
       />
       <View className="flex-1 px-4 pb-4">{deck}</View>
     </SafeAreaView>

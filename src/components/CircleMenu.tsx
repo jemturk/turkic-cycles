@@ -47,7 +47,7 @@ export function CircleMenu({
         hitSlop={8}
         className="h-9 w-9 items-center justify-center rounded-full bg-white/70 web:hover:bg-white"
       >
-        <Ionicons name="ellipsis-horizontal" size={20} color="#2B2320" />
+        <Ionicons name="ellipsis-horizontal" size={20} color="#202126" />
       </Pressable>
       <PopoverMenu open={open} onClose={close} anchorRef={buttonRef} width={256}>
         {onMembers && !confirming ? (
@@ -57,9 +57,9 @@ export function CircleMenu({
               close();
               onMembers();
             }}
-            className="flex-row items-center gap-3 border-b border-[#F3E3D2] px-4 py-3 web:hover:bg-primary-100/40 dark:border-ink-700 dark:web:hover:bg-ink-700"
+            className="flex-row items-center gap-3 border-b border-[#E8E6E0] px-4 py-3 web:hover:bg-primary-100/40 dark:border-ink-700 dark:web:hover:bg-ink-700"
           >
-            <Ionicons name="people-outline" size={18} color="#4A3F3A" />
+            <Ionicons name="people-outline" size={18} color="#44454D" />
             <Text className="text-sm text-ink-900 dark:text-ink-50">{t("circles.members")}</Text>
           </Pressable>
         ) : null}
@@ -99,7 +99,7 @@ export function CircleMenu({
             }}
             className="flex-row items-center gap-3 px-4 py-3 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
           >
-            <Ionicons name="add-circle-outline" size={18} color="#127A87" />
+            <Ionicons name="add-circle-outline" size={18} color="#463BEF" />
             <Text className="text-sm font-semibold text-primary-600 dark:text-primary-400">
               {t("circles.joinCircle")}
             </Text>
@@ -121,7 +121,7 @@ export function CircleMenu({
               close();
               onDelete();
             }}
-            className="flex-row items-center gap-3 border-t border-[#F3E3D2] px-4 py-3 web:hover:bg-accent-50 dark:border-ink-700 dark:web:hover:bg-ink-700"
+            className="flex-row items-center gap-3 border-t border-[#E8E6E0] px-4 py-3 web:hover:bg-accent-50 dark:border-ink-700 dark:web:hover:bg-ink-700"
           >
             <Ionicons name="trash-outline" size={18} color="#C1440E" />
             <Text className="text-sm text-accent-600">{t("circles.deleteCircle")}</Text>

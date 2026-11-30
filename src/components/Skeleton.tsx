@@ -72,7 +72,7 @@ export function RowsSkeleton({ rows = 5, avatar = 52, bare = false }: { rows?: n
     <View
       key={index}
       className={`flex-row items-center gap-3 ${bare ? "p-3" : "px-4 py-3"} ${
-        index > 0 && !bare ? "border-t border-[#F3E3D2] dark:border-ink-700" : ""
+        index > 0 && !bare ? "border-t border-[#E8E6E0] dark:border-ink-700" : ""
       }`}
     >
       <Bone className="rounded-full" style={{ width: avatar, height: avatar }} />
@@ -192,7 +192,7 @@ export function GroupSkeleton({ rows, title = true }: { rows: number; title?: bo
           {Array.from({ length: rows }, (_, index) => (
             <View
               key={index}
-              className={`flex-row items-center gap-3 px-4 py-3 ${index > 0 ? "border-t border-[#F3E3D2] dark:border-ink-700" : ""}`}
+              className={`flex-row items-center gap-3 px-4 py-3 ${index > 0 ? "border-t border-[#E8E6E0] dark:border-ink-700" : ""}`}
             >
               <Bone className="h-9 w-9 rounded-lg" />
               <Bone className="h-4 rounded-full" style={{ width: `${45 + ((index * 17) % 30)}%` }} />

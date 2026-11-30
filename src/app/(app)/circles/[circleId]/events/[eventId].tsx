@@ -100,7 +100,7 @@ export default function CircleEventDetail() {
       new Date();
   const rsvpChips = ended ? (
     <View className="flex-row items-center gap-2">
-      <Ionicons name="checkmark-done-outline" size={18} color="#A99C95" />
+      <Ionicons name="checkmark-done-outline" size={18} color="#A0A1AA" />
       <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">
         {[
           t("circles.eventEnded"),
@@ -137,7 +137,7 @@ export default function CircleEventDetail() {
   const attendeeCards =
     eventLoading || (event && !attendees) ? placeholderCard(2) : !event || !attendees ? null : groups.length === 0 ? (
       <View className="flex-row items-center gap-3 rounded-[22px] bg-white p-5 dark:bg-ink-800" style={CARD_SHADOW}>
-        <Ionicons name="people-outline" size={20} color="#A99C95" />
+        <Ionicons name="people-outline" size={20} color="#A0A1AA" />
         <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t(ended ? "circles.noRsvpsEnded" : "circles.noRsvpsYet")}</Text>
       </View>
     ) : (
@@ -212,14 +212,14 @@ export default function CircleEventDetail() {
                   </View>
                   <View className="flex-1 gap-2">
                     <View className="flex-row items-center gap-2">
-                      <Ionicons name="time-outline" size={18} color="#4A3F3A" />
+                      <Ionicons name="time-outline" size={18} color="#44454D" />
                       <Text className="text-base text-ink-900 dark:text-ink-50">
                         {format(startsAt, "EEEE, MMMM d · h:mm a")}
                       </Text>
                     </View>
                     {event.location ? (
                       <View className="flex-row items-center gap-2">
-                        <Ionicons name="location-outline" size={18} color="#4A3F3A" />
+                        <Ionicons name="location-outline" size={18} color="#44454D" />
                         <Text className="text-base text-ink-900 dark:text-ink-50">{event.location}</Text>
                       </View>
                     ) : null}
@@ -228,7 +228,7 @@ export default function CircleEventDetail() {
                 {event.description ? (
                   <Text className="text-base text-ink-700 dark:text-ink-200">{event.description}</Text>
                 ) : null}
-                <View className="border-t border-[#F3E3D2] pt-4 dark:border-ink-700">{rsvpChips}</View>
+                <View className="border-t border-[#E8E6E0] pt-4 dark:border-ink-700">{rsvpChips}</View>
               </View>
             ) : eventLoading ? (
               placeholderCard(4)
@@ -266,7 +266,7 @@ export default function CircleEventDetail() {
                     : "bg-primary-500 web:hover:bg-primary-600"
                 }`}
               >
-                {isJoined ? <Ionicons name="checkmark" size={18} color="#127A87" /> : null}
+                {isJoined ? <Ionicons name="checkmark" size={18} color="#463BEF" /> : null}
                 <Text className={`font-semibold ${isJoined ? "text-primary-600 dark:text-primary-400" : "text-white"}`}>
                   {isJoined ? t("circles.joined") : t("circles.join")}
                 </Text>
@@ -307,14 +307,14 @@ export default function CircleEventDetail() {
               </View>
               <View className="flex-1 gap-1.5">
                 <View className="flex-row items-center gap-2">
-                  <Ionicons name="time-outline" size={16} color="#4A3F3A" />
+                  <Ionicons name="time-outline" size={16} color="#44454D" />
                   <Text className="flex-1 text-sm text-ink-900 dark:text-ink-50">
                     {format(new Date(event.starts_at), "EEEE, MMM d · h:mm a")}
                   </Text>
                 </View>
                 {event.location ? (
                   <View className="flex-row items-center gap-2">
-                    <Ionicons name="location-outline" size={16} color="#4A3F3A" />
+                    <Ionicons name="location-outline" size={16} color="#44454D" />
                     <Text className="flex-1 text-sm text-ink-900 dark:text-ink-50">{event.location}</Text>
                   </View>
                 ) : null}
@@ -323,7 +323,7 @@ export default function CircleEventDetail() {
             {event.description ? (
               <Text className="text-base text-ink-700 dark:text-ink-200">{event.description}</Text>
             ) : null}
-            <View className="border-t border-[#F3E3D2] pt-4 dark:border-ink-700">{rsvpChips}</View>
+            <View className="border-t border-[#E8E6E0] pt-4 dark:border-ink-700">{rsvpChips}</View>
           </View>
         ) : eventLoading ? (
           placeholderCard(4)
@@ -352,7 +352,7 @@ export default function CircleEventDetail() {
                 isJoined ? "border border-primary-100 dark:border-ink-700" : "bg-primary-500"
               }`}
             >
-              {isJoined ? <Ionicons name="checkmark" size={16} color="#127A87" /> : null}
+              {isJoined ? <Ionicons name="checkmark" size={16} color="#463BEF" /> : null}
               <Text
                 className={`text-sm font-semibold ${isJoined ? "text-primary-600 dark:text-primary-400" : "text-white"}`}
               >

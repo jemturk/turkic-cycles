@@ -153,7 +153,7 @@ export default function OtherProfile() {
         onPress={() => setMoreOpen((open) => !open)}
         className="h-12 w-12 items-center justify-center rounded-2xl bg-white web:hover:bg-primary-100/40 dark:bg-ink-800 dark:web:hover:bg-ink-700"
       >
-        <Ionicons name="ellipsis-horizontal" size={20} color="#4A3F3A" />
+        <Ionicons name="ellipsis-horizontal" size={20} color="#44454D" />
       </Pressable>
       <PopoverMenu open={moreOpen} onClose={() => setMoreOpen(false)} anchorRef={moreRef} width={208}>
         <View className="py-1">
@@ -165,7 +165,7 @@ export default function OtherProfile() {
             }}
             className="flex-row items-center gap-3 px-4 py-3 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
           >
-            <Ionicons name="flag-outline" size={18} color="#4A3F3A" />
+            <Ionicons name="flag-outline" size={18} color="#44454D" />
             <Text className="text-sm text-ink-900 dark:text-ink-50">{t("discover.report")}</Text>
           </Pressable>
           {matchId ? (

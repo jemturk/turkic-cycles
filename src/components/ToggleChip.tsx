@@ -28,11 +28,11 @@ export function ToggleChip({
           : "border-primary-100 bg-white web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
       }`}
     >
-      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#0E6470" : "#6B5E58"} />
+      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#3A2FD6" : "#6B5E58"} />
       <Text className={`text-sm ${on ? "font-semibold text-primary-600 dark:text-primary-400" : "text-ink-900 dark:text-ink-50"}`}>
         {label}
       </Text>
-      {on ? <Ionicons name="checkmark" size={16} color="#0E6470" /> : null}
+      {on ? <Ionicons name="checkmark" size={16} color="#3A2FD6" /> : null}
     </Pressable>
   );
 }
