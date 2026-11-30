@@ -737,26 +737,26 @@ function SwipeDeck({ circleId, emptyLabel, filtersHref, onOpenProfile }: Discove
             pointerEvents="none"
             style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, alignItems: "center", justifyContent: "center" }}
           >
-            <Animated.View style={[STAMP, { backgroundColor: "#C1440E" }, likeStampStyle]}>
+            <Animated.View style={[STAMP, { backgroundColor: "#463BEF" }, likeStampStyle]}>
               <Ionicons name="heart" size={46} color="#FFFFFF" />
             </Animated.View>
-            <Animated.View style={[STAMP, { backgroundColor: "#FBE9E1" }, passStampStyle]}>
-              <Ionicons name="close" size={52} color="#C1440E" />
+            <Animated.View style={[STAMP, { backgroundColor: "#EAE7FF" }, passStampStyle]}>
+              <Ionicons name="close" size={52} color="#463BEF" />
             </Animated.View>
             <Animated.View style={[STAMP, { backgroundColor: "#FFFFFF" }, saveStampStyle]}>
-              <Ionicons name="star" size={46} color="#D9663D" />
+              <Ionicons name="bookmark" size={42} color="#463BEF" />
             </Animated.View>
           </View>
           </View>
 
-          <View className="mt-4 flex-row items-center justify-center gap-6">
+          <View className="mt-4 flex-row items-center gap-3">
             <Animated.View style={passPulseStyle}>
               <SwipeButton action="pass" onPress={() => onButton("pass")} />
             </Animated.View>
             <Animated.View style={savePulseStyle}>
               <SwipeButton action="save" onPress={() => onButton("save")} />
             </Animated.View>
-            <Animated.View style={likePulseStyle}>
+            <Animated.View style={[{ flex: 1, flexDirection: "row" }, likePulseStyle]}>
               <SwipeButton action="like" onPress={() => onButton("like")} />
             </Animated.View>
           </View>

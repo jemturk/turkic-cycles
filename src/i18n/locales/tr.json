@@ -1238,5 +1238,31 @@
       "body": "Ücretsiz katıl, yakınında bir halka bul ve bu hafta insanlarınla tanış.",
       "button": "Halka'ya katıl"
     }
+  },
+  "design": {
+    "homeHeadline": "İyi insanlar.\nGüzel planlar.",
+    "makeTime": "Biraz zaman ayır.",
+    "seeAll": "Tümü",
+    "newcomersBanner": "Yeni şehir. Yalnız değilsin.",
+    "newcomersBannerCta": "Yeni Gelenler çemberiyle tanış",
+    "allCircles": "Tüm çemberler",
+    "yourCircles": "Çemberlerin",
+    "thePlan": "Plan",
+    "withCircle": "{{name}} ile",
+    "friendlyFaces": "Birkaç tanıdık yüz",
+    "planWorthSharing": "Paylaşmaya değer bir plan.",
+    "planWorthSharingBody": "Ayrıntıları güvendiğin birine gönder.",
+    "peopleHeadline": "Sana uygun\nbağlantıyı bul.",
+    "takingOffline": "Yüz yüze mi görüşeceksiniz? Bir plan paylaş.",
+    "safetyHeadline": "Dışarı çık.\nİçin rahat olsun.",
+    "safetySub": "Kendi koşullarında buluşmak için araçlar.",
+    "yourPlan": "Planın",
+    "toolkit": "Güvenlik araçların",
+    "profile": "Profil",
+    "openTo": "Açık olduğu",
+    "sayHello": "Merhaba de",
+    "idVerified": "Kimlik doğrulandı",
+    "bothSpeak": "İkiniz de {{language}} konuşuyorsunuz",
+    "circlesHere": "Yakınındaki çemberler"
   }
 }

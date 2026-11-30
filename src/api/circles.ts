@@ -85,7 +85,7 @@ export async function listUpcomingEventsInCircles(circleIds: string[], limit: nu
   if (circleIds.length === 0) return [];
   const { data, error } = await supabase
     .from("circle_events")
-    .select("id, circle_id, title, starts_at")
+    .select("id, circle_id, title, starts_at, location, going_count")
     .in("circle_id", circleIds)
     .gte("starts_at", new Date().toISOString())
     .order("starts_at")

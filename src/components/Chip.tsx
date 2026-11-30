@@ -22,7 +22,7 @@ export function Chip({ label, selected, onPress, disabled, tone }: ChipProps) {
           ? tone
             ? `border-transparent ${tone.bg} dark:bg-ink-700`
             : "border-primary-500 bg-primary-500"
-          : "border-primary-100 dark:border-ink-700 bg-white dark:bg-ink-800",
+          : "border-transparent bg-white dark:bg-ink-800",
         disabled ? "opacity-50" : "",
       ].join(" ")}
     >
@@ -31,8 +31,8 @@ export function Chip({ label, selected, onPress, disabled, tone }: ChipProps) {
           selected
             ? tone
               ? `text-sm font-semibold dark:text-ink-50 ${tone.text}`
-              : "text-sm font-medium text-white"
-            : "text-sm font-medium text-ink-700 dark:text-ink-200"
+              : "text-sm font-semibold text-white"
+            : "text-sm font-semibold text-ink-900 dark:text-ink-200"
         }
       >
         {label}

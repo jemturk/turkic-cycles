@@ -15,8 +15,8 @@ import { useProfilePhotos } from "@/hooks/useGallery";
 import { useBlockUser } from "@/hooks/useSettings";
 import { ProfileView } from "@/components/ProfileView";
 import { MatchCelebrationModal, type MatchedPerson } from "@/components/MatchCelebrationModal";
-import { Button } from "@/components/Button";
 import { SwipeButton } from "@/components/SwipeButton";
+import { BackHeader, PrimaryButton } from "@/components/design";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { useRemoveConnection } from "@/hooks/useChat";
 import { confirmAlert, showAlert } from "@/lib/alert";
@@ -244,14 +244,17 @@ export default function OtherProfile() {
 
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950">
+      {wide ? null : <BackHeader label={t("design.profile")} onBack={() => router.back()} />}
       <ScrollView
-        className={wide ? "flex-1 px-20 pt-9" : "flex-1 px-6 pt-6"}
+        className={wide ? "flex-1 px-20 pt-9" : "flex-1 px-5 pt-2"}
         contentContainerClassName="gap-4 pb-10"
         showsVerticalScrollIndicator={!wide}
       >
-        <Pressable onPress={() => router.back()}>
-          <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
-        </Pressable>
+        {wide ? (
+          <Pressable onPress={() => router.back()}>
+            <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
+          </Pressable>
+        ) : null}
 
         {/* Nothing below the back button until all of it has loaded: drawn
             straight away, the buttons sat at the top of an empty screen and then
@@ -271,23 +274,27 @@ export default function OtherProfile() {
             />
           </>
         )}
-        {!wide && !loading && profile ? (
-          <>
-            {matchId ? (
-              <Button label={t("profile.message")} onPress={() => router.push(`/(app)/chat/${matchId}`, { withAnchor: true })} />
-            ) : null}
-
-            {reportAndBlock}
-
-            {showSwipeActions ? (
-              <View className="mt-4 flex-row items-center justify-center gap-6">
-                <SwipeButton action="pass" onPress={() => onSwipe("pass")} />
-                <SwipeButton action="like" onPress={() => onSwipe("like")} />
-              </View>
-            ) : null}
-          </>
-        ) : null}
+        {!wide && !loading && profile ? reportAndBlock : null}
       </ScrollView>
+
+      {/* The action bar at the foot (the Figma's Profile frame): Pass and Say hello from
+          Discover, Message once you're connected. */}
+      {!wide && !loading && profile && (showSwipeActions || matchId) ? (
+        <View className="flex-row gap-3 px-5 pb-3 pt-2">
+          {showSwipeActions ? (
+            <>
+              <SwipeButton action="pass" onPress={() => onSwipe("pass")} />
+              <SwipeButton action="like" onPress={() => onSwipe("like")} />
+            </>
+          ) : (
+            <PrimaryButton
+              flex
+              label={t("profile.message")}
+              onPress={() => router.push(`/(app)/chat/${matchId}`, { withAnchor: true })}
+            />
+          )}
+        </View>
+      ) : null}
 
       <MatchCelebrationModal
         matched={matched}

@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { DiscoverDeck } from "@/components/DiscoverDeck";
 import { useWideLayout } from "@/hooks/useWideLayout";
+import { Headline } from "@/components/design";
 
 const FILTERS = "/(app)/discover/filters";
 
@@ -40,6 +41,9 @@ export default function GlobalDiscover() {
     // the buttons and the tab bar -- the same as between the card and the buttons.
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
       <View className="flex-1 px-4 pb-4">
+        <View className="pt-2" style={{ height: 72 }}>
+          <Headline size="md">{t("design.peopleHeadline")}</Headline>
+        </View>
         <DiscoverDeck
           circleId={null}
           emptyLabel={t("discover.globalEmpty")}

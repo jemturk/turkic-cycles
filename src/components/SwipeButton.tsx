@@ -2,21 +2,15 @@ import { Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
+import { Text } from "@/components/Text";
+
 type SwipeAction = "pass" | "save" | "like";
 
-// Same look on the Discover deck and on a profile opened from it ("Red heart
-// hero", set 4 of the Discover Button Colour Concepts canvas): Like is the one
-// solid, loudest button, as people expect of the main action.
-//   pass: pale coral tint, coral-red X
-//   save: white, orange star
-//   like: solid coral-red, white heart
-// All three are the same 56px size; the solid colour alone marks Like as the main
-// action. A soft shadow keeps the light ones from fading into the background.
-const STYLES: Record<SwipeAction, { className: string; icon: keyof typeof Ionicons.glyphMap; color: string; size: number }> = {
-  pass: { className: "h-14 w-14 bg-accent-50", icon: "close", color: "#C1440E", size: 26 },
-  save: { className: "h-14 w-14 bg-white dark:bg-ink-800", icon: "star", color: "#D9663D", size: 22 },
-  like: { className: "h-14 w-14 bg-accent-500", icon: "heart", color: "#FFFFFF", size: 24 },
-};
+// Same look on the Discover deck and on a profile opened from it. manrope-blue (the
+// Figma's People and Profile frames): Pass and Save are Lilac squares with a Cobalt
+// icon, and Like is the wide Cobalt "Say hello" button beside them -- the parent lets
+// it fill the rest of the row (flex: 1).
+const ICONS: Record<"pass" | "save", keyof typeof Ionicons.glyphMap> = { pass: "close", save: "bookmark-outline" };
 
 const LABEL_KEYS: Record<SwipeAction, "discover.pass" | "discover.save" | "discover.like"> = {
   pass: "discover.pass",
@@ -26,22 +20,26 @@ const LABEL_KEYS: Record<SwipeAction, "discover.pass" | "discover.save" | "disco
 
 export function SwipeButton({ action, onPress }: { action: SwipeAction; onPress: () => void }) {
   const { t } = useTranslation();
-  const style = STYLES[action];
+  if (action === "like") {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t(LABEL_KEYS.like)}
+        className="h-14 flex-1 items-center justify-center rounded-2xl bg-primary-500 web:hover:bg-primary-600"
+        onPress={onPress}
+      >
+        <Text className="text-base font-bold text-white">{t("design.sayHello")}</Text>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t(LABEL_KEYS[action])}
-      className={`items-center justify-center rounded-full ${style.className}`}
-      style={{
-        shadowColor: "#000000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-        elevation: 3,
-      }}
+      className="h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 dark:bg-ink-800"
       onPress={onPress}
     >
-      <Ionicons name={style.icon} size={style.size} color={style.color} />
+      <Ionicons name={ICONS[action]} size={action === "pass" ? 26 : 22} color="#463BEF" />
     </Pressable>
   );
 }

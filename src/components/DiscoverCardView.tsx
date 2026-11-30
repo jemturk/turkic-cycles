@@ -1,10 +1,11 @@
 import { View } from "react-native";
 import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import { Text } from "@/components/Text";
 import { Avatar } from "@/components/Avatar";
-import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { MatchSummary } from "@/components/MatchSummary";
 import { calculateAge } from "@/lib/age";
 import type { DiscoverCandidate } from "@/api/discover";
@@ -34,9 +35,10 @@ export function cardLocation(person: Pick<DiscoverCardPerson, "city" | "state" |
 // deck and the cover-photo preview (CoverPreviewModal) can never drift apart.
 // Fills its container; the caller decides the size.
 //
-// Background: the cover photo, scaled to fill and centre-cropped, so every card on
-// a device is the same size whatever the photo's shape. Without a cover it falls
-// back to turquoise with the profile picture in the middle.
+// manrope-blue (the Figma's People frame): the photo full-bleed, why you'd get on as
+// Citron chips at the top, and at the foot, over a soft dark fade, the name and age
+// large with a Citron tick when verified, then where and what they do, their roots and
+// what they're open to. Without a cover: Cobalt with the profile picture in the middle.
 export function DiscoverCardView({
   person,
   verificationStatus,
@@ -46,9 +48,11 @@ export function DiscoverCardView({
 }) {
   const { t } = useTranslation();
   const cover = person.coverPhotoUrl;
+  const details = [cardLocation(person), person.occupation].filter(Boolean).join(" · ");
+  const lookingFor = person.connectionTypes.map((type) => t(`constants.connectionTypes.${type}`)).join(" · ");
 
   return (
-    <View className="flex-1 justify-end overflow-hidden rounded-3xl bg-teal-500">
+    <View className="flex-1 justify-end overflow-hidden rounded-[24px] bg-primary-500">
       {cover ? (
         <Image
           source={{ uri: cover }}
@@ -58,47 +62,46 @@ export function DiscoverCardView({
           accessibilityIgnoresInvertColors
         />
       ) : (
-        <View className="mb-8 items-center">
-          <Avatar uri={person.avatarUrl} name={person.displayName} size={96} fallbackClassName="bg-white/30" />
+        <View className="absolute inset-0 items-center justify-center">
+          <Avatar uri={person.avatarUrl} name={person.displayName} size={120} fallbackClassName="bg-white/25" />
         </View>
       )}
 
-      {/* A dark band behind the text keeps it readable on any photo. */}
-      <View className={`gap-2 p-6 ${cover ? "bg-ink-950/55" : ""}`}>
-        {/* Centred between the band's top edge and the avatar row: 16 above (24 padding
-            less 8) and 16 below (the 8 gap plus 8). */}
-        <MatchSummary match={person.match} className="-mt-2 mb-2" />
+      <View className="absolute left-4 right-4 top-4">
+        <MatchSummary match={person.match} />
+      </View>
+
+      <LinearGradient
+        colors={["rgba(18,18,22,0)", "rgba(18,18,22,0.72)"]}
+        style={{ paddingHorizontal: 22, paddingBottom: 22, paddingTop: 70, gap: 6 }}
+      >
         <View className="flex-row items-center gap-2">
-          {cover ? (
-            <Avatar uri={person.avatarUrl} name={person.displayName} size={40} fallbackClassName="bg-white/30" />
-          ) : null}
-          <Text className="font-display text-2xl text-white">
+          <Text className="flex-1 font-display text-[30px] leading-[34px] text-white" numberOfLines={1}>
             {person.displayName}
             {person.birthdate ? `, ${calculateAge(person.birthdate)}` : ""}
           </Text>
-          <VerifiedBadge status={verificationStatus} color="white" />
-        </View>
-        <Text className="text-sm text-white/90">{cardLocation(person)}</Text>
-        <View className="flex-row flex-wrap gap-2">
-          {person.occupation ? (
-            <View className="rounded-full bg-white/20 px-3 py-1">
-              <Text className="text-xs font-medium text-white">{person.occupation}</Text>
+          {verificationStatus === "verified" ? (
+            <View className="h-7 w-7 items-center justify-center rounded-full bg-citron-300">
+              <Ionicons name="checkmark" size={17} color="#202126" />
             </View>
           ) : null}
-          {person.originCountries.map((country) => (
-            <View key={country} className="rounded-full bg-white/20 px-3 py-1">
-              <Text className="text-xs font-medium text-white">{country}</Text>
-            </View>
-          ))}
-          {person.connectionTypes.map((type) => (
-            <View key={type} className="rounded-full bg-white/20 px-3 py-1">
-              <Text className="text-xs font-medium text-white">
-                {t("discover.lookingFor", { type: t(`constants.connectionTypes.${type}`) })}
-              </Text>
-            </View>
-          ))}
         </View>
-      </View>
+        {details ? (
+          <Text className="text-sm font-semibold text-white" numberOfLines={1}>
+            {details}
+          </Text>
+        ) : null}
+        {person.originCountries.length > 0 ? (
+          <Text className="text-[13px] text-white/85" numberOfLines={1}>
+            {person.originCountries.join(" · ")}
+          </Text>
+        ) : null}
+        {lookingFor ? (
+          <Text className="text-[13px] text-white/85" numberOfLines={1}>
+            {t("design.openTo")}: {lookingFor}
+          </Text>
+        ) : null}
+      </LinearGradient>
     </View>
   );
 }

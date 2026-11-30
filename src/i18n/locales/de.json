@@ -1238,5 +1238,31 @@
       "body": "Kostenlos beitreten, einen Kreis in der Nähe finden und noch diese Woche deine Leute treffen.",
       "button": "Halka beitreten"
     }
+  },
+  "design": {
+    "homeHeadline": "Gute Leute.\nGute Pläne.",
+    "makeTime": "Nimm dir ein bisschen Zeit.",
+    "seeAll": "Alle",
+    "newcomersBanner": "Neue Stadt. Nicht allein.",
+    "newcomersBannerCta": "Lerne den Newcomers-Kreis kennen",
+    "allCircles": "Alle Kreise",
+    "yourCircles": "Deine Kreise",
+    "thePlan": "Der Plan",
+    "withCircle": "mit {{name}}",
+    "friendlyFaces": "Ein paar freundliche Gesichter",
+    "planWorthSharing": "Ein Plan, den man teilen sollte.",
+    "planWorthSharingBody": "Schick die Details an jemanden, dem du vertraust.",
+    "peopleHeadline": "Finde deine Art\nvon Verbindung.",
+    "takingOffline": "Trefft ihr euch? Teile einen Plan.",
+    "safetyHeadline": "Geh raus.\nFühl dich sicher.",
+    "safetySub": "Werkzeuge, um dich zu deinen Bedingungen zu treffen.",
+    "yourPlan": "Dein Plan",
+    "toolkit": "Deine Sicherheits-Werkzeuge",
+    "profile": "Profil",
+    "openTo": "Offen für",
+    "sayHello": "Hallo sagen",
+    "idVerified": "Ausweis geprüft",
+    "bothSpeak": "Ihr sprecht beide {{language}}",
+    "circlesHere": "Kreise in deiner Nähe"
   }
 }
