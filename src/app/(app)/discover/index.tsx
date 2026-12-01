@@ -89,6 +89,16 @@ function DiscoverFeed() {
                   <Text className="font-display text-[24px] text-primary-500 dark:text-primary-400">Halka</Text>
                 </View>
               }
+              action={
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("connections.saved")}
+                  hitSlop={8}
+                  onPress={() => router.push("/(app)/connections?tab=saved")}
+                >
+                  <Ionicons name="bookmark-outline" size={24} color={PRIMARY} />
+                </Pressable>
+              }
             />
           ),
         }}

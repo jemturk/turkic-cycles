@@ -94,6 +94,27 @@ export async function listUpcomingEventsInCircles(circleIds: string[], limit: nu
   return data ?? [];
 }
 
+// The events you've RSVP'd to (going or interested) that are still ahead, soonest
+// first -- the Events tab's "My RSVPs". Same row shape as listUpcomingEventsInCircles.
+export async function listMyUpcomingEvents(userId: string) {
+  const { data: rsvps, error: rsvpError } = await supabase
+    .from("event_rsvps")
+    .select("event_id, status")
+    .eq("user_id", userId)
+    .in("status", ["going", "interested"]);
+  if (rsvpError) throw rsvpError;
+  const ids = (rsvps ?? []).map((r) => r.event_id);
+  if (ids.length === 0) return [];
+  const { data, error } = await supabase
+    .from("circle_events")
+    .select("id, circle_id, title, starts_at, location, going_count")
+    .in("id", ids)
+    .gte("starts_at", new Date().toISOString())
+    .order("starts_at");
+  if (error) throw error;
+  return data ?? [];
+}
+
 // Upcoming events soonest first; past events most recent first.
 export async function listCircleEvents(circleId: string) {
   const { data, error } = await supabase

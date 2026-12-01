@@ -39,9 +39,10 @@ const NO_TAB_BUTTON = { tabBarButton: () => null, tabBarItemStyle: { display: "n
 
 const TAB_ICONS: Record<string, { active: keyof typeof Ionicons.glyphMap; inactive: keyof typeof Ionicons.glyphMap }> = {
   discover: { active: "sparkles", inactive: "sparkles-outline" },
-  connections: { active: "people", inactive: "people-outline" },
+  events: { active: "calendar", inactive: "calendar-outline" },
   chat: { active: "chatbubble", inactive: "chatbubble-outline" },
-  settings: { active: "settings", inactive: "settings-outline" },
+  // The "You" tab -- a person, not a gear, since it's your space, not just settings.
+  settings: { active: "person", inactive: "person-outline" },
 };
 
 // Circles' icon on the bottom bar is the app logo, in its own colors rather than the
@@ -213,12 +214,12 @@ export default function AppTabsLayout() {
           options={{ title: t("tabs.circles"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         <Tabs.Screen
-          name="connections"
-          options={{ title: t("tabs.connections"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
-        />
-        <Tabs.Screen
           name="discover"
           options={{ title: t("tabs.discover"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
+        />
+        <Tabs.Screen
+          name="events"
+          options={{ title: t("tabs.events"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         <Tabs.Screen
           name="chat"
@@ -234,6 +235,13 @@ export default function AppTabsLayout() {
         <Tabs.Screen
           name="settings"
           options={{ title: t("tabs.settings"), ...(wide ? wideScene(WIDE_SETTINGS_SCENE_MAX_WIDTH, "start") : null) }}
+        />
+        {/* Connections is no longer a tab -- its buckets moved to Inbox (new matches,
+            who likes you) and Discover (saved). Kept reachable via router.push with a
+            ?tab= param (connections/index reads it). */}
+        <Tabs.Screen
+          name="connections"
+          options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         {/* Viewing someone else's profile from Circles/Connections/Chat -- kept in its
             own directory (see user/_layout.tsx) rather than alongside your own profile

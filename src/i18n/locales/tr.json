@@ -6,8 +6,9 @@
     "search": "Ara",
     "collapseSidebar": "Kenar çubuğunu daralt",
     "expandSidebar": "Kenar çubuğunu genişlet",
-    "chat": "Sohbet",
-    "settings": "Ayarlar"
+    "chat": "Gelen kutusu",
+    "settings": "Sen",
+    "events": "Etkinlikler"
   },
   "welcome": {
     "skip": "Geç",
@@ -1299,6 +1300,12 @@
     "meet": "{{name}} ile tanış",
     "shareTitle": "Paylaşacak bir şeyin mi var?",
     "shareBody": "Bir danışan bul. Fark yarat.",
-    "noOneYet": "Şu an yeni kimse yok. Birazdan tekrar bak."
+    "noOneYet": "Şu an yeni kimse yok. Birazdan tekrar bak.",
+    "eventsHeadline": "Ekranın ötesinde\nbuluş.",
+    "eventsSub": "İyi dostluk. Gerçek anılar.",
+    "upcoming": "Yaklaşan",
+    "myRsvps": "Katılacaklarım",
+    "noUpcoming": "Henüz yaklaşan etkinlik yok.",
+    "noRsvps": "Henüz hiçbir etkinliğe katılmadın."
   }
 }

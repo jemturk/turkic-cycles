@@ -11,6 +11,7 @@ import { ChatBubblesIcon } from "@/components/ChatBubblesIcon";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { useSession } from "@/hooks/useSession";
 import { useNewConnections } from "@/hooks/useChat";
+import { useIncomingLikesCount } from "@/hooks/usePlus";
 import { useCircles } from "@/hooks/useCircles";
 import { Headline } from "@/components/design";
 
@@ -24,6 +25,7 @@ export default function Chat() {
   const userId = session?.user.id;
   // Matches you haven't messaged yet -- the "new hellos" waiting to be opened.
   const { data: newConnections } = useNewConnections(userId);
+  const { data: likesCount } = useIncomingLikesCount(userId);
   const { data: circles } = useCircles();
   const [search, setSearch] = useState("");
   const [scope, setScope] = useState<Scope>("all");
@@ -110,7 +112,7 @@ export default function Chat() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${t("chat.newHellos")}, ${newCount}`}
-          onPress={() => router.push("/(app)/connections")}
+          onPress={() => router.push("/(app)/connections?tab=matched")}
           className="flex-row items-center justify-between gap-3 rounded-[22px] bg-primary-600 px-5 py-4 dark:bg-ink-800 web:hover:opacity-95"
         >
           <View className="flex-1">
@@ -119,6 +121,25 @@ export default function Chat() {
           </View>
           <View className="h-7 min-w-[28px] items-center justify-center rounded-full bg-citron-300 px-2">
             <Text className="text-sm font-bold text-ink-900">{newCount > 99 ? "99+" : newCount}</Text>
+          </View>
+        </Pressable>
+      ) : null}
+
+      {/* Who likes you (Plus) -- moved here from the old Connections tab. */}
+      {(likesCount ?? 0) > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/(app)/connections?tab=likes")}
+          className="flex-row items-center justify-between gap-3 rounded-[22px] border border-[#E8E6E0] bg-white px-5 py-4 dark:border-ink-700 dark:bg-ink-800 web:hover:opacity-95"
+        >
+          <View className="flex-1">
+            <Text className="font-display text-base text-ink-900 dark:text-ink-50">{t("connections.seeWhoLikesYou")}</Text>
+            <Text className="mt-0.5 text-sm text-ink-400 dark:text-ink-300">
+              {t("connections.likesTeaser", { count: likesCount ?? 0 })}
+            </Text>
+          </View>
+          <View className="h-7 min-w-[28px] items-center justify-center rounded-full bg-accent-500 px-2">
+            <Text className="text-sm font-bold text-white">{(likesCount ?? 0) > 99 ? "99+" : likesCount}</Text>
           </View>
         </Pressable>
       ) : null}

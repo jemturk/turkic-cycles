@@ -3,8 +3,9 @@ import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { Text } from "@/components/Text";
 import { EmptyState } from "@/components/EmptyState";
+import { BackHeader } from "@/components/design";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
@@ -288,8 +289,14 @@ export default function Connections() {
   // tab drives the pill; contentTab, what's shown below it, catches up once the pill
   // has finished moving. Building a long grid of photo cards (Saved) in the same
   // frames as the animation made it stutter on Android.
-  const [tab, setTab] = useState<Tab>("matched");
-  const [contentTab, setContentTab] = useState<Tab>("matched");
+  // Connections is no longer a tab; it's opened from Inbox (new, likes) and Discover
+  // (saved) with ?tab=, so it starts on the bucket the caller asked for.
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const initialTab: Tab = (["matched", "connected", "saved", "likes"] as const).includes(params.tab as Tab)
+    ? (params.tab as Tab)
+    : "matched";
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [contentTab, setContentTab] = useState<Tab>(initialTab);
   const contentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (contentTimer.current) clearTimeout(contentTimer.current);
@@ -392,6 +399,7 @@ export default function Connections() {
   // it here too left a gap under the tab strip on phones.
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
+      {wide ? null : <BackHeader label={t("tabs.connections")} />}
       <RefreshableScrollView
         refreshing={
           isRefetchingMatched || isRefetchingConnected || isRefetchingSaved || isRefetchingLikesCount || isRefetchingLikes

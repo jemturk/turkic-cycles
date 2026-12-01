@@ -18,7 +18,7 @@ import { supabase } from "@/api/client";
 
 // The tabs that get a sidebar entry, in order -- the others in (app)/_layout.tsx
 // (user, me, plus, report) are routes with no tab button (NO_TAB_BUTTON in (app)/_layout.tsx).
-const SIDEBAR_TABS = ["circles", "connections", "discover", "chat", "settings"];
+const SIDEBAR_TABS = ["circles", "discover", "events", "chat", "settings"];
 
 export const SIDEBAR_WIDTH = 260;
 // Collapsed: an icon rail.

@@ -6,8 +6,9 @@
     "search": "Suche",
     "collapseSidebar": "Seitenleiste einklappen",
     "expandSidebar": "Seitenleiste ausklappen",
-    "chat": "Chat",
-    "settings": "Einstellungen"
+    "chat": "Postfach",
+    "settings": "Du",
+    "events": "Events"
   },
   "welcome": {
     "skip": "Überspringen",
@@ -1299,6 +1300,12 @@
     "meet": "{{name}} treffen",
     "shareTitle": "Etwas zu teilen?",
     "shareBody": "Finde einen Mentee. Bewirke etwas.",
-    "noOneYet": "Gerade niemand Neues. Schau bald wieder vorbei."
+    "noOneYet": "Gerade niemand Neues. Schau bald wieder vorbei.",
+    "eventsHeadline": "Triff dich\njenseits des Bildschirms.",
+    "eventsSub": "Gute Gesellschaft. Echte Erinnerungen.",
+    "upcoming": "Bevorstehend",
+    "myRsvps": "Meine Zusagen",
+    "noUpcoming": "Noch keine bevorstehenden Events.",
+    "noRsvps": "Du hast noch nichts zugesagt."
   }
 }

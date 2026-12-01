@@ -6,8 +6,9 @@
     "search": "Search",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
-    "chat": "Chat",
-    "settings": "Settings"
+    "chat": "Inbox",
+    "settings": "You",
+    "events": "Events"
   },
   "welcome": {
     "skip": "Skip",
@@ -255,7 +256,11 @@
     "empty": "No conversations yet.",
     "searchPlaceholder": "Search conversations",
     "noMatches": "No conversations match.",
-    "scope": { "all": "All", "people": "People", "circles": "Circles" },
+    "scope": {
+      "all": "All",
+      "people": "People",
+      "circles": "Circles"
+    },
     "newHellos": "A few new hellos",
     "newHellosSub": "New requests to connect.",
     "comfortTitle": "Your comfort comes first.",
@@ -1295,6 +1300,12 @@
     "settingsHeadline": "Your space",
     "settingsSub": "Make Halka feel like you.",
     "plusBanner": "A little more Halka.",
-    "plusBannerSub": "Unlock more with Halka Plus."
+    "plusBannerSub": "Unlock more with Halka Plus.",
+    "eventsHeadline": "Meet beyond\nthe screen.",
+    "eventsSub": "Good company. Real-life memories.",
+    "upcoming": "Upcoming",
+    "myRsvps": "My RSVPs",
+    "noUpcoming": "No upcoming events yet.",
+    "noRsvps": "You haven't RSVP'd to anything yet."
   }
 }
