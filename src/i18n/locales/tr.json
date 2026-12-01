@@ -253,6 +253,17 @@
   "chat": {
     "typing": "yazıyor…",
     "empty": "Henüz bir konuşman yok.",
+    "searchPlaceholder": "Konuşmalarda ara",
+    "noMatches": "Eşleşen konuşma yok.",
+    "scope": {
+      "all": "Tümü",
+      "people": "Kişiler",
+      "circles": "Çemberler"
+    },
+    "newHellos": "Birkaç yeni merhaba",
+    "newHellosSub": "Bağlanmak için yeni istekler.",
+    "comfortTitle": "Rahatın önce gelir.",
+    "comfortSub": "Seninle kimin bağ kurabileceğini sen seçersin.",
     "member": "Üye",
     "typeMessage": "Bir mesaj yaz...",
     "send": "Gönder",
@@ -709,6 +720,11 @@
       "failed": "Onay başarısız"
     },
     "safetyCenter": "Güvenlik Merkezi",
+    "yourConnections": "Bağlantıların",
+    "preferencesAndSafety": "Tercihler ve güvenlik",
+    "language": "Dil",
+    "appearance": "Görünüm",
+    "editProfileAccount": "Profili ve hesabı düzenle",
     "matchingPreferences": "Eşleştirme tercihleri",
     "privacy": "Gizlilik",
     "profileVisibility": "Profil görünürlüğü",
@@ -1263,6 +1279,26 @@
     "sayHello": "Merhaba de",
     "idVerified": "Kimlik doğrulandı",
     "bothSpeak": "İkiniz de {{language}} konuşuyorsunuz",
-    "circlesHere": "Yakınındaki çemberler"
+    "circlesHere": "Yakınındaki çemberler",
+    "chatHeadline": "Sohbetler",
+    "chatSub": "Her bağ bir merhaba ile başlar.",
+    "settingsHeadline": "Senin alanın",
+    "settingsSub": "Halka'yı sana göre ayarla.",
+    "plusBanner": "Biraz daha Halka.",
+    "plusBannerSub": "Halka Plus ile daha fazlasını aç.",
+    "discoverHeadline": "Kendi insanlarına\nbiraz daha yakın.",
+    "discoverSub": "Türk kökleri. Yeni olanaklar.",
+    "discoverSearch": "Kişiler, ilgi alanları veya şehir",
+    "hereFor": "Şunun için buradayım",
+    "hereForAll": "Hepsi",
+    "hereForMentorship": "Mentorluk",
+    "hereForFriends": "Arkadaşlık",
+    "hereForDating": "Flört",
+    "peopleToKnow": "Tanışılacak kişiler",
+    "viewAll": "Tümünü gör",
+    "meet": "{{name}} ile tanış",
+    "shareTitle": "Paylaşacak bir şeyin mi var?",
+    "shareBody": "Bir danışan bul. Fark yarat.",
+    "noOneYet": "Şu an yeni kimse yok. Birazdan tekrar bak."
   }
 }

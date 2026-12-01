@@ -271,6 +271,17 @@
   "chat": {
     "typing": "печатает…",
     "empty": "Пока нет переписок.",
+    "searchPlaceholder": "Поиск по перепискам",
+    "noMatches": "Нет подходящих переписок.",
+    "scope": {
+      "all": "Все",
+      "people": "Люди",
+      "circles": "Круги"
+    },
+    "newHellos": "Несколько новых приветов",
+    "newHellosSub": "Новые запросы на знакомство.",
+    "comfortTitle": "Твой комфорт — в приоритете.",
+    "comfortSub": "Ты сам решаешь, кто может с тобой связаться.",
     "member": "Участник",
     "typeMessage": "Введите сообщение...",
     "send": "Отправить",
@@ -727,6 +738,11 @@
       "failed": "Верификация не пройдена"
     },
     "safetyCenter": "Центр безопасности",
+    "yourConnections": "Твои связи",
+    "preferencesAndSafety": "Настройки и безопасность",
+    "language": "Язык",
+    "appearance": "Оформление",
+    "editProfileAccount": "Профиль и аккаунт",
     "matchingPreferences": "Настройки подбора",
     "privacy": "Приватность",
     "profileVisibility": "Видимость профиля",
@@ -1283,6 +1299,26 @@
     "sayHello": "Поздороваться",
     "idVerified": "Личность подтверждена",
     "bothSpeak": "Вы оба говорите на языке: {{language}}",
-    "circlesHere": "Круги рядом с тобой"
+    "circlesHere": "Круги рядом с тобой",
+    "chatHeadline": "Беседы",
+    "chatSub": "Любое знакомство начинается с «привет».",
+    "settingsHeadline": "Твоё пространство",
+    "settingsSub": "Сделай Halka своим.",
+    "plusBanner": "Чуть больше Halka.",
+    "plusBannerSub": "Открой больше с Halka Plus.",
+    "discoverHeadline": "Чуть ближе\nк своим людям.",
+    "discoverSub": "Тюркские корни. Новые возможности.",
+    "discoverSearch": "Люди, интересы или город",
+    "hereFor": "Я здесь ради",
+    "hereForAll": "Все",
+    "hereForMentorship": "Наставничество",
+    "hereForFriends": "Друзья",
+    "hereForDating": "Знакомства",
+    "peopleToKnow": "Познакомься с людьми",
+    "viewAll": "Смотреть все",
+    "meet": "Познакомиться: {{name}}",
+    "shareTitle": "Есть чем поделиться?",
+    "shareBody": "Найди подопечного. Измени чью-то жизнь.",
+    "noOneYet": "Сейчас никого нового. Загляни позже."
   }
 }

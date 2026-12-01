@@ -27,6 +27,7 @@ export default function DiscoverLayout() {
         }}
       />
       <Stack.Screen name="filters" />
+      <Stack.Screen name="swipe" />
     </Stack>
   );
 }

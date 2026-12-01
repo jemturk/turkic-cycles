@@ -253,6 +253,17 @@
   "chat": {
     "typing": "schreibt…",
     "empty": "Noch keine Unterhaltungen.",
+    "searchPlaceholder": "Unterhaltungen suchen",
+    "noMatches": "Keine passenden Unterhaltungen.",
+    "scope": {
+      "all": "Alle",
+      "people": "Personen",
+      "circles": "Kreise"
+    },
+    "newHellos": "Ein paar neue Hallos",
+    "newHellosSub": "Neue Anfragen, sich zu verbinden.",
+    "comfortTitle": "Dein Wohlbefinden zuerst.",
+    "comfortSub": "Du entscheidest, wer sich mit dir verbinden kann.",
     "member": "Mitglied",
     "typeMessage": "Nachricht schreiben...",
     "send": "Senden",
@@ -709,6 +720,11 @@
       "failed": "Verifizierung fehlgeschlagen"
     },
     "safetyCenter": "Sicherheitscenter",
+    "yourConnections": "Deine Verbindungen",
+    "preferencesAndSafety": "Einstellungen & Sicherheit",
+    "language": "Sprache",
+    "appearance": "Darstellung",
+    "editProfileAccount": "Profil & Konto bearbeiten",
     "matchingPreferences": "Matching-Einstellungen",
     "privacy": "Datenschutz",
     "profileVisibility": "Profilsichtbarkeit",
@@ -1263,6 +1279,26 @@
     "sayHello": "Hallo sagen",
     "idVerified": "Ausweis geprüft",
     "bothSpeak": "Ihr sprecht beide {{language}}",
-    "circlesHere": "Kreise in deiner Nähe"
+    "circlesHere": "Kreise in deiner Nähe",
+    "chatHeadline": "Unterhaltungen",
+    "chatSub": "Jede Verbindung beginnt mit einem Hallo.",
+    "settingsHeadline": "Dein Bereich",
+    "settingsSub": "Mach Halka zu deinem.",
+    "plusBanner": "Ein bisschen mehr Halka.",
+    "plusBannerSub": "Mehr freischalten mit Halka Plus.",
+    "discoverHeadline": "Deinen Menschen\nein Stück näher.",
+    "discoverSub": "Türkische Wurzeln. Neue Möglichkeiten.",
+    "discoverSearch": "Personen, Interessen oder eine Stadt",
+    "hereFor": "Ich bin hier für",
+    "hereForAll": "Alle",
+    "hereForMentorship": "Mentoring",
+    "hereForFriends": "Freunde",
+    "hereForDating": "Dating",
+    "peopleToKnow": "Leute kennenlernen",
+    "viewAll": "Alle ansehen",
+    "meet": "{{name}} treffen",
+    "shareTitle": "Etwas zu teilen?",
+    "shareBody": "Finde einen Mentee. Bewirke etwas.",
+    "noOneYet": "Gerade niemand Neues. Schau bald wieder vorbei."
   }
 }
