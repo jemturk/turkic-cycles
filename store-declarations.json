@@ -123,6 +123,18 @@
       "role",
       "user_id"
     ],
+    "circle_post_reads": [
+      "circle_id",
+      "read_at",
+      "user_id"
+    ],
+    "circle_posts": [
+      "author_id",
+      "body",
+      "circle_id",
+      "created_at",
+      "id"
+    ],
     "circles": [
       "city",
       "country",

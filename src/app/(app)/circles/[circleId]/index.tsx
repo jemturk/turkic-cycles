@@ -216,6 +216,16 @@ export default function CircleEvents() {
               <Ionicons name="chevron-forward" size={16} className="text-ink-700 dark:text-ink-200" />
             </Pressable>
           </View>
+          {isJoined ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(`/(app)/chat/circle/${circleId}`, { withAnchor: true })}
+              className="h-11 flex-row items-center justify-center gap-1.5 rounded-full border border-primary-100 bg-white px-5 web:hover:bg-primary-100 dark:border-ink-700 dark:bg-ink-800"
+            >
+              <Ionicons name="megaphone-outline" size={18} color={PRIMARY} />
+              <Text className="text-[15px] font-semibold text-primary-500 dark:text-primary-400">{t("circles.announcements")}</Text>
+            </Pressable>
+          ) : null}
           {canAddEvent ? (
             <Pressable
               accessibilityRole="button"
@@ -407,6 +417,17 @@ export default function CircleEvents() {
             <Text className="text-sm font-bold text-ink-900 dark:text-ink-50">{t("circles.members")}</Text>
           </Pressable>
         </View>
+
+        {isJoined ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push(`/(app)/chat/circle/${circleId}`, { withAnchor: true })}
+            className="h-12 flex-row items-center justify-center gap-1.5 rounded-2xl bg-primary-100 dark:bg-ink-800"
+          >
+            <Ionicons name="megaphone-outline" size={18} color={PRIMARY} />
+            <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("circles.announcements")}</Text>
+          </Pressable>
+        ) : null}
 
         {canAddEvent ? (
           <Pressable

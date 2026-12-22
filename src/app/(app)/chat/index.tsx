@@ -150,6 +150,7 @@ export default function Chat() {
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
       <ChatThreadList
         onOpen={(matchId) => router.push(`/(app)/chat/${matchId}`, { withAnchor: true })}
+        onOpenCircle={(circleId) => router.push(`/(app)/chat/circle/${circleId}`, { withAnchor: true })}
         header={header}
         footer={footer}
         search={search}
