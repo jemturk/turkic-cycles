@@ -18,12 +18,12 @@ export function Button({ label, onPress, variant = "primary", disabled }: Button
       onPress={onPress}
       disabled={disabled}
       className={[
-        "w-full items-center justify-center rounded-full py-4",
-        isPrimary ? "bg-primary-500" : "bg-transparent border border-primary-500",
+        "h-14 w-full items-center justify-center rounded-2xl",
+        isPrimary ? "bg-primary-500 web:hover:bg-primary-600" : "bg-primary-100 dark:bg-ink-800",
         disabled ? "opacity-50" : "",
       ].join(" ")}
     >
-      <Text className={isPrimary ? "text-base font-semibold text-white" : "text-base font-semibold text-primary-500"}>
+      <Text className={isPrimary ? "text-base font-bold text-white" : "text-base font-bold text-primary-500 dark:text-primary-400"}>
         {label}
       </Text>
     </Pressable>

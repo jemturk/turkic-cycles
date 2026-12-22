@@ -25,6 +25,7 @@ type IconName = keyof typeof Ionicons.glyphMap;
 // default; null goes back to the previous screen instead (Report).
 export function SubPage({
   title,
+  headline,
   subtitle,
   form = false,
   parent = "/(app)/settings",
@@ -33,6 +34,9 @@ export function SubPage({
   children,
 }: {
   title: string;
+  /** manrope-blue: a big headline under the back link, which then shows `title`
+   *  small ("< Safety center", then "Go out. Feel at ease."). */
+  headline?: string;
   subtitle?: string;
   form?: boolean;
   parent?: Href | null;
@@ -49,7 +53,7 @@ export function SubPage({
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950">
       <Scroll
         className="flex-1"
-        contentContainerClassName={wide ? "px-20 pb-12 pt-9" : "px-4 pb-10 pt-4"}
+        contentContainerClassName={wide ? "px-20 pb-12 pt-9" : "px-5 pb-10 pt-2"}
         showsVerticalScrollIndicator={!wide}
       >
         <View className={wide ? "max-w-[720px] gap-5" : "gap-4"}>
@@ -58,12 +62,18 @@ export function SubPage({
               accessibilityLabel={t("common.back")}
               hitSlop={8}
               onPress={() => (parent ? goUp(parent) : router.back())}
-              className="-ml-2 h-10 w-10 items-center justify-center rounded-full web:hover:bg-white dark:web:hover:bg-ink-800"
+              className="-ml-1 h-10 flex-row items-center gap-2 self-start rounded-full pr-3 web:hover:bg-white dark:web:hover:bg-ink-800"
             >
               <Ionicons name="chevron-back" size={24} className="text-ink-900 dark:text-ink-50" />
+              {headline ? <Text className="text-base font-semibold text-ink-900 dark:text-ink-50">{title}</Text> : null}
             </Pressable>
-            <Text className={`font-display text-ink-900 dark:text-ink-50 ${wide ? "text-4xl" : "text-3xl"}`}>{title}</Text>
-            {subtitle ? <Text className="text-base text-ink-700 dark:text-ink-200">{subtitle}</Text> : null}
+            <Text
+              accessibilityRole="header"
+              className={`mt-2 font-display text-ink-900 dark:text-ink-50 ${wide ? "text-4xl" : "text-[34px] leading-[38px]"}`}
+            >
+              {headline ?? title}
+            </Text>
+            {subtitle ? <Text className="text-base text-ink-400 dark:text-ink-300">{subtitle}</Text> : null}
           </View>
           {loading ? (
             (skeleton ?? <SubPageSkeleton />)
@@ -90,9 +100,9 @@ export function Card({ children }: { children: ReactNode }) {
 // A tinted note -- `tone` "info" (teal) or "warning" (coral).
 export function Note({ icon, tone = "info", children }: { icon: IconName; tone?: "info" | "warning"; children: ReactNode }) {
   return (
-    <View className={`flex-row gap-2.5 rounded-2xl p-4 ${tone === "warning" ? "bg-accent-50" : "bg-teal-50"}`}>
-      <Ionicons name={icon} size={18} color={tone === "warning" ? "#9E370B" : "#206E65"} />
-      <Text className="flex-1 text-sm text-ink-700">{children}</Text>
+    <View className={`flex-row gap-2.5 rounded-[20px] p-4 ${tone === "warning" ? "bg-accent-50" : "bg-primary-100"}`}>
+      <Ionicons name={icon} size={18} color={tone === "warning" ? "#C23A20" : "#0D7A52"} />
+      <Text className={`flex-1 text-sm ${tone === "warning" ? "text-ink-700" : "text-primary-600"}`}>{children}</Text>
     </View>
   );
 }
@@ -101,10 +111,9 @@ export function Note({ icon, tone = "info", children }: { icon: IconName; tone?:
 // filled teal one (Log out, Meet members).
 export function IconTile({ icon, solid = false }: { icon: IconName; solid?: boolean }) {
   return (
-    <View
-      className={`h-9 w-9 items-center justify-center rounded-lg ${solid ? "bg-primary-500" : "bg-accent-100/60 dark:bg-ink-700"}`}
-    >
-      <Ionicons name={icon} size={20} color={solid ? "#FFFFFF" : "#C1440E"} />
+    // manrope-blue: a bare Cobalt glyph (the Figma's safety toolkit); solid keeps a tile.
+    <View className={`h-9 w-9 items-center justify-center rounded-xl ${solid ? "bg-primary-500" : ""}`}>
+      <Ionicons name={icon} size={22} color={solid ? "#FFFFFF" : "#0D7A52"} />
     </View>
   );
 }
@@ -117,7 +126,8 @@ export function Group({ title, children }: { title?: string; children: ReactNode
     <View className="rounded-[22px]" style={CARD_SHADOW}>
       <View className="overflow-hidden rounded-[22px] bg-white dark:bg-ink-800">
         {Children.toArray(children).map((child, index) => (
-          <View key={index} className={index > 0 ? "border-t border-[#F3E3D2] dark:border-ink-700" : undefined}>
+          <View key={index}>
+            {index > 0 ? <View className="ml-16 mr-4 h-px bg-[#ECEBE6] dark:bg-ink-700" /> : null}
             {child}
           </View>
         ))}
@@ -127,7 +137,7 @@ export function Group({ title, children }: { title?: string; children: ReactNode
   if (!title) return card;
   return (
     <View className="gap-1.5">
-      <Text className="ml-1 mt-1 text-xs font-medium uppercase text-ink-400 dark:text-ink-300">{title}</Text>
+      <Text className="ml-1 mt-1 text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-300">{title}</Text>
       {card}
     </View>
   );
@@ -160,11 +170,11 @@ export function Item({
     <>
       {leading ?? (icon ? <IconTile icon={icon} solid={solid} /> : null)}
       <View className="flex-1">
-        <Text className={`text-base text-ink-900 dark:text-ink-50 ${bold ? "font-semibold" : ""}`}>{title}</Text>
-        {subtitle ? <Text className="text-sm text-ink-400 dark:text-ink-300">{subtitle}</Text> : null}
+        <Text className={`text-base text-ink-900 dark:text-ink-50 ${bold || subtitle ? "font-bold" : "font-medium"}`}>{title}</Text>
+        {subtitle ? <Text className="text-[13px] text-ink-400 dark:text-ink-300">{subtitle}</Text> : null}
       </View>
       {right}
-      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color="#A99C95" /> : null}
+      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color="#A0A1AA" /> : null}
     </>
   );
   const className = "flex-row items-center gap-3 px-4 py-3";

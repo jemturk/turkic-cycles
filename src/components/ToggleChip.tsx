@@ -24,15 +24,15 @@ export function ToggleChip({
       onPress={onPress}
       className={`h-9 flex-row items-center gap-1.5 rounded-full border px-3.5 ${
         on
-          ? "border-primary-500 bg-primary-100 dark:border-primary-400 dark:bg-ink-700"
-          : "border-primary-100 bg-white web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
+          ? "border-primary-500 bg-primary-500 dark:border-primary-400"
+          : "border-transparent bg-white web:hover:bg-primary-100/40 dark:bg-ink-800"
       }`}
     >
-      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#0E6470" : "#6B5E58"} />
-      <Text className={`text-sm ${on ? "font-semibold text-primary-600 dark:text-primary-400" : "text-ink-900 dark:text-ink-50"}`}>
+      <Ionicons name={on ? "location" : "location-outline"} size={16} color={on ? "#FFFFFF" : "#0D7A52"} />
+      <Text className={`text-sm font-semibold ${on ? "text-white" : "text-ink-900 dark:text-ink-50"}`}>
         {label}
       </Text>
-      {on ? <Ionicons name="checkmark" size={16} color="#0E6470" /> : null}
+      {on ? <Ionicons name="checkmark" size={16} color="#FFFFFF" /> : null}
     </Pressable>
   );
 }

@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FEF6EC",
+    backgroundColor: "#F6F5F1",
     zIndex: 999,
   },
   logo: {

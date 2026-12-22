@@ -191,7 +191,7 @@ function ChatMockup() {
   const their = { backgroundColor: "#F8DBCF", borderRadius: 18 };
   const own = { backgroundColor: "#BEDFE2", borderRadius: 18 };
   return (
-    <View className="w-full gap-1 rounded-[22px] p-4" style={{ backgroundColor: "#FFFAF4", ...CARD_SHADOW }}>
+    <View className="w-full gap-1 rounded-[22px] p-4" style={{ backgroundColor: "#FBFAF7", ...CARD_SHADOW }}>
       <View className="self-start px-3.5 py-2" style={[their, { borderBottomLeftRadius: 6 }]}>
         <Text className="text-sm text-ink-900">Coffee after the walk? ☕</Text>
       </View>

@@ -73,7 +73,7 @@ export default function CircleMembers() {
             className="ml-4 h-11 flex-row items-center justify-center gap-1.5 rounded-full bg-primary-500 px-5 web:hover:bg-primary-600"
           >
             <Ionicons name="sparkles-outline" size={18} color="#FFFFFF" />
-            <Text className="text-[15px] font-semibold text-white">{t("circles.meetMembers")}</Text>
+            <Text className="text-[15px] font-bold text-white">{t("circles.meetMembers")}</Text>
           </Pressable>
         </View>
 
@@ -155,7 +155,7 @@ export default function CircleMembers() {
               onPress={() => openProfile(member.userId)}
             >
               <Avatar uri={member.avatarUrl} name={member.displayName} size={64} />
-              <Text className="mt-0.5 text-sm text-ink-900 dark:text-ink-50" numberOfLines={1}>
+              <Text className="mt-0.5 text-sm font-bold text-ink-900 dark:text-ink-50" numberOfLines={1}>
                 {member.displayName || t("common.member")}
               </Text>
               {member.city ? (
@@ -178,7 +178,7 @@ export default function CircleMembers() {
           onPress={meetMembers}
           className="h-12 flex-row items-center justify-center gap-2 rounded-2xl bg-primary-500 web:hover:bg-primary-600"
           style={{
-            shadowColor: "#127A87",
+            shadowColor: "#0D7A52",
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.3,
             shadowRadius: 10,
@@ -186,7 +186,7 @@ export default function CircleMembers() {
           }}
         >
           <Ionicons name="sparkles-outline" size={18} color="#FFFFFF" />
-          <Text className="font-semibold text-white">{t("circles.meetMembers")}</Text>
+          <Text className="text-base font-bold text-white">{t("circles.meetMembers")}</Text>
         </Pressable>
       </View>
     </SafeAreaView>

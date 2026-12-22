@@ -27,12 +27,13 @@ import {
 } from "@/constants/circles";
 import { SingleSelectChips } from "@/components/SingleSelectChips";
 import { Avatar } from "@/components/Avatar";
-import { CircleHeader, CirclePageSkeleton } from "@/components/CircleHeader";
+import { CirclePageSkeleton } from "@/components/CircleHeader";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { goUp } from "@/lib/goUp";
 import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
 import { CardSkeleton, SkeletonPulse } from "@/components/Skeleton";
+import { BackHeader, PRIMARY, Headline, HeaderIcon, Hero } from "@/components/design";
 
 export default function CircleEventDetail() {
   const { t } = useTranslation();
@@ -100,7 +101,7 @@ export default function CircleEventDetail() {
       new Date();
   const rsvpChips = ended ? (
     <View className="flex-row items-center gap-2">
-      <Ionicons name="checkmark-done-outline" size={18} color="#A99C95" />
+      <Ionicons name="checkmark-done-outline" size={18} color="#A0A1AA" />
       <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">
         {[
           t("circles.eventEnded"),
@@ -137,7 +138,7 @@ export default function CircleEventDetail() {
   const attendeeCards =
     eventLoading || (event && !attendees) ? placeholderCard(2) : !event || !attendees ? null : groups.length === 0 ? (
       <View className="flex-row items-center gap-3 rounded-[22px] bg-white p-5 dark:bg-ink-800" style={CARD_SHADOW}>
-        <Ionicons name="people-outline" size={20} color="#A99C95" />
+        <Ionicons name="people-outline" size={20} color="#A0A1AA" />
         <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t(ended ? "circles.noRsvpsEnded" : "circles.noRsvpsYet")}</Text>
       </View>
     ) : (
@@ -212,14 +213,14 @@ export default function CircleEventDetail() {
                   </View>
                   <View className="flex-1 gap-2">
                     <View className="flex-row items-center gap-2">
-                      <Ionicons name="time-outline" size={18} color="#4A3F3A" />
+                      <Ionicons name="time-outline" size={18} color="#44454D" />
                       <Text className="text-base text-ink-900 dark:text-ink-50">
                         {format(startsAt, "EEEE, MMMM d · h:mm a")}
                       </Text>
                     </View>
                     {event.location ? (
                       <View className="flex-row items-center gap-2">
-                        <Ionicons name="location-outline" size={18} color="#4A3F3A" />
+                        <Ionicons name="location-outline" size={18} color="#44454D" />
                         <Text className="text-base text-ink-900 dark:text-ink-50">{event.location}</Text>
                       </View>
                     ) : null}
@@ -228,7 +229,7 @@ export default function CircleEventDetail() {
                 {event.description ? (
                   <Text className="text-base text-ink-700 dark:text-ink-200">{event.description}</Text>
                 ) : null}
-                <View className="border-t border-[#F3E3D2] pt-4 dark:border-ink-700">{rsvpChips}</View>
+                <View className="border-t border-[#E8E6E0] pt-4 dark:border-ink-700">{rsvpChips}</View>
               </View>
             ) : eventLoading ? (
               placeholderCard(4)
@@ -266,7 +267,7 @@ export default function CircleEventDetail() {
                     : "bg-primary-500 web:hover:bg-primary-600"
                 }`}
               >
-                {isJoined ? <Ionicons name="checkmark" size={18} color="#127A87" /> : null}
+                {isJoined ? <Ionicons name="checkmark" size={18} color="#0D7A52" /> : null}
                 <Text className={`font-semibold ${isJoined ? "text-primary-600 dark:text-primary-400" : "text-white"}`}>
                   {isJoined ? t("circles.joined") : t("circles.join")}
                 </Text>
@@ -281,92 +282,150 @@ export default function CircleEventDetail() {
     );
   }
 
+  // Phone (manrope-blue): "The plan" -- the hero (who's going, on the circle's
+  // colour), the title and its circle, when and where, the description, "A few
+  // friendly faces", a nudge to share the plan, and the RSVP buttons at the foot.
+  const going = attendees?.going ?? [];
+  const interested = attendees?.interested ?? [];
+  const faces = going.slice(0, 3);
+  const startsAtPhone = event ? new Date(event.starts_at) : null;
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
-      <CircleHeader name={circle.name} topic={topic} onBack={goBack} />
+      <BackHeader
+        label={t("design.thePlan")}
+        onBack={goBack}
+        right={
+          canDelete ? <HeaderIcon name="trash-outline" label={t("circles.deleteEvent")} onPress={confirmDelete} /> : null
+        }
+      />
 
-      {/* The desktop page's cards in one column: the event (date tile, when and where,
-          description, RSVP), who is going and interested, then the circle (Join). */}
-      <ScrollView className="flex-1" contentContainerClassName="gap-4 px-4 pb-10 pt-4">
-        {event ? (
-          <View className="gap-4 rounded-[22px] bg-white p-5 dark:bg-ink-800" style={CARD_SHADOW}>
-            <Text className="font-display text-2xl text-ink-900 dark:text-ink-50">{event.title}</Text>
-            <View className="flex-row items-center gap-4">
-              <View
-                className={`h-16 w-[60px] items-center justify-center rounded-2xl ${CIRCLE_TOPIC_COLORS[topic].bg}`}
-              >
-                <Text
-                  className="text-[11px] font-bold uppercase tracking-wider"
-                  style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}
-                >
-                  {format(new Date(event.starts_at), "MMM")}
-                </Text>
-                <Text className="text-2xl font-bold" style={{ color: CIRCLE_TOPIC_COLORS[topic].fg }}>
-                  {format(new Date(event.starts_at), "d")}
-                </Text>
-              </View>
-              <View className="flex-1 gap-1.5">
-                <View className="flex-row items-center gap-2">
-                  <Ionicons name="time-outline" size={16} color="#4A3F3A" />
-                  <Text className="flex-1 text-sm text-ink-900 dark:text-ink-50">
-                    {format(new Date(event.starts_at), "EEEE, MMM d · h:mm a")}
+      <ScrollView className="flex-1" contentContainerClassName="gap-4 px-5 pb-8 pt-2">
+        <Hero topic={topic} faces={going.length > 0 ? going : undefined} chip={t(`constants.circleTopics.${topic}`)} height={180} />
+
+        {event && startsAtPhone ? (
+          <>
+            <View className="gap-1.5">
+              <Headline>{event.title}</Headline>
+              <View className="flex-row items-center gap-3">
+                <Pressable onPress={goBack} accessibilityRole="link">
+                  <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">
+                    {t("design.withCircle", { name: circle.name })}
                   </Text>
-                </View>
-                {event.location ? (
-                  <View className="flex-row items-center gap-2">
-                    <Ionicons name="location-outline" size={16} color="#4A3F3A" />
-                    <Text className="flex-1 text-sm text-ink-900 dark:text-ink-50">{event.location}</Text>
-                  </View>
-                ) : null}
+                </Pressable>
+                {isJoined ? null : (
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={joinCircle.isPending}
+                    onPress={() => joinCircle.mutate(circle.id)}
+                    className="h-8 justify-center rounded-full bg-primary-100 px-3 dark:bg-ink-800"
+                  >
+                    <Text className="text-xs font-bold text-primary-500 dark:text-primary-400">{t("circles.join")}</Text>
+                  </Pressable>
+                )}
               </View>
             </View>
+
+            <View className="gap-3">
+              <View className="flex-row items-center gap-3">
+                <Ionicons name="calendar-outline" size={20} color={PRIMARY} />
+                <Text className="flex-1 text-base font-bold text-ink-900 dark:text-ink-50">
+                  {format(startsAtPhone, "EEEE, MMM d · h:mm a")}
+                </Text>
+              </View>
+              {event.location ? (
+                <View className="flex-row items-center gap-3">
+                  <Ionicons name="location-outline" size={20} color={PRIMARY} />
+                  <Text className="flex-1 text-base text-ink-900 dark:text-ink-50">{event.location}</Text>
+                </View>
+              ) : null}
+            </View>
+
             {event.description ? (
-              <Text className="text-base text-ink-700 dark:text-ink-200">{event.description}</Text>
+              <Text className="text-base leading-6 text-ink-400 dark:text-ink-300">{event.description}</Text>
             ) : null}
-            <View className="border-t border-[#F3E3D2] pt-4 dark:border-ink-700">{rsvpChips}</View>
-          </View>
+
+            <View className="gap-3 pt-1">
+              <View className="flex-row items-end justify-between">
+                <Text accessibilityRole="header" className="font-display text-[22px] leading-[28px] text-ink-900 dark:text-ink-50">
+                  {t("design.friendlyFaces")}
+                </Text>
+                {going.length > 0 ? (
+                  <Text className="text-sm font-bold text-primary-500 dark:text-primary-400">
+                    {t("circles.goingCount", { count: going.length })}
+                  </Text>
+                ) : null}
+              </View>
+              {attendees && going.length + interested.length === 0 ? (
+                <Text className="text-sm text-ink-400 dark:text-ink-300">
+                  {t(ended ? "circles.noRsvpsEnded" : "circles.noRsvpsYet")}
+                </Text>
+              ) : (
+                <View className="flex-row items-center gap-2">
+                  {faces.map((person) => (
+                    <Pressable key={person.userId} onPress={() => router.push(`/(app)/user/${person.userId}`)}>
+                      <Avatar uri={person.avatarUrl} name={person.displayName} size={54} />
+                    </Pressable>
+                  ))}
+                  {going.length > faces.length ? (
+                    <View className="h-[54px] w-[54px] items-center justify-center rounded-full bg-primary-100 dark:bg-ink-800">
+                      <Text className="text-sm font-bold text-primary-500 dark:text-primary-400">+{going.length - faces.length}</Text>
+                    </View>
+                  ) : null}
+                  {interested.length > 0 ? (
+                    <Text className="ml-2 text-[13px] text-ink-400 dark:text-ink-300">
+                      {t("circles.interestedCount", { count: interested.length })}
+                    </Text>
+                  ) : null}
+                </View>
+              )}
+            </View>
+
+            {ended ? null : (
+              <Pressable
+                onPress={() => router.push("/(app)/settings/safety/share-plans", { withAnchor: true })}
+                className="flex-row items-center gap-3 rounded-[20px] bg-primary-100 p-4 dark:bg-ink-800"
+              >
+                <Ionicons name="shield-checkmark-outline" size={22} color={PRIMARY} />
+                <View className="flex-1 gap-0.5">
+                  <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("design.planWorthSharing")}</Text>
+                  <Text className="text-[13px] text-primary-500/80 dark:text-primary-400">{t("design.planWorthSharingBody")}</Text>
+                </View>
+              </Pressable>
+            )}
+          </>
         ) : eventLoading ? (
           placeholderCard(4)
         ) : null}
-
-        {attendeeCards}
-
-        <View className="gap-3 rounded-[22px] bg-white p-5 dark:bg-ink-800" style={CARD_SHADOW}>
-          <View className="flex-row items-center gap-3">
-            <View className="flex-1">
-              <Text className="font-display text-lg text-ink-900 dark:text-ink-50" numberOfLines={1}>
-                {circle.name}
-              </Text>
-              <Text className="text-[13px] text-ink-400 dark:text-ink-300" numberOfLines={1}>
-                {[t("circles.membersCount", { count: circle.member_count }), location].filter(Boolean).join(" · ")}
-              </Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              disabled={isJoined || joinCircle.isPending}
-              onPress={() => {
-                // Joined is a status, not a button: leaving is in the circle page's ⋯ menu.
-                if (!isJoined) joinCircle.mutate(circle.id);
-              }}
-              className={`h-9 flex-row items-center justify-center gap-1 rounded-full px-4 ${
-                isJoined ? "border border-primary-100 dark:border-ink-700" : "bg-primary-500"
-              }`}
-            >
-              {isJoined ? <Ionicons name="checkmark" size={16} color="#127A87" /> : null}
-              <Text
-                className={`text-sm font-semibold ${isJoined ? "text-primary-600 dark:text-primary-400" : "text-white"}`}
-              >
-                {isJoined ? t("circles.joined") : t("circles.join")}
-              </Text>
-            </Pressable>
-          </View>
-          {circle.description ? (
-            <Text className="text-sm text-ink-700 dark:text-ink-200">{circle.description}</Text>
-          ) : null}
-        </View>
-
-        {deleteButton}
       </ScrollView>
+
+      {event ? (
+        <View className="px-5 pb-3 pt-2">
+          {ended ? (
+            rsvpChips
+          ) : (
+            <View className="flex-row gap-2.5">
+              {RSVP_STATUSES.map((status) => {
+                const on = rsvp?.status === status.value;
+                return (
+                  <Pressable
+                    key={status.value}
+                    accessibilityRole="radio"
+                    aria-checked={on}
+                    onPress={() => upsertRsvp.mutate(status.value)}
+                    className={`h-14 flex-1 items-center justify-center rounded-2xl ${
+                      on ? "bg-primary-500" : "border border-ink-100 bg-white dark:border-ink-700 dark:bg-ink-800"
+                    }`}
+                  >
+                    <Text className={`text-[15px] font-bold ${on ? "text-white" : "text-ink-700 dark:text-ink-200"}`}>
+                      {t(`circles.rsvp.${status.value}`)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          )}
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }

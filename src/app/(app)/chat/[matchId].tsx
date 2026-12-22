@@ -39,7 +39,6 @@ import { dayLabel } from "@/lib/dayLabel";
 import { haptic } from "@/lib/haptics";
 import type { Tables } from "@/types/database";
 import { usePlaceholderColor } from "@/hooks/usePlaceholderColor";
-import { FLOATING_SHADOW } from "@/theme/surfaces";
 import { MessagesSkeleton } from "@/components/Skeleton";
 
 // Message bubbles: pale turquoise for yours, pale coral for theirs (a step past the
@@ -51,7 +50,9 @@ const RUN_GAP_MS = 2 * 60 * 1000;
 // Bubble corners: round, softer on the sender's side where bubbles of a run meet, and
 // the last of a run comes to a point toward its sender with a small flick, like a
 // speech bubble.
-const BUBBLE_RADIUS = 18;
+const BUBBLE_RADIUS = 20;
+// manrope-blue: plain rounded bubbles, no flick toward the sender.
+const SHOW_TAIL = false;
 const RUN_RADIUS = 6;
 const TAIL_WIDTH = 5;
 const TAIL_HEIGHT = 9;
@@ -77,8 +78,8 @@ function sameRun(a: Message | undefined, b: Message | undefined) {
 // tail: the color at the bubble's bottom corner, where the flick joins it (yours is
 // the end of the sheen).
 const BUBBLE_COLORS = {
-  own: { background: "#BEDFE2", text: "#0E3F45", tail: "#B2D8DB" },
-  their: { background: "#F8DBCF", text: "#2B2320", tail: "#F8DBCF" },
+  own: { background: "#0D7A52", text: "#FFFFFF", tail: "#0D7A52" },
+  their: { background: "#FFFFFF", text: "#202126", tail: "#FFFFFF" },
 };
 
 // The quick reactions offered on the other person's messages (migration 0038 stores
@@ -280,7 +281,7 @@ export default function ChatThread() {
           onPress={() => startReply(message)}
           className="h-10 w-10 items-center justify-center rounded-full web:hover:bg-primary-100/40"
         >
-          <Ionicons name="arrow-undo-outline" size={20} color="#4A3F3A" />
+          <Ionicons name="arrow-undo-outline" size={20} color="#44454D" />
         </Pressable>
       </View>
     );
@@ -296,7 +297,7 @@ export default function ChatThread() {
         className="mb-2 rounded-lg border-l-4 px-3 py-1.5"
         style={{
           backgroundColor: onOwnBubble ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.55)",
-          borderLeftColor: fromMe ? "#127A87" : "#C1440E",
+          borderLeftColor: fromMe ? "#0D7A52" : "#C1440E",
         }}
       >
         <Text className="text-xs font-semibold text-ink-900">{fromMe ? t("chat.you") : otherName}</Text>
@@ -315,27 +316,20 @@ export default function ChatThread() {
     // with a hairline under the header and over the composer, a lighter message
     // area, and the other person's bubbles in a neutral grey instead of coral.
     <SafeAreaView
-      className={wide ? "flex-1 bg-white dark:bg-ink-800" : "flex-1 bg-[#FFFAF4] dark:bg-ink-900"}
+      className={wide ? "flex-1 bg-white dark:bg-ink-800" : "flex-1 bg-primary-50 dark:bg-ink-950"}
       edges={["left", "right"]}
     >
       <View
         className={
           wide
-            ? "flex-row items-center gap-3 border-b border-[#F3E3D2] px-6 py-4 dark:border-ink-700"
-            : "flex-row items-center gap-3 bg-white dark:bg-ink-800 px-4 pb-3"
+            ? "flex-row items-center gap-3 border-b border-[#E8E6E0] px-6 py-4 dark:border-ink-700"
+            : "flex-row items-center gap-3 bg-primary-50 px-4 pb-2 dark:bg-ink-950"
         }
         style={
           wide
             ? undefined
             : {
-                paddingTop: insets.top + 12,
-                // Same soft shadow as AppHeader's bottom edge, in place of a tinted border
-                // line; zIndex keeps it drawn over the messages below.
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.08,
-                shadowRadius: 12,
-                elevation: 3,
+                paddingTop: insets.top + 10,
                 zIndex: 1,
               }
         }
@@ -368,6 +362,10 @@ export default function ChatThread() {
               <Text className="-mt-0.5 text-xs font-medium text-primary-600 dark:text-primary-400">
                 {t("chat.typing")}
               </Text>
+            ) : participant?.match && !wide ? (
+              <Text className="-mt-0.5 text-xs text-ink-400 dark:text-ink-300">
+                {t("chat.youMatched", { date: format(new Date(participant.match.created_at), "MMM d") })}
+              </Text>
             ) : null}
           </View>
         </Pressable>
@@ -389,12 +387,22 @@ export default function ChatThread() {
       <KeyboardAvoidingView key={keyboardWrapperKey} behavior="padding" style={{ flex: 1 }}>
         {/* "Showing latest messages" only when some are saved on the device. */}
         <OfflineBanner label={savedMessages ? t("chat.offlineLatest") : undefined} top={8} />
+        {wide ? null : (
+          <Pressable
+            onPress={() => router.push("/(app)/settings/safety/share-plans", { withAnchor: true })}
+            className="mx-4 mb-1 mt-1 flex-row items-center gap-3 rounded-2xl bg-primary-100 px-4 py-3 dark:bg-ink-800"
+          >
+            <Ionicons name="shield-checkmark-outline" size={20} color="#0D7A52" />
+            <Text className="flex-1 text-sm font-bold text-primary-500 dark:text-primary-400">{t("design.takingOffline")}</Text>
+            <Ionicons name="chevron-forward" size={18} color="#0D7A52" />
+          </Pressable>
+        )}
         <ScrollView
           ref={scrollRef}
           // The lighter cream behind the messages (rather than the page's) keeps the
           // pale bubbles visible -- the coral one all but vanished on the page color.
           className={
-            wide ? "flex-1 bg-[#FFFAF4] px-6 pt-5 dark:bg-ink-900" : "flex-1 bg-[#FFFAF4] px-4 pt-4 dark:bg-ink-900"
+            wide ? "flex-1 bg-[#FBFAF7] px-6 pt-5 dark:bg-ink-900" : "flex-1 bg-primary-50 px-4 pt-3 dark:bg-ink-950"
           }
           // Offline, room at the top for the floating offline pill.
           contentContainerClassName={online ? "grow pb-4" : "grow pb-4 pt-9"}
@@ -464,7 +472,7 @@ export default function ChatThread() {
             {!online && savedMessages && savedMessages.length >= SAVED_MESSAGES_PER_THREAD ? (
               <Text className="text-center text-xs text-ink-400 dark:text-ink-300">{t("chat.offlineOlder")}</Text>
             ) : null}
-            {participant?.match ? (
+            {participant?.match && wide ? (
               <Text className="text-center text-xs text-ink-400 dark:text-ink-300">
                 {t("chat.youMatched", { date: format(new Date(participant.match.created_at), "MMM d") })}
               </Text>
@@ -478,7 +486,7 @@ export default function ChatThread() {
               const joinsPrevious = !startsDay && sameRun(list[index - 1], message);
               const continues = !nextStartsDay && sameRun(message, list[index + 1]);
               const top = joinsPrevious ? RUN_RADIUS : BUBBLE_RADIUS;
-              const bottom = continues ? RUN_RADIUS : 0;
+              const bottom = continues ? RUN_RADIUS : BUBBLE_RADIUS;
               const corners = isOwn
                 ? { borderRadius: BUBBLE_RADIUS, borderTopRightRadius: top, borderBottomRightRadius: bottom }
                 : { borderRadius: BUBBLE_RADIUS, borderTopLeftRadius: top, borderBottomLeftRadius: bottom };
@@ -495,7 +503,7 @@ export default function ChatThread() {
                       // Only the last bubble of a run casts a shadow, so the run sits on the
                       // page as one card -- one under each would show as a dark line in
                       // the 2px seam between them.
-                      shadowColor: "#2B2320",
+                      shadowColor: "#202126",
                       shadowOffset: { width: 0, height: 1 },
                       shadowOpacity: continues ? 0 : 0.08,
                       shadowRadius: 2,
@@ -506,14 +514,14 @@ export default function ChatThread() {
                   {/* Yours has a faint top-to-bottom sheen; theirs stays flat. */}
                   {isOwn ? (
                     <LinearGradient
-                      colors={["#C9E6E8", "#B2D8DB"]}
+                      colors={["#12A06C", "#0D7A52"]}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 0.4, y: 1 }}
                       style={[StyleSheet.absoluteFill, corners]}
                     />
                   ) : null}
                   {/* The last bubble of a run ends in a small flick toward its sender. */}
-                  {!continues ? (
+                  {SHOW_TAIL && !continues ? (
                     // Its shadow is drawn in (a faint copy 1px lower, like the bubble's own
                     // shadow): Android's elevation can only shade a rectangle.
                     <Svg
@@ -529,13 +537,13 @@ export default function ChatThread() {
                     >
                       <Path
                         d={isOwn ? TAIL_PATH_OWN : TAIL_PATH_THEIRS}
-                        fill="#2B2320"
+                        fill="#202126"
                         opacity={0.06}
                         transform="translate(0 1)"
                       />
                       <Path
                         d={isOwn ? TAIL_PATH_OWN : TAIL_PATH_THEIRS}
-                        fill="#2B2320"
+                        fill="#202126"
                         opacity={0.04}
                         transform="translate(0 2)"
                       />
@@ -566,24 +574,14 @@ export default function ChatThread() {
                 {startsDay ? (
                   // A hairline either side of the label, fading out toward the edges.
                   <View className="flex-row items-center gap-3 px-2 pt-2">
-                    <LinearGradient
-                      colors={["rgba(169,156,149,0)", "rgba(169,156,149,0.55)"]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 0 }}
-                      style={{ flex: 1, height: StyleSheet.hairlineWidth * 2 }}
-                    />
-                    <Text accessibilityRole="header" className="text-xs font-medium text-ink-400 dark:text-ink-300">
+                    <View className="flex-1" />
+                    <Text accessibilityRole="header" className="text-[11px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-300">
                       {dayLabel(new Date(message.created_at), new Date(), i18n.language, {
                         today: t("chat.today"),
                         yesterday: t("chat.yesterday"),
                       })}
                     </Text>
-                    <LinearGradient
-                      colors={["rgba(169,156,149,0.55)", "rgba(169,156,149,0)"]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 0 }}
-                      style={{ flex: 1, height: StyleSheet.hairlineWidth * 2 }}
-                    />
+                    <View className="flex-1" />
                   </View>
                 ) : null}
                 <View
@@ -625,7 +623,7 @@ export default function ChatThread() {
                           onPress={() => setActionsFor(actionsFor === message.id ? null : message.id)}
                           className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-white dark:web:hover:bg-ink-800"
                         >
-                          <Ionicons name="happy-outline" size={18} color="#8A7C76" />
+                          <Ionicons name="happy-outline" size={18} color="#8A8B94" />
                         </Pressable>
                         <Pressable
                           accessibilityRole="button"
@@ -633,7 +631,7 @@ export default function ChatThread() {
                           onPress={() => startReply(message)}
                           className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-white dark:web:hover:bg-ink-800"
                         >
-                          <Ionicons name="arrow-undo-outline" size={18} color="#8A7C76" />
+                          <Ionicons name="arrow-undo-outline" size={18} color="#8A8B94" />
                         </Pressable>
                       </View>
                     ) : null}
@@ -691,10 +689,10 @@ export default function ChatThread() {
           <View
             accessibilityRole="alert"
             className={`flex-row items-center gap-3 bg-primary-100/60 dark:bg-ink-800 ${
-              wide ? "border-t border-[#F3E3D2] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
+              wide ? "border-t border-[#E8E6E0] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
             }`}
           >
-            <Ionicons name="shield-checkmark-outline" size={20} color="#127A87" />
+            <Ionicons name="shield-checkmark-outline" size={20} color="#0D7A52" />
             <Text className="flex-1 text-sm text-ink-700 dark:text-ink-200">{t("chat.contactTip")}</Text>
             <Pressable
               accessibilityRole="button"
@@ -703,7 +701,7 @@ export default function ChatThread() {
               onPress={() => setContactTipDismissed(true)}
               className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-primary-100/40"
             >
-              <Ionicons name="close" size={18} color="#4A3F3A" />
+              <Ionicons name="close" size={18} color="#44454D" />
             </Pressable>
           </View>
         ) : null}
@@ -711,7 +709,7 @@ export default function ChatThread() {
         {replyTo ? (
           <View
             className={`flex-row items-center gap-3 bg-white dark:bg-ink-800 ${
-              wide ? "border-t border-[#F3E3D2] px-6 pt-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
+              wide ? "border-t border-[#E8E6E0] px-6 pt-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-2.5"
             }`}
           >
             <View className="flex-1 border-l-4 border-accent-500 pl-3">
@@ -727,7 +725,7 @@ export default function ChatThread() {
               onPress={() => setReplyTo(null)}
               className="h-8 w-8 items-center justify-center rounded-full web:hover:bg-primary-100/40"
             >
-              <Ionicons name="close" size={18} color="#4A3F3A" />
+              <Ionicons name="close" size={18} color="#44454D" />
             </Pressable>
           </View>
         ) : null}
@@ -735,7 +733,7 @@ export default function ChatThread() {
         {wide ? (
           <View
             className={`flex-row items-center gap-2.5 px-6 py-4 ${
-              replyTo || showContactTip ? "" : "border-t border-[#F3E3D2] dark:border-ink-700"
+              replyTo || showContactTip ? "" : "border-t border-[#E8E6E0] dark:border-ink-700"
             }`}
           >
             <TextInput
@@ -760,8 +758,7 @@ export default function ChatThread() {
         ) : (
           <View className="px-4 pb-4 pt-2">
             <View
-              className="flex-row items-center gap-2 rounded-full bg-white dark:bg-ink-800 py-2 pl-4 pr-2"
-              style={FLOATING_SHADOW}
+              className="flex-row items-center gap-2 rounded-full bg-white py-2 pl-5 pr-2 dark:bg-ink-800"
             >
               <TextInput
                 className="flex-1 text-base text-ink-900 dark:text-ink-50"
@@ -781,7 +778,7 @@ export default function ChatThread() {
               <Pressable
                 accessibilityLabel={t("chat.send")}
                 disabled={!draft.trim()}
-                className={`h-10 w-10 items-center justify-center rounded-full ${draft.trim() ? "bg-primary-500" : "bg-primary-100 dark:bg-ink-700"}`}
+                className={`h-11 w-11 items-center justify-center rounded-full bg-primary-500 ${draft.trim() ? "" : "opacity-40"}`}
                 onPress={onSend}
               >
                 <Ionicons name="arrow-up" size={20} color="white" />

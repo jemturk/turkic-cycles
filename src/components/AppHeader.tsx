@@ -58,14 +58,8 @@ export function AppHeader({
         // the white band rather than hugging its top edge.
         paddingTop: insets.top > 0 ? insets.top : HEADER_PADDING_BOTTOM,
         paddingBottom: HEADER_PADDING_BOTTOM,
-        ...(bgClassName ? null : { backgroundColor: colorScheme === "dark" ? "#352C27" : "#FFFFFF" }),
-        // Soft shadow along the bottom edge (same values as the chat input bar).
-        // zIndex keeps it drawn over the screen content below instead of under it.
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-        elevation: 3,
+        // manrope-blue: the header sits on the page itself, no band or shadow.
+        ...(bgClassName ? null : { backgroundColor: colorScheme === "dark" ? "#121216" : "#F6F5F1" }),
         zIndex: 1,
       }}
     >
@@ -87,7 +81,7 @@ export function AppHeader({
               <Ionicons
                 name="search-outline"
                 size={24}
-                color={iconColor ?? (colorScheme === "dark" ? "#F5F1EE" : "#2B2320")}
+                color={iconColor ?? (colorScheme === "dark" ? "#F3F3F5" : "#202126")}
               />
             </Pressable>
             {/* Desktop web: your profile is at the foot of the sidebar instead. */}

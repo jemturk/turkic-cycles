@@ -34,12 +34,12 @@ export function CircleHeader({
   return (
     <AppHeader
       bgClassName={CIRCLE_TOPIC_COLORS[topic].bg}
-      iconColor="#2B2320"
+      iconColor="#202126"
       right={right}
       left={
         <View className="flex-1 flex-row items-center gap-2">
           <Pressable accessibilityLabel={t("common.back")} hitSlop={8} onPress={onBack}>
-            <Ionicons name="chevron-back" size={24} color="#2B2320" />
+            <Ionicons name="chevron-back" size={24} color="#202126" />
           </Pressable>
           <View
             className="items-center justify-center rounded-lg bg-white/70"
@@ -60,11 +60,11 @@ export function CircleHeader({
             {subtitle && onPressSubtitle ? (
               // A pill, so it reads as something to tap: who's in the circle.
               <View className="mt-0.5 shrink flex-row items-center gap-1 self-start rounded-full bg-white/70 py-0.5 pl-2 pr-1.5">
-                <Ionicons name="people" size={12} color="#2B2320" />
+                <Ionicons name="people" size={12} color="#202126" />
                 <Text className="shrink text-xs font-medium text-ink-900" numberOfLines={1}>
                   {subtitle}
                 </Text>
-                <Ionicons name="chevron-forward" size={14} color="#2B2320" />
+                <Ionicons name="chevron-forward" size={14} color="#202126" />
               </View>
             ) : subtitle ? (
               <Text className="text-xs text-ink-700" numberOfLines={1}>

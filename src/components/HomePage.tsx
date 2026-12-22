@@ -74,7 +74,7 @@ function ButtonLink({
 }
 
 const STEPS = [
-  { key: "s1", icon: "people-circle-outline", bg: "bg-primary-100", color: "#127A87" },
+  { key: "s1", icon: "people-circle-outline", bg: "bg-primary-100", color: "#0D7A52" },
   { key: "s2", icon: "calendar-outline", bg: "bg-accent-50", color: "#C1440E" },
   { key: "s3", icon: "people-outline", bg: "bg-gold-100", color: "#9C7A28" },
 ] as const;
@@ -235,7 +235,7 @@ export function HomePage() {
               <View className="mt-2 gap-4">
                 {SAFETY_POINTS.map((p) => (
                   <View key={p} className="flex-row gap-3">
-                    <Ionicons name="checkmark" size={22} color="#127A87" style={{ marginTop: 1 }} />
+                    <Ionicons name="checkmark" size={22} color="#0D7A52" style={{ marginTop: 1 }} />
                     <Text className="flex-1 text-base leading-6 text-ink-900 dark:text-ink-50">
                       <Text className="font-semibold">{t(`home.safety.${p}Title`)}</Text> {t(`home.safety.${p}Body`)}
                     </Text>

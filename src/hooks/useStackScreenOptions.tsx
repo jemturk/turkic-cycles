@@ -20,7 +20,7 @@ export function useStackScreenOptions() {
   return {
     headerShown: false as const,
     headerTransparent: false as const,
-    contentStyle: { backgroundColor: colorScheme === "dark" ? "#171310" : "#FEF6EC" },
+    contentStyle: { backgroundColor: colorScheme === "dark" ? "#121216" : "#F6F5F1" },
     header: ({ options }: { options: { title?: string } }) => <AppHeader title={options.title} />,
   };
 }

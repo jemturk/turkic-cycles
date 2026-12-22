@@ -3,7 +3,8 @@
 // the welcome slides and every top-level card in the app; chips, buttons, bubbles and
 // cards inside cards stay flat. One boxShadow draws the same on iOS, Android and web
 // (Android's elevation drew a darker band under the bottom edge instead).
-export const CARD_SHADOW = { boxShadow: "0px 4px 16px rgba(43, 35, 32, 0.09)" } as const;
+// manrope-blue: cards sit flat on the Paper page, white with no more than a hairline lift.
+export const CARD_SHADOW = { boxShadow: "0px 1px 2px rgba(32, 33, 38, 0.04)" } as const;
 
 // A bar floating over content that scrolls beneath it (the chat message box, the
 // Connections tab strip): a little stronger than a card, so it reads as above the list.

@@ -16,6 +16,7 @@ import {
   listCircleMembers,
   listCircles,
   listMyCircleMemberships,
+  listMyUpcomingEvents,
   listUpcomingEventCounts,
   listUpcomingEventsInCircles,
   upsertRsvp,
@@ -58,6 +59,14 @@ export function useUpcomingEventsInCircles(circleIds: string[] | undefined, limi
     queryKey: ["upcomingEventsInCircles", circleIds, limit],
     queryFn: () => listUpcomingEventsInCircles(circleIds as string[], limit),
     enabled: !!circleIds,
+  });
+}
+
+export function useMyUpcomingEvents(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["myUpcomingEvents", userId],
+    queryFn: () => listMyUpcomingEvents(userId as string),
+    enabled: !!userId,
   });
 }
 

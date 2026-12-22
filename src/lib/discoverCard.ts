@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 // bottom padding (6), the card's top margin (12), the buttons' top margin (16)
 // and row (56), the screen's bottom padding (16), and the tab bar (60). AppHeader's
 // top padding is added separately: the status bar inset, or 6 when there is none.
-const NON_CARD_HEIGHT = 50 + 12 + 16 + 56 + 16 + 60;
+// manrope-blue: plus the two-line headline over the card (64 + 8) and the taller,
+// labelled tab bar (+10).
+const NON_CARD_HEIGHT = 50 + 72 + 12 + 16 + 56 + 16 + 70;
 const HEADER_TOP_PADDING_WITHOUT_INSET = 6;
 const SIDE_PADDING = 16 * 2;
 // The app is a phone-width column on wide screens (root _layout.tsx).

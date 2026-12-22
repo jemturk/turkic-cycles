@@ -30,7 +30,7 @@ function Question({ id }: { id: (typeof QUESTIONS)[number] }) {
         <Text className="flex-1 text-base font-medium text-ink-900 dark:text-ink-50">
           {t(`settings.helpScreen.faq.${id}.q`)}
         </Text>
-        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#A99C95" />
+        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#A0A1AA" />
       </Pressable>
       {open ? (
         <Text className="px-4 pb-4 text-base leading-relaxed text-ink-700 dark:text-ink-200">

@@ -15,10 +15,12 @@ import i18n from "@/i18n";
 import * as SplashScreen from "expo-splash-screen";
 import {
   useFonts,
-  Fraunces_400Regular,
-  Fraunces_600SemiBold,
-  Fraunces_700Bold,
-} from "@expo-google-fonts/fraunces";
+  Manrope_400Regular,
+  Manrope_500Medium,
+  Manrope_600SemiBold,
+  Manrope_700Bold,
+  Manrope_800ExtraBold,
+} from "@expo-google-fonts/manrope";
 
 import { useSession } from "@/hooks/useSession";
 import { useMyProfile } from "@/hooks/useProfile";
@@ -76,7 +78,7 @@ function ThemeSync() {
       meta.setAttribute("name", "theme-color");
       document.head.appendChild(meta);
     }
-    meta.setAttribute("content", isDark ? "#171310" : "#ffffff");
+    meta.setAttribute("content", isDark ? "#121216" : "#ffffff");
   }, [isDark]);
 
   return <StatusBar style={isDark ? "light" : "dark"} />;
@@ -133,9 +135,11 @@ function SentryUserSync() {
 
 function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Fraunces_400Regular,
-    Fraunces_600SemiBold,
-    Fraunces_700Bold,
+    Manrope_400Regular,
+    Manrope_500Medium,
+    Manrope_600SemiBold,
+    Manrope_700Bold,
+    Manrope_800ExtraBold,
   });
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
 

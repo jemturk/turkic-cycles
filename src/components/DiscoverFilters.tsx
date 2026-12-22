@@ -29,7 +29,7 @@ export function DiscoverFiltersButton({ filtersHref, iconColor }: { filtersHref:
       <Ionicons
         name="options-outline"
         size={24}
-        color={iconColor ?? (colorScheme === "dark" ? "#F5F1EE" : "#2B2320")}
+        color={iconColor ?? (colorScheme === "dark" ? "#F3F3F5" : "#202126")}
       />
       {filtered ? (
         <View className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-accent-500 dark:border-ink-800" />
@@ -51,7 +51,7 @@ export function DiscoverFiltersChip({ filtersHref }: { filtersHref: Href }) {
       onPress={() => router.push(filtersHref)}
       className="h-10 flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
     >
-      <Ionicons name="options-outline" size={16} color="#127A87" />
+      <Ionicons name="options-outline" size={16} color="#0D7A52" />
       <Text className="text-sm text-ink-900 dark:text-ink-50">{t("discover.filters")}</Text>
       {filtered ? <View className="h-2 w-2 rounded-full bg-accent-500" /> : null}
     </Pressable>

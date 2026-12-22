@@ -59,7 +59,7 @@ function RequiredUpdate() {
       className="items-center justify-center gap-5 bg-primary-50 px-8 dark:bg-ink-950"
     >
       <View className="h-20 w-20 items-center justify-center rounded-full bg-white dark:bg-ink-800">
-        <Ionicons name="arrow-up-circle-outline" size={40} color="#127A87" />
+        <Ionicons name="arrow-up-circle-outline" size={40} color="#0D7A52" />
       </View>
       <Text className="text-center font-display text-2xl text-ink-900 dark:text-ink-50">
         {t("appUpdate.requiredTitle")}

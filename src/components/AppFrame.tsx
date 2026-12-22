@@ -30,7 +30,7 @@ function BrandPanel() {
         {FEATURES.map(({ icon, titleKey }) => (
           <View key={titleKey} className="flex-row items-center gap-3">
             <View className="h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-ink-800">
-              <Ionicons name={icon} size={20} color="#127A87" />
+              <Ionicons name={icon} size={20} color="#0D7A52" />
             </View>
             <Text className="text-base font-medium text-ink-900 dark:text-ink-50">{t(titleKey)}</Text>
           </View>

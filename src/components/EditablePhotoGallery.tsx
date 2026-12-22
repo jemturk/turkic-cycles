@@ -365,7 +365,7 @@ export function EditablePhotoGallery({ userId, photos }: { userId: string; photo
             className="absolute items-center justify-center rounded-xl border-2 border-dashed border-primary-500/50 dark:border-ink-600"
             style={{ ...slotPosition(0, tileSize), width: tileSize, height: tileSize }}
           >
-            <Ionicons name="add" size={28} color="#127A87" />
+            <Ionicons name="add" size={28} color="#0D7A52" />
             <CoverTag />
           </Pressable>
         ) : null}
@@ -397,12 +397,12 @@ export function EditablePhotoGallery({ userId, photos }: { userId: string; photo
             className="absolute items-center justify-center rounded-xl border-2 border-dashed border-primary-100 dark:border-ink-600"
             style={{ ...slotPosition(slots.length, tileSize), width: tileSize, height: tileSize }}
           >
-            <Ionicons name="add" size={28} color="#127A87" />
+            <Ionicons name="add" size={28} color="#0D7A52" />
           </Pressable>
         ) : null}
       </View>
       <View className="flex-row gap-1.5">
-        <Ionicons name="information-circle-outline" size={16} color="#127A87" />
+        <Ionicons name="information-circle-outline" size={16} color="#0D7A52" />
         <Text className="flex-1 text-xs text-ink-700 dark:text-ink-200">{note}</Text>
       </View>
 

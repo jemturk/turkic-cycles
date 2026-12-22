@@ -45,8 +45,8 @@ export function ConnectionFeedbackPrompt({
 
   return (
     <View
-      className={`gap-2 bg-gold-100/70 dark:bg-ink-800 ${
-        wide ? "border-t border-[#F3E3D2] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-3"
+      className={`gap-2 bg-citron-300 dark:bg-ink-800 ${
+        wide ? "border-t border-[#E8E6E0] px-6 py-3 dark:border-ink-700" : "mx-4 mt-2 rounded-2xl px-4 py-3"
       }`}
     >
       <View className="flex-row items-center gap-2">

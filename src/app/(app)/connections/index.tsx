@@ -3,8 +3,9 @@ import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { Text } from "@/components/Text";
 import { EmptyState } from "@/components/EmptyState";
+import { BackHeader } from "@/components/design";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
@@ -118,7 +119,7 @@ function PersonCard({
             className="absolute right-3 top-3 h-[38px] w-[38px] items-center justify-center rounded-full bg-white/70 web:hover:bg-white dark:bg-ink-800/70 dark:web:hover:bg-ink-800"
             style={{ shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.15, shadowRadius: 6 }}
           >
-            <Ionicons name="chatbubble-outline" size={18} color="#127A87" />
+            <Ionicons name="chatbubble-outline" size={18} color="#0D7A52" />
             {unreadCount ? (
               <View className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-accent-500" />
             ) : null}
@@ -250,7 +251,7 @@ function DesktopTabs({
               selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
             }`}
           >
-            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#127A87"} />
+            <Ionicons name={tab.icon} size={16} color={selected ? "#FFFFFF" : "#0D7A52"} />
             <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
               {tab.label}
             </Text>
@@ -288,8 +289,14 @@ export default function Connections() {
   // tab drives the pill; contentTab, what's shown below it, catches up once the pill
   // has finished moving. Building a long grid of photo cards (Saved) in the same
   // frames as the animation made it stutter on Android.
-  const [tab, setTab] = useState<Tab>("matched");
-  const [contentTab, setContentTab] = useState<Tab>("matched");
+  // Connections is no longer a tab; it's opened from Inbox (new, likes) and Discover
+  // (saved) with ?tab=, so it starts on the bucket the caller asked for.
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const initialTab: Tab = (["matched", "connected", "saved", "likes"] as const).includes(params.tab as Tab)
+    ? (params.tab as Tab)
+    : "matched";
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [contentTab, setContentTab] = useState<Tab>(initialTab);
   const contentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (contentTimer.current) clearTimeout(contentTimer.current);
@@ -392,6 +399,7 @@ export default function Connections() {
   // it here too left a gap under the tab strip on phones.
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
+      {wide ? null : <BackHeader label={t("tabs.connections")} />}
       <RefreshableScrollView
         refreshing={
           isRefetchingMatched || isRefetchingConnected || isRefetchingSaved || isRefetchingLikesCount || isRefetchingLikes
@@ -419,7 +427,7 @@ export default function Connections() {
                     onPress={() => openSearch(true)}
                     className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
                   >
-                    <Ionicons name="search-outline" size={16} color="#8A7C76" />
+                    <Ionicons name="search-outline" size={16} color="#8A8B94" />
                     <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
                   </Pressable>
                 </View>
@@ -437,7 +445,7 @@ export default function Connections() {
                           className="items-center justify-center rounded-2xl border border-primary-100 dark:border-ink-700 bg-primary-100 dark:bg-ink-800"
                           style={{ width: cardWidth, height: cardWidth }}
                         >
-                          <Ionicons name="heart" size={32} color="#127A87" />
+                          <Ionicons name="heart" size={32} color="#0D7A52" />
                         </View>
                       ))}
                     </View>

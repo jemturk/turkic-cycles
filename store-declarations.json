@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "Bundled font; UI only, no data collection",
+    "@expo-google-fonts/manrope": "Bundled font; UI only, no data collection",
     "@expo/vector-icons": "Bundled icons; UI only, no data collection",
     "@hookform/resolvers": "Form validation; UI only, no data collection",
     "@react-native-async-storage/async-storage": "On-device storage (session, settings); nothing leaves the phone",
@@ -121,6 +122,18 @@
       "joined_at",
       "role",
       "user_id"
+    ],
+    "circle_post_reads": [
+      "circle_id",
+      "read_at",
+      "user_id"
+    ],
+    "circle_posts": [
+      "author_id",
+      "body",
+      "circle_id",
+      "created_at",
+      "id"
     ],
     "circles": [
       "city",

@@ -21,7 +21,7 @@ import { CircleMenu } from "@/components/CircleMenu";
 import { useCanHost } from "@/hooks/useCanHost";
 import { useSession } from "@/hooks/useSession";
 import { CIRCLE_TOPIC_COLORS, CIRCLE_TOPIC_ICONS, type CircleTopic } from "@/constants/circles";
-import { CircleHeader, CirclePageSkeleton } from "@/components/CircleHeader";
+import { CirclePageSkeleton } from "@/components/CircleHeader";
 import { RefreshableScrollView } from "@/components/RefreshableScrollView";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { goUp } from "@/lib/goUp";
@@ -29,6 +29,7 @@ import { CARD_SHADOW } from "@/theme/surfaces";
 import { confirmAlert, showAlert } from "@/lib/alert";
 import { Bone, EventCardsSkeleton, RowsSkeleton, SkeletonPulse } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
+import { BackHeader, PRIMARY, DateTile, Headline, Hero, PrimaryButton } from "@/components/design";
 
 type Tab = "upcoming" | "past";
 
@@ -215,6 +216,16 @@ export default function CircleEvents() {
               <Ionicons name="chevron-forward" size={16} className="text-ink-700 dark:text-ink-200" />
             </Pressable>
           </View>
+          {isJoined ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(`/(app)/chat/circle/${circleId}`, { withAnchor: true })}
+              className="h-11 flex-row items-center justify-center gap-1.5 rounded-full border border-primary-100 bg-white px-5 web:hover:bg-primary-100 dark:border-ink-700 dark:bg-ink-800"
+            >
+              <Ionicons name="megaphone-outline" size={18} color={PRIMARY} />
+              <Text className="text-[15px] font-semibold text-primary-500 dark:text-primary-400">{t("circles.announcements")}</Text>
+            </Pressable>
+          ) : null}
           {canAddEvent ? (
             <Pressable
               accessibilityRole="button"
@@ -343,45 +354,38 @@ export default function CircleEvents() {
     );
   }
 
+  // Phone (manrope-blue): a slim back header, the circle's hero (its people on its
+  // colour), a big name, where and how many in Cobalt, the description, Upcoming /
+  // Past / Members as wide chips, the events, and Join this circle at the foot.
+  const members = <CircleFaces circleId={circleId} topic={topic} />;
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
-      <CircleHeader
-        name={circle.name}
-        topic={topic}
-        onBack={goBack}
-        right={menu}
-        onPressSubtitle={openMembers}
-        // The details live in the header now; the description stays on the page.
-        subtitle={[
-          t("circles.membersCount", { count: circle.member_count }),
-          [circle.city, circle.state].filter(Boolean).join(", "),
-        ]
-          .filter(Boolean)
-          .join(" · ")}
-      />
+      <BackHeader label={t("design.yourCircles")} onBack={goBack} right={menu} />
 
       <RefreshableScrollView
         refreshing={isRefetching}
         onRefresh={refetch}
-        className="flex-1 px-6 pt-4"
-        contentContainerClassName="gap-4 pb-10"
+        className="flex-1"
+        contentContainerClassName="gap-4 px-5 pb-10 pt-2"
       >
-        {circle.description ? (
-          <Text className="text-base text-ink-700 dark:text-ink-200">{circle.description}</Text>
-        ) : null}
+        {members}
 
-        {canAddEvent ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push(`/(app)/circles/${circleId}/events/new`, { withAnchor: true })}
-            className="h-11 flex-row items-center justify-center gap-1.5 rounded-2xl bg-primary-500"
-          >
-            <Ionicons name="add" size={18} color="#FFFFFF" />
-            <Text className="text-[15px] font-semibold text-white">{t("circles.addEvent")}</Text>
+        <View className="gap-2">
+          <Headline>{circle.name}</Headline>
+          <Pressable onPress={openMembers} accessibilityRole="button" className="flex-row items-center gap-1.5 self-start">
+            <Ionicons name="location-outline" size={16} color={PRIMARY} />
+            <Text className="text-sm font-bold text-primary-500 dark:text-primary-400">
+              {[[circle.city, circle.state].filter(Boolean).join(", "), t("circles.membersCount", { count: circle.member_count })]
+                .filter(Boolean)
+                .join(" · ")}
+            </Text>
           </Pressable>
+        </View>
+
+        {circle.description ? (
+          <Text className="text-base leading-6 text-ink-400 dark:text-ink-300">{circle.description}</Text>
         ) : null}
 
-        {/* Upcoming / Past as chips, as on desktop. */}
         <View className="flex-row gap-2">
           {(["upcoming", "past"] as const).map((value) => {
             const selected = tab === value;
@@ -392,20 +396,49 @@ export default function CircleEvents() {
                 accessibilityRole="button"
                 aria-pressed={selected}
                 onPress={() => setTab(value)}
-                className={`h-9 flex-row items-center gap-2 rounded-full px-4 ${
-                  selected ? "bg-primary-500" : "border border-primary-100 bg-white dark:border-ink-700 dark:bg-ink-800"
+                className={`h-11 flex-1 flex-row items-center justify-center gap-1.5 rounded-full ${
+                  selected ? "bg-primary-500" : "bg-white dark:bg-ink-800"
                 }`}
               >
-                <Text className={`text-sm ${selected ? "font-semibold text-white" : "text-ink-900 dark:text-ink-50"}`}>
+                <Text className={`text-sm font-bold ${selected ? "text-white" : "text-ink-900 dark:text-ink-50"}`}>
                   {t(`circles.${value}`)}
                 </Text>
                 {count > 0 ? (
-                  <Text className={`text-xs ${selected ? "text-white/85" : "text-ink-400 dark:text-ink-300"}`}>{count}</Text>
+                  <Text className={`text-sm font-bold ${selected ? "text-white/80" : "text-ink-400 dark:text-ink-300"}`}>{count}</Text>
                 ) : null}
               </Pressable>
             );
           })}
+          <Pressable
+            accessibilityRole="button"
+            onPress={openMembers}
+            className="h-11 flex-1 items-center justify-center rounded-full bg-white dark:bg-ink-800"
+          >
+            <Text className="text-sm font-bold text-ink-900 dark:text-ink-50">{t("circles.members")}</Text>
+          </Pressable>
         </View>
+
+        {isJoined ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push(`/(app)/chat/circle/${circleId}`, { withAnchor: true })}
+            className="h-12 flex-row items-center justify-center gap-1.5 rounded-2xl bg-primary-100 dark:bg-ink-800"
+          >
+            <Ionicons name="megaphone-outline" size={18} color={PRIMARY} />
+            <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("circles.announcements")}</Text>
+          </Pressable>
+        ) : null}
+
+        {canAddEvent ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push(`/(app)/circles/${circleId}/events/new`, { withAnchor: true })}
+            className="h-12 flex-row items-center justify-center gap-1.5 rounded-2xl bg-primary-100 dark:bg-ink-800"
+          >
+            <Ionicons name="add" size={18} color={PRIMARY} />
+            <Text className="text-[15px] font-bold text-primary-500 dark:text-primary-400">{t("circles.addEvent")}</Text>
+          </Pressable>
+        ) : null}
 
         {events ? null : <RowsSkeleton rows={3} avatar={48} />}
 
@@ -415,43 +448,50 @@ export default function CircleEvents() {
           </Text>
         ) : null}
 
-        {/* Event cards with a date tile in the circle's topic colors, as on desktop. */}
         {shown.map((event) => {
           const startsAt = new Date(event.starts_at);
           const going = goingLine(event);
-          const colors = CIRCLE_TOPIC_COLORS[topic];
           return (
             <Pressable
               key={event.id}
               onPress={() => router.push(`/(app)/circles/${circleId}/events/${event.id}`, { withAnchor: true })}
-              className="flex-row items-center gap-4 rounded-[22px] bg-white p-4 dark:bg-ink-800"
+              className="flex-row items-center gap-4 rounded-[20px] bg-white p-3 dark:bg-ink-800"
               style={CARD_SHADOW}
             >
-              <View className={`h-[60px] w-14 items-center justify-center rounded-xl ${colors.bg}`}>
-                <Text className="text-[11px] font-bold uppercase tracking-wider" style={{ color: colors.fg }}>
-                  {format(startsAt, "MMM")}
-                </Text>
-                <Text className="text-2xl font-bold" style={{ color: colors.fg }}>
-                  {format(startsAt, "d")}
-                </Text>
-              </View>
+              <DateTile month={format(startsAt, "MMM")} day={format(startsAt, "d")} />
               <View className="flex-1 gap-0.5">
-                <Text className="font-display text-lg text-ink-900 dark:text-ink-50" numberOfLines={1}>
+                <Text className="text-base font-bold text-ink-900 dark:text-ink-50" numberOfLines={1}>
                   {event.title}
                 </Text>
-                <Text className="text-sm text-ink-700 dark:text-ink-200">{format(startsAt, "EEE · h:mm a")}</Text>
+                <Text className="text-[13px] text-ink-700 dark:text-ink-200">{format(startsAt, "EEE · h:mm a")}</Text>
                 {event.location ? (
-                  <Text className="text-sm text-ink-400 dark:text-ink-300" numberOfLines={1}>
+                  <Text className="text-[13px] text-ink-400 dark:text-ink-300" numberOfLines={1}>
                     {event.location}
                   </Text>
                 ) : null}
-                {going ? <Text className="text-xs font-medium text-primary-600">{going}</Text> : null}
+                {going ? <Text className="text-xs font-bold text-primary-500 dark:text-primary-400">{going}</Text> : null}
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#A99C95" />
             </Pressable>
           );
         })}
       </RefreshableScrollView>
+
+      {isJoined ? null : (
+        <View className="px-5 pb-3 pt-2">
+          <PrimaryButton
+            label={t("circles.joinCircle")}
+            disabled={joinCircle.isPending}
+            onPress={() => joinCircle.mutate(circleId)}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
+}
+
+// The circle's hero: a few of its members on its colour, with its topic as a chip.
+function CircleFaces({ circleId, topic }: { circleId: string; topic: CircleTopic }) {
+  const { t } = useTranslation();
+  const { data: members } = useCircleMembers(circleId, 5);
+  return <Hero topic={topic} faces={members} chip={t(`constants.circleTopics.${topic}`)} height={180} />;
 }

@@ -51,7 +51,7 @@ export function ExpandingTabs<T extends string>({ tabs, value, onChange }: Expan
   const { colorScheme } = useColorScheme();
   // Icon colors as props, not classNames: the className didn't follow selection
   // changes on web, leaving the selected icon dark on the teal pill.
-  const iconColor = colorScheme === "dark" ? "#C9BFB9" : "#4A3F3A"; // ink-200 / ink-700
+  const iconColor = colorScheme === "dark" ? "#C8C9D0" : "#44454D"; // ink-200 / ink-700
   const [trackWidth, setTrackWidth] = useState(0);
   const expandedWidth = Math.max(trackWidth - TRACK_INSET - COLLAPSED_WIDTH * (tabs.length - 1), COLLAPSED_WIDTH);
 

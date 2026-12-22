@@ -18,7 +18,7 @@ import { supabase } from "@/api/client";
 
 // The tabs that get a sidebar entry, in order -- the others in (app)/_layout.tsx
 // (user, me, plus, report) are routes with no tab button (NO_TAB_BUTTON in (app)/_layout.tsx).
-const SIDEBAR_TABS = ["circles", "connections", "discover", "chat", "settings"];
+const SIDEBAR_TABS = ["circles", "discover", "events", "chat", "settings"];
 
 export const SIDEBAR_WIDTH = 260;
 // Collapsed: an icon rail.
@@ -53,7 +53,7 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
   const toggle = useSidebar((s) => s.toggle);
   const width = useSidebarWidth();
   const focusedName = state.routes[state.index]?.name;
-  const iconColor = isDark ? "#C9BFB9" : "#4A3F3A";
+  const iconColor = isDark ? "#C8C9D0" : "#44454D";
   const [hovered, setHovered] = useState(false);
   const [handleFocused, setHandleFocused] = useState(false);
   const showHandle = hovered || handleFocused;
@@ -119,7 +119,7 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
         .map((route) => {
           const { options } = descriptors[route.key];
           const focused = route.name === focusedName;
-          const color = focused ? "#127A87" : iconColor;
+          const color = focused ? "#0D7A52" : iconColor;
           const badge = route.name === "chat" && unread > 0 ? formatCount(unread) : null;
 
           function onPress() {
@@ -193,7 +193,7 @@ export function DesktopSidebar({ state, descriptors, emitter, navigateToTab }: B
             }}
             className="h-10 w-10 items-center justify-center rounded-xl web:hover:bg-teal-50 dark:web:hover:bg-ink-700"
           >
-            <Ionicons name="log-out-outline" size={22} color="#6F948F" />
+            <Ionicons name="log-out-outline" size={22} color="#6B6C75" />
           </Pressable>
         )}
       </View>

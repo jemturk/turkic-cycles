@@ -40,6 +40,7 @@ export default function ChatLayout() {
             <ChatThreadList
               activeMatchId={matchId}
               onOpen={(id) => router.replace(`/(app)/chat/${id}`, { withAnchor: true })}
+              onOpenCircle={(id) => router.replace(`/(app)/chat/circle/${id}`, { withAnchor: true })}
               compact
               className="flex-1"
             />
@@ -48,6 +49,7 @@ export default function ChatLayout() {
             <Stack screenOptions={stackScreenOptions}>
               <Stack.Screen name="index" />
               <Stack.Screen name="[matchId]" options={{ animation: "none" }} />
+              <Stack.Screen name="circle/[circleId]" options={{ animation: "none" }} />
             </Stack>
           </View>
         </View>
@@ -59,6 +61,7 @@ export default function ChatLayout() {
     <Stack screenOptions={stackScreenOptions}>
       <Stack.Screen name="index" options={{ headerShown: true, title: t("tabs.chat") }} />
       <Stack.Screen name="[matchId]" />
+      <Stack.Screen name="circle/[circleId]" />
     </Stack>
   );
 }

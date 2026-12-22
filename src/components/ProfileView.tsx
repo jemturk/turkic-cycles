@@ -15,10 +15,12 @@ import { EditablePhotoGallery } from "@/components/EditablePhotoGallery";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { COVER_POSITION } from "@/api/gallery";
 import { useWideLayout } from "@/hooks/useWideLayout";
-import { TAG_TONES, type TagToneName } from "@/constants/tagTones";
+import { type TagToneName } from "@/constants/tagTones";
+import { CitronChip, Headline, SectionLabel, Tag } from "@/components/design";
+import { Image } from "expo-image";
 import { OwnPhotos } from "@/components/OwnPhotos";
 import { DesktopPersonCard } from "@/components/DesktopPersonCard";
-import { CARD_SHADOW } from "@/theme/surfaces";
+import { CARD_SHADOW, PHOTO_FADE_MS } from "@/theme/surfaces";
 import { MyDiscoverCardModal } from "@/components/MyDiscoverCardModal";
 
 // `namespace` looks up each value's display label under constants.<namespace>.<value>;
@@ -37,14 +39,10 @@ function TagRow({
   if (!values || values.length === 0) return null;
   return (
     <View className="gap-2">
-      <Text className="text-sm font-medium text-ink-700 dark:text-ink-200">{label}</Text>
+      <SectionLabel>{label}</SectionLabel>
       <View className="flex-row flex-wrap gap-2">
         {values.map((value) => (
-          <View key={value} className={`rounded-full px-3 py-1.5 dark:bg-ink-700 ${TAG_TONES[namespace].bg}`}>
-            <Text className={`text-xs font-medium dark:text-ink-50 ${TAG_TONES[namespace].text}`}>
-              {t(`constants.${namespace}.${value}`, { defaultValue: value })}
-            </Text>
-          </View>
+          <Tag key={value} label={t(`constants.${namespace}.${value}`, { defaultValue: value })} />
         ))}
       </View>
     </View>
@@ -254,6 +252,75 @@ export function ProfileView({
           {details}
           {gallery}
         </View>
+      </View>
+    );
+  }
+
+  if (!ownUserId) {
+    const heroUri = cover ?? avatarUrl;
+    const openTo = (connectionTypes ?? []).map((type) => t(`constants.connectionTypes.${type}`));
+    return (
+      <View className="gap-4">
+        <Pressable
+          disabled={!heroUri}
+          accessibilityRole="imagebutton"
+          accessibilityLabel={t("gallery.viewProfilePicture")}
+          onPress={() => setAvatarOpen(true)}
+          className="overflow-hidden rounded-[24px] bg-primary-100 dark:bg-ink-800"
+          style={{ height: 230 }}
+        >
+          {heroUri ? (
+            <Image
+              source={{ uri: heroUri }}
+              contentFit="cover"
+              transition={PHOTO_FADE_MS}
+              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+              accessibilityIgnoresInvertColors
+            />
+          ) : (
+            <View className="flex-1 items-center justify-center">
+              <Avatar uri={null} name={nameLabel} size={110} />
+            </View>
+          )}
+          {verificationStatus === "verified" ? (
+            <View className="absolute bottom-4 right-4">
+              <CitronChip label={t("design.idVerified")} icon="checkmark" />
+            </View>
+          ) : null}
+        </Pressable>
+        {heroUri ? (
+          <PhotoViewer uris={[heroUri]} index={avatarOpen ? 0 : null} onChangeIndex={() => {}} onClose={() => setAvatarOpen(false)} />
+        ) : null}
+
+        <View className="gap-1">
+          <Headline size="md">{age ? `${nameLabel}, ${age}` : nameLabel}</Headline>
+          <Text className="text-sm text-ink-400 dark:text-ink-300">
+            {[location || null, profile?.occupation || null].filter(Boolean).join(" · ")}
+          </Text>
+        </View>
+
+        {profile?.bio ? (
+          <View className="rounded-[20px] bg-primary-100 p-4 dark:bg-ink-800">
+            <Text className="text-[17px] leading-6 text-ink-900 dark:text-ink-50">{profile.bio}</Text>
+          </View>
+        ) : null}
+
+        {openTo.length > 0 ? (
+          <View className="gap-2">
+            <SectionLabel>{t("design.openTo")}</SectionLabel>
+            <View className="flex-row flex-wrap gap-2">
+              {openTo.map((label) => (
+                <Tag key={label} label={label} />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        <TagRow label={t("profile.languages")} values={profile?.languages} namespace="languages" />
+        <TagRow label={t("profile.interests")} values={profile?.interests} namespace="interests" />
+        <TagRow label={t("profile.hobbies")} values={profile?.hobbies} namespace="hobbies" />
+        <TagRow label={t("profile.travelStyle")} values={profile?.travel_style} namespace="travelStyles" />
+        <TagRow label={t("profile.originCountries")} values={originCountries} namespace="originCountries" />
+        {gallery}
       </View>
     );
   }

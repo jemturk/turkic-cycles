@@ -37,7 +37,7 @@ export default function Index() {
   if (sessionLoading || (session && profileLoading) || (!session && returning === null)) {
     return (
       <View className="flex-1 items-center justify-center bg-primary-50 dark:bg-ink-950">
-        <ActivityIndicator color="#127A87" />
+        <ActivityIndicator color="#0D7A52" />
       </View>
     );
   }

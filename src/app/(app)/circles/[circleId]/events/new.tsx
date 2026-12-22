@@ -71,7 +71,7 @@ export default function NewCircleEvent() {
         </View>
 
         {roleLoading || hostLoading ? (
-          <ActivityIndicator color="#127A87" />
+          <ActivityIndicator color="#0D7A52" />
         ) : !isOrganizer ? (
           <Text className="text-base text-ink-700 dark:text-ink-200">{t("circles.organizersOnly")}</Text>
         ) : !canHost ? (

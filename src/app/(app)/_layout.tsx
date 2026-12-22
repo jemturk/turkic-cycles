@@ -39,9 +39,10 @@ const NO_TAB_BUTTON = { tabBarButton: () => null, tabBarItemStyle: { display: "n
 
 const TAB_ICONS: Record<string, { active: keyof typeof Ionicons.glyphMap; inactive: keyof typeof Ionicons.glyphMap }> = {
   discover: { active: "sparkles", inactive: "sparkles-outline" },
-  connections: { active: "people", inactive: "people-outline" },
+  events: { active: "calendar", inactive: "calendar-outline" },
   chat: { active: "chatbubble", inactive: "chatbubble-outline" },
-  settings: { active: "settings", inactive: "settings-outline" },
+  // The "You" tab -- a person, not a gear, since it's your space, not just settings.
+  settings: { active: "person", inactive: "person-outline" },
 };
 
 // Circles' icon on the bottom bar is the app logo, in its own colors rather than the
@@ -74,7 +75,7 @@ export default function AppTabsLayout() {
     const slack = Math.max(0, windowWidth - sidebarWidth - maxWidth);
     return {
       sceneStyle: {
-        backgroundColor: isDark ? "#171310" : "#FEF6EC",
+        backgroundColor: isDark ? "#121216" : "#F6F5F1",
         paddingLeft: align === "center" ? slack / 2 : 0,
         paddingRight: align === "center" ? slack / 2 : slack,
       },
@@ -113,7 +114,7 @@ export default function AppTabsLayout() {
   // What shows past the tab bar's rounded corners: an open conversation's lighter
   // cream (chat/[matchId].tsx), else the page color.
   const inConversation = /^\/chat\/[^/]+/.test(pathname);
-  const cornerColor = inConversation ? (isDark ? "#2B2320" : "#FFFAF4") : isDark ? "#171310" : "#FEF6EC";
+  const cornerColor = inConversation ? (isDark ? "#202126" : "#FBFAF7") : isDark ? "#121216" : "#F6F5F1";
   const coverMissing = hasCover === false;
   useEffect(() => {
     if (coverMissing && pathname !== COVER_SETUP_PATH) router.replace("/(app)/me");
@@ -142,10 +143,13 @@ export default function AppTabsLayout() {
                 ...wideScene(WIDE_SCENE_MAX_WIDTH),
               }
             : null),
-          tabBarActiveTintColor: "#127A87",
-          tabBarInactiveTintColor: isDark ? "#8A7C76" : "#A99C95",
-          // Icons only; each tab's title still reaches screen readers as its label.
-          tabBarShowLabel: false,
+          // Light: emerald-500 on the white bar. Dark: emerald-400, so the active
+          // icon/label reads on the dark-emerald pill and the dark bar.
+          tabBarActiveTintColor: isDark ? "#3DBB89" : "#0D7A52",
+          tabBarInactiveTintColor: isDark ? "#8A8B94" : "#A0A1AA",
+          // A short label under each icon, the selected one in an emerald-tint pill.
+          tabBarShowLabel: true,
+          tabBarLabelStyle: { fontFamily: "Manrope_600SemiBold", fontSize: 11, marginTop: 2 },
           // Otherwise Android pushes the tab bar up on top of the keyboard while
           // typing (in Chat, Edit profile, ...), eating into the visible form.
           tabBarHideOnKeyboard: true,
@@ -154,7 +158,7 @@ export default function AppTabsLayout() {
           // outside the rounded corners showed whatever was behind the bar -- the
           // page cream -- which notched the lighter cream of a conversation.
           tabBarStyle: {
-            height: 54 + insets.bottom,
+            height: 64 + insets.bottom,
             paddingBottom: insets.bottom + 6,
             paddingTop: 6,
             // Inline styles, not classNames -- React Navigation's tabBarStyle isn't
@@ -167,15 +171,9 @@ export default function AppTabsLayout() {
             <View
               style={{
                 flex: 1,
-                backgroundColor: isDark ? "#352C27" : "#FFFFFF",
-                borderTopLeftRadius: 24,
-                borderTopRightRadius: 24,
-                // Same soft shadow as AppHeader's bottom edge, cast upward instead.
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: -2 },
-                shadowOpacity: 0.08,
-                shadowRadius: 12,
-                elevation: 3,
+                backgroundColor: isDark ? "#2A2B31" : "#FFFFFF",
+                borderTopWidth: 1,
+                borderTopColor: isDark ? "#2A2B31" : "#ECEBE6",
               }}
             />
           ),
@@ -185,14 +183,22 @@ export default function AppTabsLayout() {
               // plain icon like the other sections.
               if (wide) return <CirclesIcon focused={focused} color={color} size={size} />;
               return (
-                <View style={{ opacity: focused ? 1 : 0.45 }}>
-                  <AppMark size={LOGO_ICON_SIZE} />
+                <View
+                  className="items-center justify-center rounded-full"
+                  style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#123D2C" : "#D6EEDF") : "transparent" }}
+                >
+                  <View style={{ opacity: focused ? 1 : 0.45 }}>
+                    <AppMark size={LOGO_ICON_SIZE - 6} />
+                  </View>
                 </View>
               );
             }
             const icons = TAB_ICONS[route.name] ?? { active: "ellipse", inactive: "ellipse-outline" };
             return (
-              <View className="items-center justify-center" style={{ width: 40, height: 28 }}>
+              <View
+                className="items-center justify-center rounded-full"
+                style={{ width: 52, height: 30, backgroundColor: focused ? (isDark ? "#123D2C" : "#D6EEDF") : "transparent" }}
+              >
                 <Ionicons name={focused ? icons.active : icons.inactive} size={size - 2} color={typeof color === "string" ? color : undefined} />
               </View>
             );
@@ -208,12 +214,12 @@ export default function AppTabsLayout() {
           options={{ title: t("tabs.circles"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         <Tabs.Screen
-          name="connections"
-          options={{ title: t("tabs.connections"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
-        />
-        <Tabs.Screen
           name="discover"
           options={{ title: t("tabs.discover"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
+        />
+        <Tabs.Screen
+          name="events"
+          options={{ title: t("tabs.events"), ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         <Tabs.Screen
           name="chat"
@@ -223,12 +229,19 @@ export default function AppTabsLayout() {
             // Unread messages across every conversation, in the coral pill the chat
             // list uses; none when all are read.
             tabBarBadge: unread > 0 ? (unread > 99 ? "99+" : unread) : undefined,
-            tabBarBadgeStyle: { backgroundColor: "#C1440E", color: "#FFFFFF", fontSize: 11, fontWeight: "700" },
+            tabBarBadgeStyle: { backgroundColor: "#E5482B", color: "#FFFFFF", fontSize: 11, fontWeight: "700" },
           }}
         />
         <Tabs.Screen
           name="settings"
           options={{ title: t("tabs.settings"), ...(wide ? wideScene(WIDE_SETTINGS_SCENE_MAX_WIDTH, "start") : null) }}
+        />
+        {/* Connections is no longer a tab -- its buckets moved to Inbox (new matches,
+            who likes you) and Discover (saved). Kept reachable via router.push with a
+            ?tab= param (connections/index reads it). */}
+        <Tabs.Screen
+          name="connections"
+          options={{ ...NO_TAB_BUTTON, ...(wide ? wideScene(WIDE_GRID_SCENE_MAX_WIDTH, "start") : null) }}
         />
         {/* Viewing someone else's profile from Circles/Connections/Chat -- kept in its
             own directory (see user/_layout.tsx) rather than alongside your own profile

@@ -1,7 +1,7 @@
 import { Children, useState, type ReactNode } from "react";
-import { Pressable, ScrollView, Switch, View } from "react-native";
+import { Modal, Pressable, ScrollView, Switch, View } from "react-native";
 import { Text } from "@/components/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -32,6 +32,7 @@ import { useOnboardingStore } from "@/stores/onboarding";
 import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Avatar } from "@/components/Avatar";
+import { Headline } from "@/components/design";
 import { useWideLayout } from "@/hooks/useWideLayout";
 import { showAlert } from "@/lib/alert";
 import { CARD_SHADOW } from "@/theme/surfaces";
@@ -58,12 +59,14 @@ function RowIcon({ icon, danger = false, solid = false }: { icon: IconName; dang
   );
 }
 
-// A standalone card row (the phone's profile row). Settings rows instead sit inside
-// their section's card (Section), which draws the dividers, on phones and desktop.
-const ROW_CLASS =
-  "flex-row items-center justify-between gap-3 rounded-[22px] bg-white dark:bg-ink-800 px-4 py-3";
-const SECTION_ROW_CLASS = "flex-row items-center justify-between gap-3 px-4 py-3";
+// Rows sit inside their section's white card (Section draws the dividers). Phone has
+// no leading icon tile -- just the label, value and chevron -- as in the Figma.
+const SECTION_ROW_CLASS = "flex-row items-center justify-between gap-3 px-4 py-3.5";
 const WIDE_ROW_CLASS = "flex-row items-center justify-between gap-3 px-5 py-3.5";
+
+// UI language endonyms, shown as each drill-in row's current value and in its sheet.
+const LANGUAGE_NAMES: Record<string, string> = { en: "English", tr: "Türkçe", ru: "Русский", de: "Deutsch" };
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // One setting: icon, label (and an optional hint behind an (i) beside it), then either a value
 // and a › for rows that open a page (onPress), or a control (`right`). `iconOnly`
@@ -92,7 +95,8 @@ function Row({
 }) {
   const { t } = useTranslation();
   const wide = useWideLayout();
-  const showLabel = wide || !iconOnly;
+  // Phone has no icon tile, so the label always shows there; desktop keeps iconOnly.
+  const showLabel = !wide || !iconOnly;
   const className = `${wide ? WIDE_ROW_CLASS : SECTION_ROW_CLASS} ${onPress ? "web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700" : ""}`;
   const content = (
     <>
@@ -101,11 +105,11 @@ function Row({
         accessible={!showLabel}
         accessibilityLabel={showLabel ? undefined : label}
       >
-        <RowIcon icon={icon} danger={danger} solid={solid} />
+        {wide ? <RowIcon icon={icon} danger={danger} solid={solid} /> : null}
         {showLabel ? (
           <View className="flex-1">
             <View className="flex-row flex-wrap items-center gap-1.5">
-              <Text className={`text-base ${danger ? "text-accent-600" : "text-ink-900 dark:text-ink-50"}`}>{label}</Text>
+              <Text className={`text-base font-bold ${danger ? "text-accent-600" : "text-ink-900 dark:text-ink-50"}`}>{label}</Text>
               {/* The explanation behind an (i), so the row stays one line next to its control. */}
               {hint ? (
                 <Pressable
@@ -115,7 +119,7 @@ function Row({
                   hitSlop={10}
                   onPress={() => showAlert(label, hint)}
                 >
-                  <Ionicons name="information-circle-outline" size={18} color="#A99C95" />
+                  <Ionicons name="information-circle-outline" size={18} color="#A0A1AA" />
                 </Pressable>
               ) : null}
             </View>
@@ -126,7 +130,7 @@ function Row({
       {onPress ? (
         <View className="flex-row items-center gap-1.5">
           {value ? <Text className="text-sm text-ink-400 dark:text-ink-300">{value}</Text> : null}
-          <Ionicons name="chevron-forward" size={18} color="#A99C95" />
+          <Ionicons name="chevron-forward" size={18} color="#A0A1AA" />
         </View>
       ) : null}
     </>
@@ -145,15 +149,20 @@ function Row({
 function Section({ title, children }: { title?: string; children: ReactNode }) {
   const wide = useWideLayout();
   const rows = Children.toArray(children).map((child, index) => (
-    <View key={index} className={index > 0 ? "border-t border-[#F3E3D2] dark:border-ink-700" : undefined}>
+    <View key={index} className={index > 0 ? "border-t border-[#E8E6E0] dark:border-ink-700" : undefined}>
       {child}
     </View>
   ));
   if (!wide) {
     return (
-      <View className="gap-1.5">
-        {title ? <Text className="ml-1 mt-2 text-xs font-medium uppercase text-ink-400 dark:text-ink-300">{title}</Text> : null}
-        {/* The shadow on an outer layer: the card clips its rows to the corners. */}
+      <View>
+        {title ? (
+          <Text className="mb-1.5 ml-1 mt-3 text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-300">
+            {title}
+          </Text>
+        ) : null}
+        {/* Grouped in one white card with a hairline between rows (Figma "Your
+            space"); the shadow sits on an outer layer so the card clips its corners. */}
         <View className="rounded-[22px]" style={CARD_SHADOW}>
           <View className="overflow-hidden rounded-[22px] bg-white dark:bg-ink-800">{rows}</View>
         </View>
@@ -202,6 +211,93 @@ export default function Settings() {
   const [screenWidth, setScreenWidth] = useState(0);
 
   const location = [profile?.city, profile?.state].filter(Boolean).join(", ");
+  const insets = useSafeAreaInsets();
+
+  // The appearance rows (Language / Appearance / Text size) are drill-in rows: the
+  // row shows the current value and opens a sheet of choices (see pickerConfig).
+  const [picker, setPicker] = useState<"language" | "theme" | "textSize" | null>(null);
+  const locale = profile?.app_locale ?? "en";
+  const theme = profile?.theme_preference ?? "light";
+  const textSize = profile?.text_size ?? "default";
+
+  type Choice = { value: string; label: string; onSelect: () => void };
+  const pickerConfig: Record<"language" | "theme" | "textSize", { title: string; current: string; options: Choice[] }> = {
+    language: {
+      title: t("settings.language"),
+      current: locale,
+      options: (["en", "tr", "ru", "de"] as const).map((v) => ({
+        value: v,
+        label: LANGUAGE_NAMES[v],
+        onSelect: () => updateAppLocale.mutate(v),
+      })),
+    },
+    theme: {
+      title: t("settings.appearance"),
+      current: theme,
+      options: (["light", "dark"] as const).map((v) => ({
+        value: v,
+        label: t(`settings.${v}`),
+        onSelect: () => updateThemePreference.mutate(v),
+      })),
+    },
+    textSize: {
+      title: t("settings.textSize"),
+      current: textSize,
+      options: (["small", "default", "large"] as const).map((v) => ({
+        value: v,
+        label: t(`settings.textSize${cap(v)}`),
+        onSelect: () => updateTextSize.mutate(v),
+      })),
+    },
+  };
+  const activePicker = picker ? pickerConfig[picker] : null;
+
+  // One sheet, reused for all three rows -- a bottom sheet on a phone, a centred
+  // dialog on desktop web, matching EditableAvatar's picker.
+  const choiceSheet = (
+    <Modal transparent visible={!!activePicker} animationType="fade" onRequestClose={() => setPicker(null)}>
+      <Pressable
+        accessibilityLabel={t("common.close")}
+        onPress={() => setPicker(null)}
+        className={`flex-1 bg-black/50 px-3 ${wide ? "items-center justify-center" : "justify-end"}`}
+        style={{ paddingBottom: wide ? 0 : insets.bottom + 12 }}
+      >
+        <Pressable onPress={() => {}} style={wide ? { width: 360 } : undefined}>
+          <View className="overflow-hidden rounded-3xl bg-white dark:bg-ink-800">
+            {activePicker ? (
+              <Text className="px-5 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-300">
+                {activePicker.title}
+              </Text>
+            ) : null}
+            {activePicker?.options.map((opt, index) => {
+              const selected = opt.value === activePicker.current;
+              return (
+                <Pressable
+                  key={opt.value}
+                  accessibilityRole="button"
+                  aria-selected={selected}
+                  onPress={() => {
+                    opt.onSelect();
+                    setPicker(null);
+                  }}
+                  className={`flex-row items-center justify-between gap-3 px-5 py-3.5 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700 ${
+                    index > 0 ? "border-t border-[#E8E6E0] dark:border-ink-700" : ""
+                  }`}
+                >
+                  <Text
+                    className={`text-base ${selected ? "font-bold text-primary-600 dark:text-primary-400" : "text-ink-900 dark:text-ink-50"}`}
+                  >
+                    {opt.label}
+                  </Text>
+                  {selected ? <Ionicons name="checkmark" size={20} color="#0D7A52" /> : null}
+                </Pressable>
+              );
+            })}
+          </View>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
 
   // local: after deleting the account the session is already invalid server-side,
   // so a global sign-out would fail -- just drop the session on this device.
@@ -259,109 +355,83 @@ export default function Settings() {
       </View>
     </View>
   ) : (
-    <Pressable className={ROW_CLASS} style={CARD_SHADOW} onPress={() => router.push("/(app)/me")}>
-      <View className="flex-row items-center gap-3">
-        <Avatar uri={profile?.avatar_url} name={profile?.display_name} size={44} />
-        <View>
-          <Text className="font-display text-lg text-ink-900 dark:text-ink-50">
+    <Pressable
+      className="flex-row items-center justify-between gap-3 rounded-[22px] bg-white px-4 py-3 dark:bg-ink-800 web:hover:bg-primary-100/40 dark:web:hover:bg-ink-700"
+      style={CARD_SHADOW}
+      onPress={() => router.push("/(app)/me")}
+    >
+      <View className="flex-1 flex-row items-center gap-3">
+        <Avatar uri={profile?.avatar_url} name={profile?.display_name} size={48} />
+        <View className="flex-1">
+          <Text className="font-display text-lg text-ink-900 dark:text-ink-50" numberOfLines={1}>
             {profile?.display_name || t("profile.addYourName")}
           </Text>
-          {location ? <Text className="text-sm text-ink-400 dark:text-ink-300">{location}</Text> : null}
+          <Text className="text-sm text-ink-400 dark:text-ink-300" numberOfLines={1}>
+            {location ? `${location} · ${t("settings.editProfileAccount")}` : t("settings.editProfileAccount")}
+          </Text>
         </View>
       </View>
-      <Pressable
-        hitSlop={8}
-        accessibilityLabel={t("settings.edit")}
-        onPress={(e) => {
-          e.stopPropagation();
-          router.push("/(app)/me/edit", { withAnchor: true });
-        }}
-      >
-        <RowIcon icon="pencil" />
-      </Pressable>
+      <Ionicons name="chevron-forward" size={20} color="#A0A1AA" />
+    </Pressable>
+  );
+
+  // The Figma "Your space" Plus banner: a dark card with a Citron arrow, carrying the
+  // Plus status (so Plus isn't also a plain row below). Tapping opens the Plus page.
+  const plusBanner = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("plus.title")}
+      onPress={() => router.push("/(app)/plus")}
+      className="flex-row items-center justify-between gap-3 rounded-[22px] bg-primary-600 px-5 py-4 dark:bg-ink-800 web:hover:opacity-95"
+    >
+      <View className="flex-1">
+        <Text className="font-display text-lg text-white">{t("design.plusBanner")}</Text>
+        <Text className="mt-0.5 text-sm text-primary-100">
+          {subscribed
+            ? `${t("plus.title")} · ${t("plus.statusActive")}`
+            : onPlusWaitlist
+              ? `${t("plus.title")} · ${t("plus.statusWaitlisted")}`
+              : t("design.plusBannerSub")}
+        </Text>
+      </View>
+      <View className="h-9 w-9 items-center justify-center rounded-full bg-citron-300">
+        <Ionicons name="arrow-forward" size={18} color="#202126" />
+      </View>
     </Pressable>
   );
 
   const appearanceSection = (
-    <Section>
+    <Section title={t("settings.preferencesAndSafety")}>
       <Row
         icon="language-outline"
-        label={t("settings.appLanguage")}
-        iconOnly
-        right={
-          <View className="flex-row flex-wrap justify-end gap-2">
-            <Chip
-              label="EN"
-              selected={(profile?.app_locale ?? "en") === "en"}
-              onPress={() => updateAppLocale.mutate("en")}
-            />
-            <Chip label="TR" selected={profile?.app_locale === "tr"} onPress={() => updateAppLocale.mutate("tr")} />
-            <Chip label="RU" selected={profile?.app_locale === "ru"} onPress={() => updateAppLocale.mutate("ru")} />
-            <Chip label="DE" selected={profile?.app_locale === "de"} onPress={() => updateAppLocale.mutate("de")} />
-          </View>
-        }
+        label={t("settings.language")}
+        value={LANGUAGE_NAMES[locale]}
+        onPress={() => setPicker("language")}
       />
       <Row
         icon="contrast-outline"
-        label={t("settings.theme")}
-        iconOnly
-        right={
-          <View className="flex-row gap-2">
-            <Chip
-              label={t("settings.light")}
-              selected={(profile?.theme_preference ?? "light") === "light"}
-              onPress={() => updateThemePreference.mutate("light")}
-            />
-            <Chip
-              label={t("settings.dark")}
-              selected={profile?.theme_preference === "dark"}
-              onPress={() => updateThemePreference.mutate("dark")}
-            />
-          </View>
-        }
+        label={t("settings.appearance")}
+        value={t(`settings.${theme}`)}
+        onPress={() => setPicker("theme")}
       />
       <Row
         icon="text-outline"
         label={t("settings.textSize")}
-        iconOnly
-        right={
-          <View className="flex-row gap-2">
-            <Chip
-              label={t("settings.textSizeSmall")}
-              selected={profile?.text_size === "small"}
-              onPress={() => updateTextSize.mutate("small")}
-            />
-            <Chip
-              label={t("settings.textSizeDefault")}
-              selected={(profile?.text_size ?? "default") === "default"}
-              onPress={() => updateTextSize.mutate("default")}
-            />
-            <Chip
-              label={t("settings.textSizeLarge")}
-              selected={profile?.text_size === "large"}
-              onPress={() => updateTextSize.mutate("large")}
-            />
-          </View>
-        }
+        value={t(`settings.textSize${cap(textSize)}`)}
+        onPress={() => setPicker("textSize")}
       />
     </Section>
   );
 
   const accountSection = (
     <Section title={t("settings.account")}>
-      <Row
-        icon="star-outline"
-        label={t("plus.title")}
-        value={subscribed ? t("plus.statusActive") : onPlusWaitlist ? t("plus.statusWaitlisted") : undefined}
-        onPress={() => router.push("/(app)/plus")}
-      />
       <Row icon="person-outline" label={t("settings.account")} onPress={() => router.push("/(app)/settings/account", { withAnchor: true })} />
     </Section>
   );
 
   // Who you see (matching preferences) and whether others can find you there.
   const discoverSection = (
-    <Section title={t("tabs.discover")}>
+    <Section title={t("settings.yourConnections")}>
       <Row
         icon="options-outline"
         label={t("settings.matchingPreferences")}
@@ -586,6 +656,7 @@ export default function Settings() {
   // of AppHeader and the phone's single list.
   if (wide) {
     return (
+      <>
       <ScrollView
         className="flex-1 bg-primary-50 dark:bg-ink-950"
         contentContainerClassName="px-20 pb-12 pt-9"
@@ -603,6 +674,7 @@ export default function Settings() {
               <View className="flex-1 gap-4">
                 {testSection}
                 {profileSection}
+                {plusBanner}
                 {appearanceSection}
                 {accountSection}
                 {discoverSection}
@@ -618,29 +690,39 @@ export default function Settings() {
           )}
         </View>
       </ScrollView>
+      {choiceSheet}
+      </>
     );
   }
 
   return (
     <SafeAreaView className="flex-1 bg-primary-50 dark:bg-ink-950" edges={["left", "right"]}>
-      <ScrollView className="flex-1 px-6 pt-4" contentContainerClassName="pb-10">
+      <ScrollView className="flex-1 px-6 pt-2" contentContainerClassName="pb-10">
         {loading ? (
           <SettingsSkeleton />
         ) : (
-          <FadeIn style={{ gap: 12 }}>
-            {testSection}
+          // Figma "Your space" order: profile row, then the headline, the Plus
+          // banner, Your connections, Preferences & safety, then the rest.
+          <FadeIn style={{ gap: 10 }}>
             {profileSection}
+            <View className="gap-1 pb-1 pt-4">
+              <Headline>{t("design.settingsHeadline")}</Headline>
+              <Text className="text-base text-ink-400 dark:text-ink-300">{t("design.settingsSub")}</Text>
+            </View>
+            {plusBanner}
+            {discoverSection}
             {appearanceSection}
             {accountSection}
-            {discoverSection}
             {safetySection}
             {privacySection}
             {notificationsSection}
             {communitySection}
+            {testSection}
             {dangerSection}
           </FadeIn>
         )}
       </ScrollView>
+      {choiceSheet}
     </SafeAreaView>
   );
 }

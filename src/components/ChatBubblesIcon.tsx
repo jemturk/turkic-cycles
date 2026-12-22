@@ -11,7 +11,7 @@ const BACK_BUBBLE =
 
 export function ChatBubblesIcon({
   size,
-  frontColor = "#3E9BA7",
+  frontColor = "#7C74F5",
   backColor = "#C1440E",
 }: {
   size: number;

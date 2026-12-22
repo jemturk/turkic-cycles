@@ -195,7 +195,7 @@ export function CirclesDesktop() {
               onPress={() => openSearch(true)}
               className="h-10 w-[240px] flex-row items-center gap-2 rounded-full border border-primary-100 bg-white px-4 web:hover:bg-primary-100/40 dark:border-ink-700 dark:bg-ink-800"
             >
-              <Ionicons name="search-outline" size={16} color="#8A7C76" />
+              <Ionicons name="search-outline" size={16} color="#8A8B94" />
               <Text className="text-sm text-ink-400 dark:text-ink-300">{t("tabs.search")}</Text>
             </Pressable>
           </View>
