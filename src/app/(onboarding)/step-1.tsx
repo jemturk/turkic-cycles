@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { View } from "react-native";
 import { Text } from "@/components/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -9,6 +10,7 @@ import { useTranslation } from "react-i18next";
 
 import { supabase } from "@/api/client";
 import { useSession } from "@/hooks/useSession";
+import { useMyProfile } from "@/hooks/useProfile";
 import { useSubmitOnboardingStep1 } from "@/hooks/useOnboarding";
 import { useOnboardingStore } from "@/stores/onboarding";
 import { onboardingStep1FormSchema, type OnboardingStep1 } from "@/schemas/questionnaire/core";
@@ -30,12 +32,15 @@ export default function OnboardingStep1Screen() {
     label: t(`constants.connectionTypes.${value}`),
   }));
   const { session } = useSession();
+  const { data: profile } = useMyProfile(session?.user.id);
   const store = useOnboardingStore();
   const submitStep1 = useSubmitOnboardingStep1(session?.user.id);
 
   const {
     control,
     handleSubmit,
+    setValue,
+    getValues,
     formState: { errors },
   } = useForm<OnboardingStep1>({
     resolver: zodResolver(onboardingStep1FormSchema),
@@ -52,6 +57,17 @@ export default function OnboardingStep1Screen() {
   const country = useController({ control, name: "country" });
   const city = useController({ control, name: "city" });
   const state = useController({ control, name: "state" });
+
+  // Sign in with Apple (and Google) hand us the person's name, which the sign-in flow
+  // writes to profiles.display_name. Seed the name field from it so a social sign-in
+  // never makes someone re-type a name they already provided -- App Store Guideline 4
+  // requires this for Sign in with Apple. Only when starting fresh (not resuming a
+  // saved step) and while the field is still untouched.
+  const prefilledName = profile?.display_name?.trim();
+  useEffect(() => {
+    if (store.step1 || !prefilledName) return;
+    if (!getValues("displayName")) setValue("displayName", prefilledName);
+  }, [prefilledName, store.step1, getValues, setValue]);
 
   const onSubmit = (values: OnboardingStep1) => {
     store.setStep1(values);
